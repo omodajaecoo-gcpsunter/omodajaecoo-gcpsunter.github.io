@@ -15,307 +15,62 @@
       --text-main: #1c242b;
       --text-muted: #5c6b77;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg-light);
-      color: var(--text-main);
-      padding: 20px;
-      line-height: 1.5;
-    }
-
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    /* Header & Banner */
-    .header {
-      background: var(--primary);
-      color: #fff;
-      padding: 28px 32px;
-      border-radius: 12px 12px 0 0;
-      text-align: center;
-    }
-
-    .header h1 {
-      letter-spacing: 3px;
-      font-size: 26px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .header p {
-      color: #b0bec5;
-      font-size: 14px;
-    }
-
-    /* Car Gallery Showcase */
-    .car-showcase {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      background: #fff;
-      padding: 20px 28px;
-      border-left: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-    }
-
-    .car-card {
-      background: #f8fafb;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .car-card img {
-      width: 100%;
-      height: 120px;
-      object-fit: contain;
-      margin-bottom: 8px;
-    }
-
-    .car-card h3 {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    .car-card span {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    /* Main 2 Category Buttons */
-    .main-nav {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: #e9eef2;
-      padding: 16px 28px;
-      gap: 16px;
-      border-left: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-    }
-
-    .main-btn {
-      padding: 16px;
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      border: 2px solid var(--primary);
-      background: #fff;
-      color: var(--primary);
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .main-btn:hover {
-      background: #f0f4f7;
-    }
-
-    .main-btn.active {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    /* Sub-Menu Tabs */
-    .sub-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: #fff;
-      padding: 18px 28px;
-      border-bottom: 1px solid var(--border);
-      border-left: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-    }
-
-    .sub-tab-btn {
-      padding: 10px 18px;
-      font-size: 14px;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--text-main);
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .sub-tab-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    /* Form Area */
-    .content-box {
-      background: var(--card-bg);
-      padding: 28px;
-      border-radius: 0 0 12px 12px;
-      border: 1px solid var(--border);
-      border-top: none;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
-    }
-
-    .form-section-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--primary);
-      margin-top: 20px;
-      margin-bottom: 12px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .form-section-title:first-child {
-      margin-top: 0;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .form-group.full {
-      grid-column: span 2;
-    }
-
-    label {
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text-main);
-    }
-
-    input, select, textarea {
-      padding: 11px 12px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 14px;
-      color: var(--text-main);
-      background: #fff;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .submit-btn {
-      margin-top: 24px;
-      width: 100%;
-      padding: 14px;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .submit-btn:hover {
-      background: var(--accent-hover);
-    }
-
-    .submit-btn:disabled {
-      background: #8fa39d;
-      cursor: not-allowed;
-    }
-
-    /* Spare Part Catalog Grid */
-    .search-box {
-      width: 100%;
-      margin-bottom: 16px;
-    }
-
-    .part-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    .part-card {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 16px;
-      background: #fafbfc;
-    }
-
-    .part-card h4 {
-      font-size: 15px;
-      margin-bottom: 4px;
-    }
-
-    .part-code {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .part-price {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 12px;
-    }
-
-    .part-btn {
-      display: inline-block;
-      padding: 8px 14px;
-      background: var(--primary);
-      color: #fff;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      border-radius: 6px;
-    }
-
-    .hidden {
-      display: none;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background-color: var(--bg-light); color: var(--text-main); padding: 20px; line-height: 1.5; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .header { background: var(--primary); color: #fff; padding: 28px 32px; border-radius: 12px 12px 0 0; text-align: center; }
+    .header h1 { letter-spacing: 3px; font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+    .header p { color: #b0bec5; font-size: 14px; }
+    .car-showcase { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; background: #fff; padding: 20px 28px; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
+    .car-card { background: #f8fafb; border: 1px solid var(--border); border-radius: 8px; padding: 12px; text-align: center; }
+    .car-card img { width: 100%; height: 120px; object-fit: contain; margin-bottom: 8px; }
+    .car-card h3 { font-size: 15px; font-weight: 700; color: var(--primary); }
+    .car-card span { font-size: 12px; color: var(--text-muted); }
+    .main-nav { display: grid; grid-template-columns: 1fr 1fr; background: #e9eef2; padding: 16px 28px; gap: 16px; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
+    .main-btn { padding: 16px; font-size: 16px; font-weight: 700; letter-spacing: 1px; border: 2px solid var(--primary); background: #fff; color: var(--primary); border-radius: 8px; cursor: pointer; transition: all 0.2s ease; }
+    .main-btn:hover { background: #f0f4f7; }
+    .main-btn.active { background: var(--primary); color: #fff; }
+    .sub-nav { display: flex; flex-wrap: wrap; gap: 10px; background: #fff; padding: 18px 28px; border-bottom: 1px solid var(--border); border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
+    .sub-tab-btn { padding: 10px 18px; font-size: 14px; font-weight: 600; border: 1px solid var(--border); background: #f8fafc; color: var(--text-main); border-radius: 6px; cursor: pointer; transition: all 0.2s; }
+    .sub-tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .content-box { background: var(--card-bg); padding: 28px; border-radius: 0 0 12px 12px; border: 1px solid var(--border); border-top: none; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+    .form-section-title { font-size: 15px; font-weight: 700; color: var(--primary); margin-top: 20px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .form-section-title:first-child { margin-top: 0; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; }
+    .form-group.full { grid-column: span 2; }
+    label { font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-main); }
+    input, select, textarea { padding: 11px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; color: var(--text-main); background: #fff; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .submit-btn { margin-top: 24px; width: 100%; padding: 14px; background: var(--accent); color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; transition: background 0.2s; }
+    .submit-btn:hover { background: var(--accent-hover); }
+    .submit-btn:disabled { background: #8fa39d; cursor: not-allowed; }
+    .search-box { width: 100%; margin-bottom: 16px; }
+    .part-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .part-card { border: 1px solid var(--border); border-radius: 8px; padding: 16px; background: #fafbfc; }
+    .part-card h4 { font-size: 15px; margin-bottom: 4px; }
+    .part-code { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+    .part-price { font-size: 14px; font-weight: 700; color: var(--accent); margin-bottom: 12px; }
+    .part-btn { display: inline-block; padding: 8px 14px; background: var(--primary); color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; border-radius: 6px; }
+    .hidden { display: none; }
     @media (max-width: 680px) {
-      .car-showcase, .main-nav, .form-grid, .part-grid {
-        grid-template-columns: 1fr;
-      }
-      .form-group.full {
-        grid-column: span 1;
-      }
+      .car-showcase, .main-nav, .form-grid, .part-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: span 1; }
     }
   </style>
 </head>
 <body>
-
   <div class="container">
-    <!-- HEADER -->
     <div class="header">
       <h1>JAECOO</h1>
-      <p>Layanan Terpadu Penjualan Unit & Purna Jual Resmi</p>
+      <p>Layanan Terpadu Penjualan Unit &amp; Purna Jual Resmi</p>
     </div>
 
-    <!-- GALERI MOBIL -->
     <div class="car-showcase">
       <div class="car-card">
         <img src="J7.png" alt="JAECOO J7">
         <h3>JAECOO J7</h3>
-        <span>AWD & Super Hybrid System</span>
+        <span>AWD &amp; Super Hybrid System</span>
       </div>
       <div class="car-card">
         <img src="J5.png" alt="JAECOO J5 EV">
@@ -329,29 +84,23 @@
       </div>
     </div>
 
-    <!-- 2 TOMBOL UTAMA -->
     <div class="main-nav">
-      <button id="btn-sales" class="main-btn active" onclick="switchCategory('sales')">SALES (PENJUALAN)</button>
-      <button id="btn-aftersales" class="main-btn" onclick="switchCategory('aftersales')">AFTER SALES (PURNA JUAL)</button>
+      <button type="button" id="btn-sales" class="main-btn active" onclick="switchCategory('sales')">SALES (PENJUALAN)</button>
+      <button type="button" id="btn-aftersales" class="main-btn" onclick="switchCategory('aftersales')">AFTER SALES (PURNA JUAL)</button>
     </div>
 
-    <!-- SUB-TABS SALES -->
     <div id="tabs-sales" class="sub-nav">
-      <button class="sub-tab-btn active" onclick="openForm('testdrive', this)">1. Test Drive</button>
-      <button class="sub-tab-btn" onclick="openForm('pembelian', this)">2. Pembelian Unit</button>
+      <button type="button" class="sub-tab-btn active" onclick="openForm('testdrive', this)">1. Test Drive</button>
+      <button type="button" class="sub-tab-btn" onclick="openForm('pembelian', this)">2. Pembelian Unit</button>
     </div>
 
-    <!-- SUB-TABS AFTER SALES -->
     <div id="tabs-aftersales" class="sub-nav hidden">
-      <button class="sub-tab-btn active" onclick="openForm('booking', this)">1. Booking Service</button>
-      <button class="sub-tab-btn" onclick="openForm('sparepart', this)">2. Lihat Spare Part</button>
-      <button class="sub-tab-btn" onclick="openForm('complaint', this)">3. Complaint</button>
+      <button type="button" class="sub-tab-btn active" onclick="openForm('booking', this)">1. Booking Service</button>
+      <button type="button" class="sub-tab-btn" onclick="openForm('sparepart', this)">2. Lihat Spare Part</button>
+      <button type="button" class="sub-tab-btn" onclick="openForm('complaint', this)">3. Complaint</button>
     </div>
 
-    <!-- KONTEN FORMULIR -->
     <div class="content-box">
-
-      <!-- 1. TEST DRIVE -->
       <form id="form-testdrive" onsubmit="sendToWhatsApp(event, 'TEST DRIVE')">
         <div class="form-section-title">Informasi Pelanggan</div>
         <div class="form-grid">
@@ -364,8 +113,7 @@
             <input type="tel" name="No_WA" placeholder="+62 8XX-XXXX-XXXX" required>
           </div>
         </div>
-
-        <div class="form-section-title">Pilihan Unit & Jadwal Test Drive</div>
+        <div class="form-section-title">Pilihan Unit &amp; Jadwal Test Drive</div>
         <div class="form-grid">
           <div class="form-group">
             <label>Model Mobil *</label>
@@ -390,9 +138,36 @@
         <button type="submit" class="submit-btn">Ajukan Jadwal Test Drive</button>
       </form>
 
-      <!-- 2. PEMBELIAN -->
       <form id="form-pembelian" class="hidden" onsubmit="sendToWhatsApp(event, 'PEMBELIAN UNIT')">
         <div class="form-section-title">Informasi Pemesan</div>
         <div class="form-grid">
           <div class="form-group">
             <label>Nama Lengkap *</label>
+            <input type="text" name="Nama" placeholder="Nama sesuai KTP" required>
+          </div>
+          <div class="form-group">
+            <label>Nomor WhatsApp *</label>
+            <input type="tel" name="No_WA" placeholder="+62 8XX-XXXX-XXXX" required>
+          </div>
+        </div>
+        <div class="form-section-title">Detail Rencana Pembelian</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Model &amp; Varian *</label>
+            <select name="Model_Mobil" required>
+              <option value="JAECOO J5 EV Premium">JAECOO J5 EV Premium</option>
+              <option value="JAECOO J7 AWD">JAECOO J7 AWD</option>
+              <option value="JAECOO J7 SHS">JAECOO J7 SHS</option>
+              <option value="JAECOO J8 SHS-P ARDIS">JAECOO J8 SHS-P ARDIS</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Metode Pembayaran *</label>
+            <select name="Metode_Bayar" required>
+              <option value="Cash / Tunai">Cash / Tunai</option>
+              <option value="Kredit (Minta Simulasi DP &amp; Cicilan)">Kredit (Minta Simulasi DP &amp; Cicilan)</option>
+              <option value="Trade-In (Tukar Tambah)">Trade-In (Tukar Tambah)</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Catatan Tambahan (Warna pilihan / rencana DP)</label>
