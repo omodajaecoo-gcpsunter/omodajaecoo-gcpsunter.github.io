@@ -171,3 +171,210 @@
           </div>
           <div class="form-group full">
             <label>Catatan Tambahan (Warna pilihan / rencana DP)</label>
+            <textarea name="Catatan" rows="2" placeholder="Contoh: Warna hitam, minta hitungan DP 20% tenor 4 tahun"></textarea>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">Minta Penawaran &amp; Promo Terbaru</button>
+      </form>
+
+      <form id="form-booking" class="hidden" onsubmit="sendToWhatsApp(event, 'BOOKING SERVICE')">
+        <div class="form-section-title">Informasi Pelanggan</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nama Lengkap *</label>
+            <input type="text" name="Nama" placeholder="Nama Depan dan Belakang" required>
+          </div>
+          <div class="form-group">
+            <label>Nomor Handphone *</label>
+            <input type="tel" name="No_WA" placeholder="+62 XXX-XXX-XXX" required>
+          </div>
+        </div>
+        <div class="form-section-title">Informasi Mobil</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Model Kendaraan *</label>
+            <select name="Model_Mobil" required>
+              <option value="JAECOO J7">JAECOO J7</option>
+              <option value="JAECOO J5 EV">JAECOO J5 EV</option>
+              <option value="JAECOO J8">JAECOO J8</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Nomor Polisi *</label>
+            <input type="text" name="No_Polisi" placeholder="Contoh: B 1234 XYZ" required>
+          </div>
+        </div>
+        <div class="form-section-title">Pilih Jenis Servis</div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Kategori Pekerjaan *</label>
+            <select name="Jenis_Servis" required>
+              <option value="Servis Berkala (1.000 / 10.000 / dst)">Servis Berkala (1.000 km / 10.000 km / kelipatannya)</option>
+              <option value="General Repair (Perbaikan Umum)">General Repair (Perbaikan Umum)</option>
+              <option value="Pengecekan Garansi / Recall">Pengecekan Garansi / Campaign</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-section-title">Pilih Cabang &amp; Waktu</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Tanggal Kedatangan *</label>
+            <input type="date" name="Tanggal_Servis" required>
+          </div>
+          <div class="form-group">
+            <label>Jam Kedatangan *</label>
+            <select name="Jam_Servis" required>
+              <option value="08:30 WIB">08:30 WIB</option>
+              <option value="10:00 WIB">10:00 WIB</option>
+              <option value="13:00 WIB">13:00 WIB</option>
+              <option value="14:30 WIB">14:30 WIB</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">Konfirmasi Booking Service</button>
+      </form>
+
+      <div id="form-sparepart" class="hidden">
+        <div class="form-section-title">Katalog &amp; Cek Ketersediaan Spare Part JAECOO</div>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
+          Cari suku cadang fast-moving atau tanyakan ketersediaan part langsung ke bagian Partman kami.
+        </p>
+        <input type="text" id="searchPart" class="search-box" onkeyup="filterParts()" placeholder="Ketik nama spare part atau nomor part (misal: Oil Filter)...">
+        <div class="part-grid" id="partList">
+          <div class="part-card">
+            <h4>Oil Filter JAECOO J7</h4>
+            <div class="part-code">Part No: J7-1012010</div>
+            <div class="part-price">Estimasi: Hubungi Admin</div>
+            <a href="https://wa.me" target="_blank" class="part-btn">Tanya Stok via WA</a>
+          </div>
+          <div class="part-card">
+            <h4>Air Filter / Filter Udara</h4>
+            <div class="part-code">Part No: J7-1109111</div>
+            <div class="part-price">Estimasi: Hubungi Admin</div>
+            <a href="https://wa.me" target="_blank" class="part-btn">Tanya Stok via WA</a>
+          </div>
+          <div class="part-card">
+            <h4>Brake Pad Front (Kampas Rem)</h4>
+            <div class="part-code">Part No: J7-3501080</div>
+            <div class="part-price">Estimasi: Hubungi Admin</div>
+            <a href="https://wa.me" target="_blank" class="part-btn">Tanya Stok via WA</a>
+          </div>
+          <div class="part-card">
+            <h4>Wiper Blade Set</h4>
+            <div class="part-code">Part No: J7-5205015</div>
+            <div class="part-price">Estimasi: Hubungi Admin</div>
+            <a href="https://wa.me" target="_blank" class="part-btn">Tanya Stok via WA</a>
+          </div>
+        </div>
+      </div>
+
+      <form id="form-complaint" class="hidden" onsubmit="sendToWhatsApp(event, 'COMPLAINT PELANGGAN')">
+        <div class="form-section-title">Layanan Pengaduan &amp; Customer Care</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nama Lengkap *</label>
+            <input type="text" name="Nama" placeholder="Nama Anda" required>
+          </div>
+          <div class="form-group">
+            <label>Nomor WhatsApp *</label>
+            <input type="tel" name="No_WA" placeholder="+62 8XX-XXXX-XXXX" required>
+          </div>
+          <div class="form-group">
+            <label>Model Mobil &amp; No. Polisi *</label>
+            <input type="text" name="Unit_Nopol" placeholder="Contoh: JAECOO J7 - B 1234 XYZ" required>
+          </div>
+          <div class="form-group">
+            <label>Kategori Keluhan *</label>
+            <select name="Kategori_Keluhan" required>
+              <option value="Kendala Teknis Kendaraan">Kendala Teknis Kendaraan</option>
+              <option value="Ketersediaan / Inden Spare Part">Ketersediaan / Inden Spare Part</option>
+              <option value="Pelayanan Bengkel / Sales">Pelayanan Bengkel / Sales</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Detail Keluhan / Kronologi *</label>
+            <textarea name="Detail_Keluhan" rows="4" placeholder="Jelaskan keluhan Anda secara singkat agar tim kami dapat segera menindaklanjuti..." required></textarea>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn" style="background-color: #b83227;">Kirim Laporan Keluhan</button>
+      </form>
+    </div>
+  </div>
+
+<script>
+  const WA_SALES = "6285117691115";
+  const WA_AFTERSALES = "6283154840168";
+  const GOOGLE_SCRIPT_URL = "https://" + "://google.com";
+
+  function switchCategory(category) {
+    document.getElementById('btn-sales').classList.toggle('active', category === 'sales');
+    document.getElementById('btn-aftersales').classList.toggle('active', category === 'aftersales');
+    document.getElementById('tabs-sales').classList.toggle('hidden', category !== 'sales');
+    document.getElementById('tabs-aftersales').classList.toggle('hidden', category !== 'aftersales');
+
+    if (category === 'sales') {
+      openForm('testdrive', document.querySelector('#tabs-sales .sub-tab-btn'));
+    } else {
+      openForm('booking', document.querySelector('#tabs-aftersales .sub-tab-btn'));
+    }
+  }
+
+  function openForm(formId, btnElement) {
+    ['testdrive', 'pembelian', 'booking', 'sparepart', 'complaint'].forEach(function(id) {
+      document.getElementById('form-' + id).classList.add('hidden');
+    });
+    document.getElementById('form-' + formId).classList.remove('hidden');
+
+    var parentTabs = btnElement.parentElement.querySelectorAll('.sub-tab-btn');
+    parentTabs.forEach(function(btn) { btn.classList.remove('active'); });
+    btnElement.classList.add('active');
+  }
+
+  function filterParts() {
+    var input = document.getElementById('searchPart').value.toLowerCase();
+    document.querySelectorAll('.part-card').forEach(function(card) {
+      card.style.display = card.innerText.toLowerCase().includes(input) ? 'block' : 'none';
+    });
+  }
+
+  function sendToWhatsApp(event, jenisLayanan) {
+    event.preventDefault();
+    var form = event.target;
+    var formData = new FormData(form);
+    var submitBtn = form.querySelector('.submit-btn');
+    var originalBtnText = submitBtn.innerText;
+
+    submitBtn.innerText = "Menyimpan data...";
+    submitBtn.disabled = true;
+
+    var targetWA = (jenisLayanan === 'TEST DRIVE' || jenisLayanan === 'PEMBELIAN UNIT') ? WA_SALES : WA_AFTERSALES;
+    var dataObjek = { jenisLayanan: jenisLayanan };
+    var detailGabungan = [];
+    var pesan = "Halo Admin JAECOO, saya mengisi form *" + jenisLayanan + "* melalui website:%0A%0A";
+
+    formData.forEach(function(value, key) {
+      dataObjek[key] = value;
+      var label = key.replace(/_/g, ' ');
+      pesan += "*" + label + ":* " + encodeURIComponent(value) + "%0A";
+      if (key !== 'Nama' && key !== 'No_WA' && key !== 'Model_Mobil' && key !== 'Catatan' && key !== 'Detail_Keluhan') {
+        detailGabungan.push(label + ": " + value);
+      }
+    });
+
+    dataObjek.Detail = detailGabungan.join(" | ");
+
+    fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(dataObjek)
+    }).finally(function() {
+      submitBtn.innerText = originalBtnText;
+      submitBtn.disabled = false;
+      form.reset();
+      window.open("https://wa.me\x2F" + targetWA + "?text=" + pesan, "_blank");
+    });
+  }
+</script>
+</body>
+</html>
