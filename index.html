@@ -96,7 +96,7 @@
 
     <div id="tabs-aftersales" class="sub-nav hidden">
       <button type="button" class="sub-tab-btn active" onclick="openForm('booking', this)">1. Booking Service</button>
-      <button type="button" class="sub-tab-btn" onclick="openForm('sparepart', this)">2. Lihat Spare Part</button>
+      <button type="button" class="sub-tab-btn" onclick="openForm('sparepart', this)">2. Lihat Accessories</button>
       <button type="button" class="sub-tab-btn" onclick="openForm('complaint', this)">3. Complaint</button>
     </div>
 
@@ -234,38 +234,44 @@
         <button type="submit" class="submit-btn">Konfirmasi Booking Service</button>
       </form>
 
-      <div id="form-sparepart" class="hidden">
-        <div class="form-section-title">Katalog &amp; Cek Ketersediaan Spare Part JAECOO</div>
+             <div id="form-sparepart" class="hidden">
+        <div class="form-section-title">Katalog Genuine Accessories JAECOO</div>
         <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
-          Cari suku cadang fast-moving atau tanyakan ketersediaan part langsung ke bagian Partman kami.
+          Pilih aksesoris resmi JAECOO untuk tampilan lebih sporty dan perlindungan maksimal.
         </p>
-        <input type="text" id="searchPart" class="search-box" onkeyup="filterParts()" placeholder="Ketik nama spare part atau nomor part (misal: Oil Filter)...">
+        <input type="text" id="searchPart" class="search-box" onkeyup="filterParts()" placeholder="Cari nama aksesoris (misal: Karpet, Talang Air, Cargo Tray)...">
         <div class="part-grid" id="partList">
           <div class="part-card">
-            <h4>Oil Filter JAECOO J7</h4>
-            <div class="part-code">Part No: J7-1012010</div>
+            <img src="acc-karpet.png" alt="Karpet Dasar" onerror="this.onerror=null;this.src='https://placehold.co'+'/300x160/f0f4f7/5c6b77?text=Foto+Segera+Hadir';" style="width:100%; height:140px; object-fit:contain; border-radius:6px; margin-bottom:10px; background:#fff;">
+            <h4>3D Floor Mat / Karpet Dasar Full Set</h4>
+            <div class="part-code">Model: JAECOO J7 / J5 EV / J8</div>
             <div class="part-price">Estimasi: Hubungi Admin</div>
-            <a href="https://wa.me" target="_blank" class="part-btn">Tanya Stok via WA</a>
+            <a href="#" onclick="window.open('https://wa.me'+'/6283154840168?text=Halo%20Admin%20Jaecoo,%20saya%20tertarik%20pesan%20Accessories%203D%20Floor%20Mat','_blank');return false;" class="part-btn">Pesan via WA</a>
           </div>
           <div class="part-card">
-            <h4>Air Filter / Filter Udara</h4>
-            <div class="part-code">Part No: J7-1109111</div>
+            <img src="acc-talangair.png" alt="Door Visor" onerror="this.onerror=null;this.src='https://placehold.co'+'/300x160/f0f4f7/5c6b77?text=Foto+Segera+Hadir';" style="width:100%; height:140px; object-fit:contain; border-radius:6px; margin-bottom:10px; background:#fff;">
+            <h4>Door Visor / Talang Air Original</h4>
+            <div class="part-code">Model: JAECOO J7 / J8</div>
             <div class="part-price">Estimasi: Hubungi Admin</div>
-            <a href="https://wa.me" target="_blank" class="part-btn">Tanya Stok via WA</a>
+            <a href="#" onclick="window.open('https://wa.me'+'/6283154840168?text=Halo%20Admin%20Jaecoo,%20saya%20tertarik%20pesan%20Accessories%20Door%20Visor','_blank');return false;" class="part-btn">Pesan via WA</a>
           </div>
           <div class="part-card">
-            <h4>Brake Pad Front (Kampas Rem)</h4>
-            <div class="part-code">Part No: J7-3501080</div>
+            <img src="acc-mudguard.png" alt="Mud Guard" onerror="this.onerror=null;this.src='https://placehold.co'+'/300x160/f0f4f7/5c6b77?text=Foto+Segera+Hadir';" style="width:100%; height:140px; object-fit:contain; border-radius:6px; margin-bottom:10px; background:#fff;">
+            <h4>Mud Guard / Kepet Lumpur Set</h4>
+            <div class="part-code">Model: JAECOO J7 / J5 EV</div>
             <div class="part-price">Estimasi: Hubungi Admin</div>
-            <a href="https://wa.me" target="_blank" class="part-btn">Tanya Stok via WA</a>
+            <a href="#" onclick="window.open('https://wa.me'+'/6283154840168?text=Halo%20Admin%20Jaecoo,%20saya%20tertarik%20pesan%20Accessories%20Mud%20Guard','_blank');return false;" class="part-btn">Pesan via WA</a>
           </div>
           <div class="part-card">
-            <h4>Wiper Blade Set</h4>
-            <div class="part-code">Part No: J7-5205015</div>
+            <img src="acc-cargo.png" alt="Cargo Tray" onerror="this.onerror=null;this.src='https://placehold.co'+'/300x160/f0f4f7/5c6b77?text=Foto+Segera+Hadir';" style="width:100%; height:140px; object-fit:contain; border-radius:6px; margin-bottom:10px; background:#fff;">
+            <h4>Rear Trunk Cargo Tray / Matras Bagasi</h4>
+            <div class="part-code">Model: JAECOO J7 / J5 EV / J8</div>
             <div class="part-price">Estimasi: Hubungi Admin</div>
-            <a href="https://wa.me" target="_blank" class="part-btn">Tanya Stok via WA</a>
+            <a href="#" onclick="window.open('https://wa.me'+'/6283154840168?text=Halo%20Admin%20Jaecoo,%20saya%20tertarik%20pesan%20Accessories%20Cargo%20Tray','_blank');return false;" class="part-btn">Pesan via WA</a>
           </div>
         </div>
+      </div>
+      </div>
       </div>
 
       <form id="form-complaint" class="hidden" onsubmit="sendToWhatsApp(event, 'COMPLAINT PELANGGAN')">
