@@ -344,15 +344,14 @@
       card.style.display = card.innerText.toLowerCase().includes(input) ? 'block' : 'none';
     });
   }
-
-  function sendToWhatsApp(event, jenisLayanan) {
+    function sendToWhatsApp(event, jenisLayanan) {
     event.preventDefault();
     var form = event.target;
     var formData = new FormData(form);
     var submitBtn = form.querySelector('.submit-btn');
     var originalBtnText = submitBtn.innerText;
 
-    submitBtn.innerText = "Menyimpan data...";
+    submitBtn.innerText = "Mengecek kuota & menyimpan...";
     submitBtn.disabled = true;
 
     var targetWA = (jenisLayanan === 'TEST DRIVE' || jenisLayanan === 'PEMBELIAN UNIT') ? WA_SALES : WA_AFTERSALES;
@@ -373,14 +372,27 @@
 
     fetch(GOOGLE_SCRIPT_URL, {
       method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(dataObjek)
-    }).finally(function() {
+    })
+    .then(function(response) { return response.json(); })
+    .then(function(result) {
+      submitBtn.innerText = originalBtnText;
+      submitBtn.disabled = false;
+
+      if (result.status === "FULL") {
+        alert(result.message);
+        return;
+      }
+
+      form.reset();
+      window.open("https://wa.me" + "/" + targetWA + "?text=" + pesan, "_blank");
+    })
+    .catch(function() {
       submitBtn.innerText = originalBtnText;
       submitBtn.disabled = false;
       form.reset();
-      window.open("https://wa.me\x2F" + targetWA + "?text=" + pesan, "_blank");
+      window.open("https://wa.me" + "/" + targetWA + "?text=" + pesan, "_blank");
     });
   }
 </script>
