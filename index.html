@@ -26,6 +26,8 @@
     .car-card img { width: 100%; height: 120px; object-fit: contain; margin-bottom: 8px; }
     .car-card h3 { font-size: 15px; font-weight: 700; color: var(--primary); }
     .car-card span { font-size: 12px; color: var(--text-muted); }
+    a.car-card { text-decoration: none; color: inherit; display: block; transition: transform 0.2s, box-shadow 0.2s; }
+    a.car-card:hover { transform: translateY(-3px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); border-color: var(--accent); }
     .main-nav { display: grid; grid-template-columns: 1fr 1fr; background: #e9eef2; padding: 16px 28px; gap: 16px; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
     .main-btn { padding: 16px; font-size: 16px; font-weight: 700; letter-spacing: 1px; border: 2px solid var(--primary); background: #fff; color: var(--primary); border-radius: 8px; cursor: pointer; transition: all 0.2s ease; }
     .main-btn:hover { background: #f0f4f7; }
@@ -66,22 +68,22 @@
       <p>Layanan Terpadu Penjualan Unit &amp; Purna Jual Resmi</p>
     </div>
 
-    <div class="car-showcase">
-      <div class="car-card">
+        <div class="car-showcase">
+      <a href="#" onclick="window.open('https://jaecoo.id'+'/model/jaecoo-j7','_blank');return false;" class="car-card">
         <img src="J7.png" alt="JAECOO J7">
         <h3>JAECOO J7</h3>
         <span>AWD &amp; Super Hybrid System</span>
-      </div>
-      <div class="car-card">
+      </a>
+      <a href="#" onclick="window.open('https://jaecoo.id'+'/model/jaecoo-j5-ev','_blank');return false;" class="car-card">
         <img src="J5.png" alt="JAECOO J5 EV">
         <h3>JAECOO J5 EV</h3>
         <span>Pure Electric SUV</span>
-      </div>
-      <div class="car-card">
+      </a>
+      <a href="#" onclick="window.open('https://jaecoo.id'+'/model/jaecoo-j8-shs-p-ardis','_blank');return false;" class="car-card">
         <img src="J8.png" alt="JAECOO J8">
         <h3>JAECOO J8</h3>
         <span>Flagship Luxury SUV</span>
-      </div>
+      </a>
     </div>
 
     <div class="main-nav">
