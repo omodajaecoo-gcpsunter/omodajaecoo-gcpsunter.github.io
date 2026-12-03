@@ -344,7 +344,7 @@
       card.style.display = card.innerText.toLowerCase().includes(input) ? 'block' : 'none';
     });
   }
-    function sendToWhatsApp(event, jenisLayanan) {
+   function sendToWhatsApp(event, jenisLayanan) {
     event.preventDefault();
     var form = event.target;
     var formData = new FormData(form);
@@ -370,31 +370,40 @@
 
     dataObjek.Detail = detailGabungan.join(" | ");
 
-    fetch(GOOGLE_SCRIPT_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(dataObjek)
-    })
-    .then(function(response) { return response.json(); })
-    .then(function(result) {
-      submitBtn.innerText = originalBtnText;
-      submitBtn.disabled = false;
+    function simpanDanBukaWA() {
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(dataObjek)
+      }).finally(function() {
+        submitBtn.innerText = originalBtnText;
+        submitBtn.disabled = false;
+        form.reset();
+        window.open("https://wa.me" + "/" + targetWA + "?text=" + pesan, "_blank");
+      });
+    }
 
-      if (result.status === "FULL") {
-        alert(result.message);
-        return;
-      }
-
-      form.reset();
-      window.open("https://wa.me" + "/" + targetWA + "?text=" + pesan, "_blank");
-    })
-    .catch(function() {
-      submitBtn.innerText = originalBtnText;
-      submitBtn.disabled = false;
-      form.reset();
-      window.open("https://wa.me" + "/" + targetWA + "?text=" + pesan, "_blank");
-    });
+    if (jenisLayanan === "BOOKING SERVICE" && dataObjek.Tanggal_Servis) {
+      fetch(GOOGLE_SCRIPT_URL + "?cekTanggal=" + encodeURIComponent(dataObjek.Tanggal_Servis))
+        .then(function(res) { return res.json(); })
+        .then(function(hasil) {
+          if (hasil.penuh) {
+            submitBtn.innerText = originalBtnText;
+            submitBtn.disabled = false;
+            alert("Mohon maaf, kuota Booking Service pada tanggal " + dataObjek.Tanggal_Servis + " sudah penuh (maksimal 10 kendaraan/hari). Silakan pilih tanggal kedatangan lain.");
+          } else {
+            simpanDanBukaWA();
+          }
+        })
+        .catch(function() {
+          simpanDanBukaWA();
+        });
+    } else {
+      simpanDanBukaWA();
+    }
   }
+
 </script>
 </body>
 </html>
