@@ -96,12 +96,12 @@
       <button type="button" class="sub-tab-btn" onclick="openForm('pembelian', this)">2. Pembelian Unit</button>
     </div>
 
-    <div id="tabs-aftersales" class="sub-nav hidden">
+       <div id="tabs-aftersales" class="sub-nav hidden">
       <button type="button" class="sub-tab-btn active" onclick="openForm('booking', this)">1. Booking Service</button>
       <button type="button" class="sub-tab-btn" onclick="openForm('sparepart', this)">2. Lihat Accessories</button>
       <button type="button" class="sub-tab-btn" onclick="openForm('complaint', this)">3. Complaint</button>
+      <button type="button" class="sub-tab-btn" onclick="openForm('review', this)">4. Review Google</button>
     </div>
-
     <div class="content-box">
       <form id="form-testdrive" onsubmit="sendToWhatsApp(event, 'TEST DRIVE')">
         <div class="form-section-title">Informasi Pelanggan</div>
@@ -311,6 +311,24 @@
         </div>
         <button type="submit" class="submit-btn" style="background-color: #b83227;">Kirim Laporan Keluhan</button>
       </form>
+        <form id="form-review" class="hidden" onsubmit="prosesReviewGoogle(event)">
+        <div class="form-section-title">Ulasan Pelanggan Servis JAECOO Sunter</div>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
+          Khusus pelanggan yang telah melakukan servis di bengkel resmi JAECOO Sunter. Masukkan nama dan nomor polisi kendaraan Anda untuk verifikasi riwayat servis sebelum menuju halaman Google Review.
+        </p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nama Lengkap Customer *</label>
+            <input type="text" name="Nama" placeholder="Nama Anda sesuai data servis" required>
+          </div>
+          <div class="form-group">
+            <label>Nomor Polisi Kendaraan *</label>
+            <input type="text" name="No_Polisi" placeholder="Contoh: B 1234 XYZ" required>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn" style="background-color: #1a73e8;">Verifikasi &amp; Lanjut ke Google Review</button>
+      </form>
+
     </div>
   </div>
 
@@ -333,7 +351,7 @@
   }
 
   function openForm(formId, btnElement) {
-    ['testdrive', 'pembelian', 'booking', 'sparepart', 'complaint'].forEach(function(id) {
+      ['testdrive', 'pembelian', 'booking', 'sparepart', 'complaint', 'review'].forEach(function(id) {
       document.getElementById('form-' + id).classList.add('hidden');
     });
     document.getElementById('form-' + formId).classList.remove('hidden');
@@ -407,6 +425,58 @@
     } else {
       simpanDanBukaWA();
     }
+  }
+  function prosesReviewGoogle(event) {
+    event.preventDefault();
+    var form = event.target;
+    var formData = new FormData(form);
+    var submitBtn = form.querySelector('.submit-btn');
+    var originalBtnText = submitBtn.innerText;
+
+    var namaCustomer = formData.get('Nama');
+    var noPolisi = formData.get('No_Polisi');
+
+    submitBtn.innerText = "Memverifikasi riwayat servis...";
+    submitBtn.disabled = true;
+
+    var linkReview = "https://www.google.com" + "/search?sca_esv=36812860bce05148&sxsrf=AKL5yDge885XTbqQD6z6guLceYjLLSuIiA:1796296838245&q=ulasan+jaecoo+sunter&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95c4y7s1JAkPpUcftmGkPJqW96_2-rqLh74Jzx4fffrfKPrUt1erUBFtZ6ozW30sJLXzjrsGGLDmSj1LPCd04_zEuINVUI&sa=X&ved=2ahUKEwiShtGXj7eYAxVBxzgGHbBkKAAQyNoBKAB6BAgtEAA&ictx=1&biw=1745&bih=870&dpr=1.1";
+
+    fetch(GOOGLE_SCRIPT_URL + "?cekNopol=" + encodeURIComponent(noPolisi))
+      .then(function(res) { return res.json(); })
+      .then(function(hasil) {
+        if (!hasil.terdaftar) {
+          submitBtn.innerText = originalBtnText;
+          submitBtn.disabled = false;
+          alert("Mohon maaf, Nomor Polisi " + noPolisi.toUpperCase() + " belum ditemukan dalam data riwayat servis JAECOO Sunter. Fitur ulasan ini hanya tersedia bagi pelanggan yang sudah melakukan servis.");
+          return;
+        }
+
+        var dataLogReview = {
+          jenisLayanan: "GOOGLE REVIEW",
+          Nama: namaCustomer,
+          No_WA: "-",
+          Model_Mobil: "-",
+          Detail: "No Polisi: " + noPolisi.toUpperCase() + " | Status: Terverifikasi Servis",
+          Catatan: "Klik Lanjut ke Google Review"
+        };
+
+        fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(dataLogReview)
+        }).finally(function() {
+          submitBtn.innerText = originalBtnText;
+          submitBtn.disabled = false;
+          form.reset();
+          window.open(linkReview, "_blank");
+        });
+      })
+      .catch(function() {
+        submitBtn.innerText = originalBtnText;
+        submitBtn.disabled = false;
+        alert("Gagal terhubung ke server verifikasi. Silakan periksa koneksi internet Anda dan coba lagi.");
+      });
   }
 
 </script>
