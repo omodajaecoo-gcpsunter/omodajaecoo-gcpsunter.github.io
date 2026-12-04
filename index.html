@@ -389,7 +389,7 @@
   const WA_AFTERSALES = "6283154840168";
   const GOOGLE_SCRIPT_URL = ["https://script.google.com/macros/s", "AKfycbyT9Yb--6wO608uG1kwKbRbHG50dmV2PCCZBq7dKdCpYqYuE1-fZk2cd64LANoqdneQwA", "exec"].join("/");
 
-  function switchCategory(category) {
+    function switchCategory(category) {
     document.getElementById('btn-sales').classList.toggle('active', category === 'sales');
     document.getElementById('btn-aftersales').classList.toggle('active', category === 'aftersales');
     document.getElementById('tabs-sales').classList.toggle('hidden', category !== 'sales');
@@ -403,16 +403,19 @@
   }
 
   function openForm(formId, btnElement) {
-       ['testdrive', 'pembelian', 'booking', 'walkin', 'sparepart', 'complaint', 'review'].forEach(function(id) {
-      document.getElementById('form-' + id).classList.add('hidden');
+    ['testdrive', 'pembelian', 'booking', 'walkin', 'sparepart', 'complaint', 'review'].forEach(function(id) {
+      var el = document.getElementById('form-' + id);
+      if (el) el.classList.add('hidden');
     });
-    document.getElementById('form-' + formId).classList.remove('hidden');
+    var target = document.getElementById('form-' + formId);
+    if (target) target.classList.remove('hidden');
 
     var parentTabs = btnElement.parentElement.querySelectorAll('.sub-tab-btn');
     parentTabs.forEach(function(btn) { btn.classList.remove('active'); });
-    
-    
-        function filterParts() {
+    btnElement.classList.add('active');
+  }
+
+  function filterParts() {
     var input = document.getElementById('searchPart').value.toLowerCase();
     document.querySelectorAll('.part-card').forEach(function(card) {
       card.style.display = card.innerText.toLowerCase().includes(input) ? 'block' : 'none';
