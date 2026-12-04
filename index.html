@@ -96,11 +96,12 @@
       <button type="button" class="sub-tab-btn" onclick="openForm('pembelian', this)">2. Pemesanan Unit</button>
     </div>
 
-       <div id="tabs-aftersales" class="sub-nav hidden">
+          <div id="tabs-aftersales" class="sub-nav hidden">
       <button type="button" class="sub-tab-btn active" onclick="openForm('booking', this)">1. Booking Service</button>
-      <button type="button" class="sub-tab-btn" onclick="openForm('sparepart', this)">2. Lihat Accessories</button>
-      <button type="button" class="sub-tab-btn" onclick="openForm('complaint', this)">3. Complaint</button>
-      <button type="button" class="sub-tab-btn" onclick="openForm('review', this)">4. Google Review</button>
+      <button type="button" class="sub-tab-btn" onclick="openForm('walkin', this)">2. Check-In Walk-In</button>
+      <button type="button" class="sub-tab-btn" onclick="openForm('sparepart', this)">3. Lihat Accessories</button>
+      <button type="button" class="sub-tab-btn" onclick="openForm('complaint', this)">4. Complaint</button>
+      <button type="button" class="sub-tab-btn" onclick="openForm('review', this)">5. Google Review</button>
     </div>
     <div class="content-box">
       <form id="form-testdrive" onsubmit="sendToWhatsApp(event, 'TEST DRIVE')">
@@ -240,6 +241,57 @@
         </div>
         <button type="submit" class="submit-btn">Konfirmasi Booking Service</button>
       </form>
+      <form id="form-walkin" class="hidden" onsubmit="sendToWhatsApp(event, 'WALK-IN SERVICE')">
+        <div class="form-section-title">Check-In Walk-In Bengkel (Kuota Maksimal 2 Unit / Hari)</div>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
+          Khusus pelanggan yang datang langsung ke bengkel JAECOO Sunter tanpa booking sebelumnya.
+        </p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nama Lengkap Customer *</label>
+            <input type="text" name="Nama" placeholder="Nama lengkap Anda" required>
+          </div>
+          <div class="form-group">
+            <label>Nomor WhatsApp Aktif *</label>
+            <input type="tel" name="No_WA" placeholder="Contoh: 081234567890" required>
+          </div>
+          <div class="form-group">
+            <label>Model Kendaraan *</label>
+            <select name="Model_Mobil" required>
+              <option value="JAECOO J7">JAECOO J7</option>
+              <option value="JAECOO J5 EV">JAECOO J5 EV</option>
+              <option value="JAECOO J8">JAECOO J8</option>
+              <option value="OMODA">OMODA</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Nomor Polisi Kendaraan *</label>
+            <input type="text" name="No_Polisi" placeholder="Contoh: B 1234 XYZ" required>
+          </div>
+          <div class="form-group">
+            <label>Kategori Pekerjaan *</label>
+            <select name="Jenis_Servis" required>
+              <option value="Servis Berkala 5.000 km">Servis Berkala 5.000 km</option>
+              <option value="Servis Berkala 20.000 km">Servis Berkala 20.000 km</option>
+              <option value="Servis Berkala 40.000 km">Servis Berkala 40.000 km</option>
+              <option value="Servis Berkala 60.000 km">Servis Berkala 60.000 km</option>
+              <option value="Servis Berkala 80.000 km">Servis Berkala 80.000 km</option>
+              <option value="Servis Berkala 100.000 km">Servis Berkala 100.000 km</option>
+              <option value="General Repair (Perbaikan Umum)">General Repair (Perbaikan Umum)</option>
+              <option value="Pengecekan Garansi / Campaign">Pengecekan Garansi / Campaign</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tanggal Kedatangan *</label>
+            <input type="date" name="Tanggal_Servis" required>
+          </div>
+        </div>
+        <div class="form-group" style="margin-top: 12px;">
+          <label>Keluhan / Catatan Tambahan</label>
+          <textarea name="Catatan" rows="2" placeholder="Tuliskan keluhan kendaraan jika ada..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Check-In Walk-In &amp; Hubungi SA</button>
+      </form>
 
              <div id="form-sparepart" class="hidden">
         <div class="form-section-title">Katalog Genuine Accessories JAECOO</div>
@@ -351,7 +403,7 @@
   }
 
   function openForm(formId, btnElement) {
-      ['testdrive', 'pembelian', 'booking', 'sparepart', 'complaint', 'review'].forEach(function(id) {
+       ['testdrive', 'pembelian', 'booking', 'walkin', 'sparepart', 'complaint', 'review'].forEach(function(id) {
       document.getElementById('form-' + id).classList.add('hidden');
     });
     document.getElementById('form-' + formId).classList.remove('hidden');
@@ -407,7 +459,7 @@
       });
     }
 
-    if (jenisLayanan === "BOOKING SERVICE" && dataObjek.Tanggal_Servis) {
+     if (jenisLayanan === "BOOKING SERVICE" && dataObjek.Tanggal_Servis) {
       fetch(GOOGLE_SCRIPT_URL + "?cekTanggal=" + encodeURIComponent(dataObjek.Tanggal_Servis))
         .then(function(res) { return res.json(); })
         .then(function(hasil) {
@@ -415,6 +467,21 @@
             submitBtn.innerText = originalBtnText;
             submitBtn.disabled = false;
             alert("Mohon maaf, kuota Booking Service pada tanggal " + dataObjek.Tanggal_Servis + " sudah penuh (maksimal 10 kendaraan/hari). Silakan pilih tanggal kedatangan lain.");
+          } else {
+            simpanDanBukaWA();
+          }
+        })
+        .catch(function() {
+          simpanDanBukaWA();
+        });
+    } else if (jenisLayanan === "WALK-IN SERVICE" && dataObjek.Tanggal_Servis) {
+      fetch(GOOGLE_SCRIPT_URL + "?cekWalkInTanggal=" + encodeURIComponent(dataObjek.Tanggal_Servis))
+        .then(function(res) { return res.json(); })
+        .then(function(hasil) {
+          if (hasil.penuh) {
+            submitBtn.innerText = originalBtnText;
+            submitBtn.disabled = false;
+            alert("Mohon maaf, kuota Walk-In Service pada tanggal " + dataObjek.Tanggal_Servis + " sudah penuh (maksimal 2 unit/hari). Silakan pilih tanggal lain atau gunakan menu Booking Service.");
           } else {
             simpanDanBukaWA();
           }
