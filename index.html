@@ -455,7 +455,7 @@
         submitBtn.innerText = originalBtnText;
         submitBtn.disabled = false;
         form.reset();
-        window.open("https://wa.me" + "/" + targetWA + "?text=" + pesan, "_blank");
+       window.location.href = "https://wa.me" + "/" + targetWA + "?text=" + pesan;
       });
     }
 
@@ -536,7 +536,7 @@
           submitBtn.innerText = originalBtnText;
           submitBtn.disabled = false;
           form.reset();
-          window.open(linkReview, "_blank");
+        window.location.href = linkReview;
         });
       })
       .catch(function() {
