@@ -410,16 +410,16 @@
 
     var parentTabs = btnElement.parentElement.querySelectorAll('.sub-tab-btn');
     parentTabs.forEach(function(btn) { btn.classList.remove('active'); });
-    btnElement.classList.add('active');
-  }
-
-  function filterParts() {
+    
+    
+        function filterParts() {
     var input = document.getElementById('searchPart').value.toLowerCase();
     document.querySelectorAll('.part-card').forEach(function(card) {
       card.style.display = card.innerText.toLowerCase().includes(input) ? 'block' : 'none';
     });
   }
-   function sendToWhatsApp(event, jenisLayanan) {
+
+  function sendToWhatsApp(event, jenisLayanan) {
     event.preventDefault();
     var form = event.target;
     var formData = new FormData(form);
@@ -455,11 +455,11 @@
         submitBtn.innerText = originalBtnText;
         submitBtn.disabled = false;
         form.reset();
-       window.location.href = "https://wa.me" + "/" + targetWA + "?text=" + pesan;
+        window.location.href = "https://wa.me" + "/" + targetWA + "?text=" + pesan;
       });
     }
 
-     if (jenisLayanan === "BOOKING SERVICE" && dataObjek.Tanggal_Servis) {
+    if (jenisLayanan === "BOOKING SERVICE" && dataObjek.Tanggal_Servis) {
       fetch(GOOGLE_SCRIPT_URL + "?cekTanggal=" + encodeURIComponent(dataObjek.Tanggal_Servis))
         .then(function(res) { return res.json(); })
         .then(function(hasil) {
@@ -493,6 +493,7 @@
       simpanDanBukaWA();
     }
   }
+
   function prosesReviewGoogle(event) {
     event.preventDefault();
     var form = event.target;
@@ -536,7 +537,7 @@
           submitBtn.innerText = originalBtnText;
           submitBtn.disabled = false;
           form.reset();
-        window.location.href = linkReview;
+          window.location.href = linkReview;
         });
       })
       .catch(function() {
@@ -545,7 +546,6 @@
         alert("Gagal terhubung ke server verifikasi. Silakan periksa koneksi internet Anda dan coba lagi.");
       });
   }
-
 </script>
 </body>
 </html>
