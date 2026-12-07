@@ -94,6 +94,7 @@
     <div id="tabs-sales" class="sub-nav">
       <button type="button" class="sub-tab-btn active" onclick="openForm('testdrive', this)">1. Test Drive</button>
       <button type="button" class="sub-tab-btn" onclick="openForm('pembelian', this)">2. Pemesanan Unit</button>
+      <button type="button" class="sub-tab-btn" onclick="openForm('bpkb', this)">3. Tanya BPKB / TNKB</button>
     </div>
 
           <div id="tabs-aftersales" class="sub-nav hidden">
@@ -178,6 +179,52 @@
           </div>
         </div>
         <button type="submit" class="submit-btn">Minta Penawaran &amp; Promo Terbaru</button>
+      </form>
+      <form id="form-bpkb" class="hidden" onsubmit="sendToWhatsApp(event, 'TANYA BPKB / TNKB')">
+        <div class="form-section-title">Cek Status BPKB / TNKB Kendaraan</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nama Lengkap Pemilik / Pemesan *</label>
+            <input type="text" name="Nama" placeholder="Nama Depan dan Belakang" required>
+          </div>
+          <div class="form-group">
+            <label>Nomor WhatsApp Aktif *</label>
+            <input type="tel" name="No_WA" placeholder="Contoh: 081234567890" required>
+          </div>
+          <div class="form-group">
+            <label>Model Kendaraan *</label>
+            <select name="Model_Mobil" required>
+              <option value="JAECOO J7">JAECOO J7</option>
+              <option value="JAECOO J5 EV">JAECOO J5 EV</option>
+              <option value="JAECOO J8">JAECOO J8</option>
+              <option value="OMODA">OMODA</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Nomor Rangka (VIN) *</label>
+            <input type="text" name="Nomor_VIN" placeholder="Masukkan 17 digit Nomor Rangka / VIN" required>
+          </div>
+          <div class="form-group">
+            <label>Dokumen yang Ditanyakan *</label>
+            <select name="Jenis_Dokumen" required>
+              <option value="BPKB & TNKB (Plat Nomor)">BPKB &amp; TNKB (Plat Nomor)</option>
+              <option value="BPKB Saja">BPKB Saja</option>
+              <option value="TNKB (Plat Nomor) Saja">TNKB (Plat Nomor) Saja</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Rencana Pengambilan Dokumen *</label>
+            <select name="Opsi_Pengambilan" required>
+              <option value="Diambil Langsung ke Dealer">Diambil Langsung ke Dealer</option>
+              <option value="Dikirim ke Alamat">Dikirim ke Alamat</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-top: 12px;">
+          <label>Catatan / Alamat Pengiriman (Jika Minta Dikirim)</label>
+          <textarea name="Catatan" rows="2" placeholder="Tuliskan alamat pengiriman atau catatan tambahan jika ada..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Tanyakan Status BPKB / TNKB via WA</button>
       </form>
 
       <form id="form-booking" class="hidden" onsubmit="sendToWhatsApp(event, 'BOOKING SERVICE')">
@@ -403,7 +450,7 @@
   }
 
   function openForm(formId, btnElement) {
-    ['testdrive', 'pembelian', 'booking', 'walkin', 'sparepart', 'complaint', 'review'].forEach(function(id) {
+         ['testdrive', 'pembelian', 'bpkb', 'booking', 'walkin', 'sparepart', 'complaint', 'review'].forEach(function(id) {
       var el = document.getElementById('form-' + id);
       if (el) el.classList.add('hidden');
     });
@@ -432,7 +479,7 @@
     submitBtn.innerText = "Mengecek kuota & menyimpan...";
     submitBtn.disabled = true;
 
-    var targetWA = (jenisLayanan === 'TEST DRIVE' || jenisLayanan === 'PEMBELIAN UNIT') ? WA_SALES : WA_AFTERSALES;
+    var targetWA = (jenisLayanan === 'TEST DRIVE' || jenisLayanan === 'PEMBELIAN UNIT' || jenisLayanan === 'TANYA BPKB / TNKB') ? WA_SALES : WA_AFTERSALES;
     var dataObjek = { jenisLayanan: jenisLayanan };
     var detailGabungan = [];
     var pesan = "Halo Admin JAECOO, saya mengisi form *" + jenisLayanan + "* melalui website:%0A%0A";
@@ -445,7 +492,17 @@
         detailGabungan.push(label + ": " + value);
       }
     });
-
+      if (jenisLayanan === 'TANYA BPKB / TNKB') {
+        pesan = "Halo Admin Sales JAECOO Sunter, saya ingin menanyakan status dokumen kendaraan saya:%0A%0A" +
+                "*Nama:* " + encodeURIComponent(dataObjek.Nama) + "%0A" +
+                "*No. WhatsApp:* " + encodeURIComponent(dataObjek.No_WA) + "%0A" +
+                "*Model Mobil:* " + encodeURIComponent(dataObjek.Model_Mobil) + "%0A" +
+                "*Nomor Rangka (VIN):* " + encodeURIComponent(dataObjek.Nomor_VIN) + "%0A" +
+                "*Dokumen Ditanyakan:* " + encodeURIComponent(dataObjek.Jenis_Dokumen) + "%0A" +
+                "*Rencana Pengambilan:* " + encodeURIComponent(dataObjek.Opsi_Pengambilan) + "%0A" +
+                "*Catatan:* " + encodeURIComponent(dataObjek.Catatan || "-") + "%0A%0A" +
+                "Mohon informasinya apakah BPKB / TNKB dengan nomor VIN tersebut sudah jadi dan sudah bisa diambil atau dikirim? Terima kasih.";
+      }
     dataObjek.Detail = detailGabungan.join(" | ");
 
     function simpanDanBukaWA() {
