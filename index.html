@@ -99,7 +99,7 @@
 
           <div id="tabs-aftersales" class="sub-nav hidden">
       <button type="button" class="sub-tab-btn active" onclick="openForm('booking', this)">1. Booking Service</button>
-      <button type="button" class="sub-tab-btn" onclick="openForm('walkin', this)">2. Check-In Walk-In</button>
+      <button type="button" class="sub-tab-btn" onclick="openForm('walkin', this)">2. Walk-In Service</button>
       <button type="button" class="sub-tab-btn" onclick="openForm('sparepart', this)">3. Lihat Accessories</button>
       <button type="button" class="sub-tab-btn" onclick="openForm('complaint', this)">4. Complaint</button>
       <button type="button" class="sub-tab-btn" onclick="openForm('review', this)">5. Google Review</button>
@@ -294,7 +294,7 @@
         <button type="submit" class="submit-btn">Konfirmasi Booking Service</button>
       </form>
       <form id="form-walkin" class="hidden" onsubmit="sendToWhatsApp(event, 'WALK-IN SERVICE')">
-        <div class="form-section-title">Check-In Walk-In Bengkel (Kuota Maksimal 2 Unit / Hari)</div>
+           <div class="form-section-title">Walk-In Service Bengkel (Kuota Maksimal 2 Unit / Hari)</div>
         <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
           Khusus pelanggan yang datang langsung ke bengkel JAECOO Sunter tanpa booking sebelumnya.
         </p>
@@ -344,7 +344,7 @@
           <label>Keluhan / Catatan Tambahan</label>
           <textarea name="Catatan" rows="2" placeholder="Tuliskan keluhan kendaraan jika ada..."></textarea>
         </div>
-        <button type="submit" class="submit-btn">Check-In Walk-In &amp; Hubungi SA</button>
+        <        <button type="submit" class="submit-btn">Walk-In Service &amp; Hubungi SA</button>
       </form>
 
              <div id="form-sparepart" class="hidden">
