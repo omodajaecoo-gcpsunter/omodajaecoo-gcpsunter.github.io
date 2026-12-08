@@ -456,16 +456,32 @@
         <h4 style="color: #ffffff; font-size: 13px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; margin: 0 0 12px 0;">
           DIVISI
         </h4>
-           <ul style="list-style: none; padding: 0; margin: 0; font-size: 14px; display: flex; flex-direction: column; gap: 8px;">
-          <li><a href="#tabs-sales" onclick="switchCategory('sales'); openForm('testdrive', document.querySelectorAll('#tabs-sales button')[0])" style="color: #cbd5e1; text-decoration: none;">1. Test Drive</a></li>
-          <li><a href="#tabs-sales" onclick="switchCategory('sales'); openForm('pembelian', document.querySelectorAll('#tabs-sales button')[1])" style="color: #cbd5e1; text-decoration: none;">2. Pemesanan Unit</a></li>
-          <li><a href="#tabs-sales" onclick="switchCategory('sales'); openForm('bpkb', document.querySelectorAll('#tabs-sales button')[2])" style="color: #cbd5e1; text-decoration: none;">3. Tanya BPKB / TNKB</a></li>
-          <li><a href="#tabs-aftersales" onclick="switchCategory('aftersales'); openForm('booking', document.querySelectorAll('#tabs-aftersales button')[0])" style="color: #cbd5e1; text-decoration: none;">1. Booking Service</a></li>
-          <li><a href="#tabs-aftersales" onclick="switchCategory('aftersales'); openForm('walkin', document.querySelectorAll('#tabs-aftersales button')[1])" style="color: #cbd5e1; text-decoration: none;">2. Walk-In Service</a></li>
-          <li><a href="#tabs-aftersales" onclick="switchCategory('aftersales'); openForm('sparepart', document.querySelectorAll('#tabs-aftersales button')[2])" style="color: #cbd5e1; text-decoration: none;">3. Lihat Accessories</a></li>
-          <li><a href="#tabs-aftersales" onclick="switchCategory('aftersales'); openForm('complaint', document.querySelectorAll('#tabs-aftersales button')[3])" style="color: #cbd5e1; text-decoration: none;">4. Complaint</a></li>
-          <li><a href="#tabs-aftersales" onclick="switchCategory('aftersales'); openForm('review', document.querySelectorAll('#tabs-aftersales button')[4])" style="color: #cbd5e1; text-decoration: none;">5. Google Review</a></li>
-        </ul>
+
+        <!-- Divisi 1: Sales -->
+        <div style="margin-bottom: 10px;">
+          <button type="button" onclick="var el=document.getElementById('footer-sales-list'); var isOpen=el.style.display==='flex'; el.style.display=isOpen?'none':'flex'; document.getElementById('footer-aftersales-list').style.display='none'; this.querySelector('span').textContent=isOpen?'▸':'▾'; document.getElementById('arrow-aftersales').textContent='▸'; switchCategory('sales');" style="background: none; border: none; color: #ffffff; font-size: 14px; font-weight: 600; padding: 0; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+            <span id="arrow-sales" style="color: #38bdf8;">▸</span> Sales (Penjualan)
+          </button>
+          <ul id="footer-sales-list" style="display: none; list-style: none; padding: 8px 0 4px 16px; margin: 0; font-size: 13.5px; flex-direction: column; gap: 6px; border-left: 1px solid #334155; margin-left: 5px; margin-top: 6px;">
+            <li><a href="#tabs-sales" onclick="switchCategory('sales'); openForm('testdrive', document.querySelectorAll('#tabs-sales button')[0])" style="color: #cbd5e1; text-decoration: none;">1. Test Drive</a></li>
+            <li><a href="#tabs-sales" onclick="switchCategory('sales'); openForm('pembelian', document.querySelectorAll('#tabs-sales button')[1])" style="color: #cbd5e1; text-decoration: none;">2. Pemesanan Unit</a></li>
+            <li><a href="#tabs-sales" onclick="switchCategory('sales'); openForm('bpkb', document.querySelectorAll('#tabs-sales button')[2])" style="color: #cbd5e1; text-decoration: none;">3. Tanya BPKB / TNKB</a></li>
+          </ul>
+        </div>
+
+        <!-- Divisi 2: After Sales -->
+        <div>
+          <button type="button" onclick="var el=document.getElementById('footer-aftersales-list'); var isOpen=el.style.display==='flex'; el.style.display=isOpen?'none':'flex'; document.getElementById('footer-sales-list').style.display='none'; this.querySelector('span').textContent=isOpen?'▸':'▾'; document.getElementById('arrow-sales').textContent='▸'; switchCategory('aftersales');" style="background: none; border: none; color: #ffffff; font-size: 14px; font-weight: 600; padding: 0; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+            <span id="arrow-aftersales" style="color: #38bdf8;">▸</span> After Sales (Purna Jual)
+          </button>
+          <ul id="footer-aftersales-list" style="display: none; list-style: none; padding: 8px 0 4px 16px; margin: 0; font-size: 13.5px; flex-direction: column; gap: 6px; border-left: 1px solid #334155; margin-left: 5px; margin-top: 6px;">
+            <li><a href="#tabs-aftersales" onclick="switchCategory('aftersales'); openForm('booking', document.querySelectorAll('#tabs-aftersales button')[0])" style="color: #cbd5e1; text-decoration: none;">1. Booking Service</a></li>
+            <li><a href="#tabs-aftersales" onclick="switchCategory('aftersales'); openForm('walkin', document.querySelectorAll('#tabs-aftersales button')[1])" style="color: #cbd5e1; text-decoration: none;">2. Walk-In Service</a></li>
+            <li><a href="#tabs-aftersales" onclick="switchCategory('aftersales'); openForm('sparepart', document.querySelectorAll('#tabs-aftersales button')[2])" style="color: #cbd5e1; text-decoration: none;">3. Lihat Accessories</a></li>
+            <li><a href="#tabs-aftersales" onclick="switchCategory('aftersales'); openForm('complaint', document.querySelectorAll('#tabs-aftersales button')[3])" style="color: #cbd5e1; text-decoration: none;">4. Complaint</a></li>
+            <li><a href="#tabs-aftersales" onclick="switchCategory('aftersales'); openForm('review', document.querySelectorAll('#tabs-aftersales button')[4])" style="color: #cbd5e1; text-decoration: none;">5. Google Review</a></li>
+          </ul>
+        </div>
       </div>
 
       <!-- Kolom 3: Hubungi Kami -->
