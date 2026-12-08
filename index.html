@@ -437,7 +437,55 @@
 
     </div>
   </div>
+  <!-- BAGIAN FOOTER ALAMAT JAECOO SUNTER -->
+  <footer style="background-color: #0b111a; color: #cbd5e1; padding: 32px 24px; margin: 24px auto 0 auto; max-width: 900px; border-radius: 12px; font-family: inherit; line-height: 1.6;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;">
+      
+      <!-- Kolom 1: Profil Dealer -->
+      <div>
+        <div style="display: inline-block; background: #ffffff; color: #0b111a; font-weight: 800; font-size: 20px; padding: 4px 12px; border-radius: 4px; letter-spacing: 1px; margin-bottom: 12px;">
+          GCP
+        </div>
+        <p style="margin: 0; font-size: 14px; color: #94a3b8;">
+          Dealer resmi OMODA &amp; JAECOO cabang Sunter. Melayani penjualan kendaraan baru dan layanan purna jual.
+        </p>
+      </div>
 
+      <!-- Kolom 2: Divisi Layanan -->
+      <div>
+        <h4 style="color: #ffffff; font-size: 13px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; margin: 0 0 12px 0;">
+          DIVISI
+        </h4>
+        <ul style="list-style: none; padding: 0; margin: 0; font-size: 14px; display: flex; flex-direction: column; gap: 8px;">
+          <li><a href="#tabs-sales" onclick="switchCategory('sales')" style="color: #cbd5e1; text-decoration: none;">Sales &amp; Pemesanan Unit</a></li>
+          <li><a href="#tabs-sales" onclick="switchCategory('sales'); openForm('testdrive', document.querySelector('#tabs-sales button'))" style="color: #cbd5e1; text-decoration: none;">Jadwal Test Drive</a></li>
+          <li><a href="#tabs-sales" onclick="switchCategory('sales'); openForm('bpkb', document.querySelectorAll('#tabs-sales button')[2])" style="color: #cbd5e1; text-decoration: none;">Cek BPKB / TNKB</a></li>
+          <li><a href="#tabs-aftersales" onclick="switchCategory('aftersales')" style="color: #cbd5e1; text-decoration: none;">Aftersales &amp; Booking Servis</a></li>
+          <li><a href="#tabs-aftersales" onclick="switchCategory('aftersales'); openForm('complaint', document.querySelectorAll('#tabs-aftersales button')[3])" style="color: #cbd5e1; text-decoration: none;">Saran &amp; Keluhan</a></li>
+        </ul>
+      </div>
+
+      <!-- Kolom 3: Hubungi Kami -->
+      <div>
+        <h4 style="color: #ffffff; font-size: 13px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; margin: 0 0 12px 0;">
+          HUBUNGI KAMI
+        </h4>
+        <p style="margin: 0 0 10px 0; font-size: 14px; color: #cbd5e1;">
+          Jl. Danau Sunter Barat No.41 Blok A-3, RW.10, Sunter Agung, Kec. Tj. Priok, Jkt Utara, Daerah Khusus Ibukota Jakarta 14350
+        </p>
+        <p style="margin: 0 0 8px 0; font-size: 14px; color: #cbd5e1;">
+             Telp / WA: <a href="https://wa.me/6285117691115" target="_blank" style="color: #38bdf8; text-decoration: none;">0851-1769-1115</a>
+        </p>
+        <p style="margin: 0 0 8px 0; font-size: 14px; color: #cbd5e1;">
+          Web: <a href="https://jaecoosunter-gcp.id" target="_blank" style="color: #38bdf8; text-decoration: none;">jaecoosunter-gcp.id</a>
+        </p>
+        <p style="margin: 0; font-size: 14px; color: #94a3b8;">
+          Setiap Hari: 08.30 – 19.00 WIB
+        </p>
+      </div>
+
+    </div>
+  </footer>
 <script>
   const WA_SALES = "6285117691115";
   const WA_AFTERSALES = "6283154840168";
