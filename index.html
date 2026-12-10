@@ -439,12 +439,19 @@
         </form>
       </div>
 
-      <!-- TAHAP 2: DASHBOARD 5 PERTANYAAN MULTIPLE CHOICE -->
-      <div id="review-step-questions" style="display: none;">
-        <div style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 12px 16px; border-radius: 8px; margin-bottom: 18px;">
-          <span style="font-size: 12px; color: #166534; font-weight: 700; display: block;">✓ DATA SERVIS TERVERIFIKASI</span>
-          <span id="survey-customer-info" style="font-size: 14px; font-weight: 600; color: #0f172a;"></span>
-        </div>
+           <!-- TAHAP 2: DASHBOARD 5 PERTANYAAN FULL HALAMAN -->
+      <div id="review-step-questions" style="display: none; position: fixed; inset: 0; z-index: 9998; background: #f1f5f9; overflow-y: auto; padding: 20px 16px 40px 16px;">
+        <div style="max-width: 640px; margin: 0 auto; background: #ffffff; padding: 20px; border-radius: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.08);">
+          
+          <div style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 12px 16px; border-radius: 8px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+            <div>
+              <span style="font-size: 11px; color: #166534; font-weight: 700; display: block;">✓ DATA SERVIS TERVERIFIKASI</span>
+              <span id="survey-customer-info" style="font-size: 14px; font-weight: 700; color: #0f172a;"></span>
+            </div>
+            <button type="button" onclick="resetTampilanSurvey()" style="background: #e2e8f0; color: #334155; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">✕ Batal</button>
+          </div>
+
+          <h3 style="margin: 0 0 14px 0; font-size: 17px; color: #0f172a;">Survei Kepuasan Pelayanan Servis</h3>
 
         <form id="form-survey-questions" onsubmit="kirimHasilSurvey(event)">
           <div style="display: flex; flex-direction: column; gap: 16px;">
@@ -503,19 +510,20 @@
 
           <button type="submit" id="btn-submit-survey" class="submit-btn" style="margin-top: 20px;">Kirim Penilaian Sekarang</button>
         </form>
+        </div>
       </div>
-
-      <!-- TAHAP 3: UCAPAN TERIMA KASIH DARI DEALER -->
-      <div id="review-step-thanks" style="display: none; text-align: center; padding: 32px 20px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
-        <div style="font-size: 48px; margin-bottom: 12px;">🎉</div>
-        <h3 style="margin: 0 0 8px 0; color: #0f172a; font-size: 20px;">Terima Kasih Atas Penilaian Anda!</h3>
-        <p id="thanks-customer-name" style="margin: 0 0 12px 0; font-weight: 600; color: #1e40af; font-size: 15px;"></p>
-        <p style="margin: 0 auto 20px auto; max-width: 520px; color: #475569; font-size: 14px; line-height: 1.6;">
-          Masukan dan apresiasi Anda sangat berarti bagi <strong>Dealer Resmi OMODA &amp; JAECOO Sunter (GCP)</strong> untuk terus menjaga kualitas pelayanan purna jual terbaik bagi kendaraan Anda.
-        </p>
-        <button type="button" onclick="resetTampilanSurvey()" style="background: #0f172a; color: #ffffff; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600;">Selesai</button>
+           <!-- TAHAP 3: UCAPAN TERIMA KASIH FULL LAYAR -->
+      <div id="review-step-thanks" style="display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(11, 17, 26, 0.92); padding: 24px; justify-content: center; align-items: center;">
+        <div style="background: #ffffff; max-width: 440px; width: 100%; padding: 36px 24px; border-radius: 16px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.4);">
+          <div style="font-size: 54px; margin-bottom: 12px;">🎉</div>
+          <h3 style="margin: 0 0 8px 0; color: #0f172a; font-size: 22px; font-weight: 700;">Terima Kasih Atas Penilaian Anda!</h3>
+          <p id="thanks-customer-name" style="margin: 0 0 14px 0; font-weight: 700; color: #1d4ed8; font-size: 15px;"></p>
+          <p style="margin: 0 auto 24px auto; color: #475569; font-size: 14px; line-height: 1.6;">
+            Masukan dan apresiasi Anda sangat berarti bagi <strong>Dealer Resmi OMODA &amp; JAECOO Sunter (GCP)</strong> untuk terus menjaga kualitas pelayanan purna jual terbaik bagi kendaraan Anda.
+          </p>
+          <button type="button" onclick="resetTampilanSurvey()" style="background: #0f172a; color: #ffffff; border: none; padding: 12px 32px; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 600; width: 100%;">Selesai</button>
+        </div>
       </div>
-
     </div>
   </div>
   <!-- BAGIAN FOOTER ALAMAT JAECOO SUNTER -->
@@ -726,9 +734,11 @@
           btn.innerText = originalText;
           btn.disabled = false;
 
-          if (hasil.terdaftar) {
+                  if (hasil.terdaftar) {
             document.getElementById('review-step-verify').style.display = 'none';
-            document.getElementById('review-step-questions').style.display = 'block';
+            var qBox = document.getElementById('review-step-questions');
+            qBox.style.display = 'block';
+            qBox.scrollTop = 0;
             document.getElementById('survey-customer-info').innerText = nama + " — " + nopol;
           } else {
             alert("Maaf, Nomor Polisi " + nopol + " belum terdaftar dalam riwayat Booking Service atau Walk-In Service bengkel JAECOO Sunter.");
@@ -774,11 +784,11 @@
         headers: { "Content-Type": "text/plain" },
         body: JSON.stringify(payload)
       })
-      .then(function() {
+           .then(function() {
         btn.innerText = originalText;
         btn.disabled = false;
         document.getElementById('review-step-questions').style.display = 'none';
-        document.getElementById('review-step-thanks').style.display = 'block';
+        document.getElementById('review-step-thanks').style.display = 'flex';
         document.getElementById('thanks-customer-name').innerText = "Bapak/Ibu " + nama + " (" + nopol + ")";
       })
       .catch(function() {
@@ -788,7 +798,7 @@
       });
     }
 
-    // 3. RESET TAMPILAN SETELAH KLIK SELESAI
+    // 3. RESET TAMPILAN SETELAH KLIK SELESAI & KEMBALI KE MENU AWAL
     function resetTampilanSurvey() {
       document.getElementById('rev-nama').value = '';
       document.getElementById('rev-nopol').value = '';
@@ -796,8 +806,9 @@
       document.getElementById('review-step-thanks').style.display = 'none';
       document.getElementById('review-step-questions').style.display = 'none';
       document.getElementById('review-step-verify').style.display = 'block';
+      switchCategory('sales');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
 </script>
 </body>
 </html>
