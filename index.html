@@ -415,23 +415,106 @@
         </div>
         <button type="submit" class="submit-btn" style="background-color: #b83227;">Kirim Laporan Keluhan</button>
       </form>
-        <form id="form-review" class="hidden" onsubmit="prosesReviewGoogle(event)">
-        <div class="form-section-title">Ulasan Pelanggan Servis JAECOO Sunter</div>
+            <!-- 5. FORM PENILAIAN PELANGGAN (SURVEY KEPUASAN) -->
+    <div id="form-review" class="hidden">
+      
+      <!-- TAHAP 1: VERIFIKASI DATA SERVIS -->
+      <div id="review-step-verify">
+        <div class="form-section-title">Penilaian Kepuasan Pelanggan Servis JAECOO Sunter</div>
         <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
-          Khusus pelanggan yang telah melakukan servis di bengkel resmi JAECOO Sunter. Masukkan nama dan nomor polisi kendaraan Anda untuk verifikasi riwayat servis sebelum menuju halaman Google Review.
+          Khusus pelanggan yang telah melakukan servis di bengkel resmi JAECOO Sunter. Masukkan nama dan nomor polisi kendaraan Anda untuk memulai pengisian survei kepuasan.
         </p>
-        <div class="form-grid">
-          <div class="form-group">
-            <label>Nama Lengkap Customer *</label>
-            <input type="text" name="Nama" placeholder="Nama Anda sesuai data servis" required>
+        <form onsubmit="verifikasiCustomerSurvey(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Nama Lengkap Customer *</label>
+              <input type="text" id="rev-nama" placeholder="Nama Anda sesuai data servis" required>
+            </div>
+            <div class="form-group">
+              <label>Nomor Polisi Kendaraan *</label>
+              <input type="text" id="rev-nopol" placeholder="Contoh: B 1234 XYZ" required style="text-transform: uppercase;">
+            </div>
           </div>
-          <div class="form-group">
-            <label>Nomor Polisi Kendaraan *</label>
-            <input type="text" name="No_Polisi" placeholder="Contoh: B 1234 XYZ" required>
-          </div>
+          <button type="submit" id="btn-verify-survey" class="submit-btn" style="background: #1d4ed8;">Verifikasi &amp; Mulai Penilaian</button>
+        </form>
+      </div>
+
+      <!-- TAHAP 2: DASHBOARD 5 PERTANYAAN MULTIPLE CHOICE -->
+      <div id="review-step-questions" style="display: none;">
+        <div style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 12px 16px; border-radius: 8px; margin-bottom: 18px;">
+          <span style="font-size: 12px; color: #166534; font-weight: 700; display: block;">✓ DATA SERVIS TERVERIFIKASI</span>
+          <span id="survey-customer-info" style="font-size: 14px; font-weight: 600; color: #0f172a;"></span>
         </div>
-        <button type="submit" class="submit-btn" style="background-color: #1a73e8;">Verifikasi &amp; Lanjut ke Google Review</button>
-      </form>
+
+        <form id="form-survey-questions" onsubmit="kirimHasilSurvey(event)">
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            
+            <div style="background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid #e2e8f0;">
+              <p style="margin: 0 0 10px 0; font-weight: 600; font-size: 14px; color: #1e293b;">1. Seberapa puas Anda dengan kemudahan proses penjadwalan dan pendaftaran servis mobil Anda? *</p>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px;">
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq1" value="Sangat Puas" required> Sangat Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq1" value="Puas"> Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq1" value="Kurang Puas"> Kurang Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq1" value="Tidak Puas"> Tidak Puas</label>
+              </div>
+            </div>
+
+            <div style="background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid #e2e8f0;">
+              <p style="margin: 0 0 10px 0; font-weight: 600; font-size: 14px; color: #1e293b;">2. Seberapa puas Anda dengan keramahan serta kejelasan penjelasan dari Service Advisor dan staf kami? *</p>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px;">
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq2" value="Sangat Puas" required> Sangat Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq2" value="Puas"> Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq2" value="Kurang Puas"> Kurang Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq2" value="Tidak Puas"> Tidak Puas</label>
+              </div>
+            </div>
+
+            <div style="background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid #e2e8f0;">
+              <p style="margin: 0 0 10px 0; font-weight: 600; font-size: 14px; color: #1e293b;">3. Seberapa puas Anda dengan hasil penanganan keluhan dan perbaikan mobil Anda hari ini? *</p>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px;">
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq3" value="Sangat Puas" required> Sangat Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq3" value="Puas"> Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq3" value="Kurang Puas"> Kurang Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq3" value="Tidak Puas"> Tidak Puas</label>
+              </div>
+            </div>
+
+            <div style="background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid #e2e8f0;">
+              <p style="margin: 0 0 10px 0; font-weight: 600; font-size: 14px; color: #1e293b;">4. Seberapa puas Anda dengan keseluruhan pengalaman servis mobil di bengkel kami hari ini? *</p>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px;">
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq4" value="Sangat Puas" required> Sangat Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq4" value="Puas"> Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq4" value="Kurang Puas"> Kurang Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq4" value="Tidak Puas"> Tidak Puas</label>
+              </div>
+            </div>
+
+            <div style="background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid #e2e8f0;">
+              <p style="margin: 0 0 10px 0; font-weight: 600; font-size: 14px; color: #1e293b;">5. Seberapa puas Anda dengan kesesuaian antara biaya servis dan kualitas pelayanan yang Anda terima? *</p>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px;">
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq5" value="Sangat Puas" required> Sangat Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq5" value="Puas"> Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq5" value="Kurang Puas"> Kurang Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq5" value="Tidak Puas"> Tidak Puas</label>
+              </div>
+            </div>
+
+          </div>
+
+          <button type="submit" id="btn-submit-survey" class="submit-btn" style="margin-top: 20px;">Kirim Penilaian Sekarang</button>
+        </form>
+      </div>
+
+      <!-- TAHAP 3: UCAPAN TERIMA KASIH DARI DEALER -->
+      <div id="review-step-thanks" style="display: none; text-align: center; padding: 32px 20px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
+        <div style="font-size: 48px; margin-bottom: 12px;">🎉</div>
+        <h3 style="margin: 0 0 8px 0; color: #0f172a; font-size: 20px;">Terima Kasih Atas Penilaian Anda!</h3>
+        <p id="thanks-customer-name" style="margin: 0 0 12px 0; font-weight: 600; color: #1e40af; font-size: 15px;"></p>
+        <p style="margin: 0 auto 20px auto; max-width: 520px; color: #475569; font-size: 14px; line-height: 1.6;">
+          Masukan dan apresiasi Anda sangat berarti bagi <strong>Dealer Resmi OMODA &amp; JAECOO Sunter (GCP)</strong> untuk terus menjaga kualitas pelayanan purna jual terbaik bagi kendaraan Anda.
+        </p>
+        <button type="button" onclick="resetTampilanSurvey()" style="background: #0f172a; color: #ffffff; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600;">Selesai</button>
+      </div>
 
     </div>
   </div>
@@ -626,58 +709,95 @@
     }
   }
 
-  function prosesReviewGoogle(event) {
-    event.preventDefault();
-    var form = event.target;
-    var formData = new FormData(form);
-    var submitBtn = form.querySelector('.submit-btn');
-    var originalBtnText = submitBtn.innerText;
+    // 1. VERIFIKASI NAMA & NOMOR POLISI SEBELUM MASUK KE DASHBOARD PERTANYAAN
+    function verifikasiCustomerSurvey(event) {
+      event.preventDefault();
+      var nama = document.getElementById('rev-nama').value.trim();
+      var nopol = document.getElementById('rev-nopol').value.trim().toUpperCase();
+      var btn = document.getElementById('btn-verify-survey');
+      var originalText = btn.innerText;
 
-    var namaCustomer = formData.get('Nama');
-    var noPolisi = formData.get('No_Polisi');
+      btn.innerText = "Memverifikasi data servis...";
+      btn.disabled = true;
 
-    submitBtn.innerText = "Memverifikasi riwayat servis...";
-    submitBtn.disabled = true;
+      fetch(GOOGLE_SCRIPT_URL + "?cekNopol=" + encodeURIComponent(nopol))
+        .then(function(res) { return res.json(); })
+        .then(function(hasil) {
+          btn.innerText = originalText;
+          btn.disabled = false;
 
-    var linkReview = "https://www.google.com" + "/search?sca_esv=36812860bce05148&sxsrf=AKL5yDge885XTbqQD6z6guLceYjLLSuIiA:1796296838245&q=ulasan+jaecoo+sunter&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95c4y7s1JAkPpUcftmGkPJqW96_2-rqLh74Jzx4fffrfKPrUt1erUBFtZ6ozW30sJLXzjrsGGLDmSj1LPCd04_zEuINVUI&sa=X&ved=2ahUKEwiShtGXj7eYAxVBxzgGHbBkKAAQyNoBKAB6BAgtEAA&ictx=1&biw=1745&bih=870&dpr=1.1";
-
-    fetch(GOOGLE_SCRIPT_URL + "?cekNopol=" + encodeURIComponent(noPolisi))
-      .then(function(res) { return res.json(); })
-      .then(function(hasil) {
-        if (!hasil.terdaftar) {
-          submitBtn.innerText = originalBtnText;
-          submitBtn.disabled = false;
-          alert("Mohon maaf, Nomor Polisi " + noPolisi.toUpperCase() + " belum ditemukan dalam data riwayat servis JAECOO Sunter. Fitur ulasan ini hanya tersedia bagi pelanggan yang sudah melakukan servis.");
-          return;
-        }
-
-        var dataLogReview = {
-          jenisLayanan: "GOOGLE REVIEW",
-          Nama: namaCustomer,
-          No_WA: "-",
-          Model_Mobil: "-",
-          Detail: "No Polisi: " + noPolisi.toUpperCase() + " | Status: Terverifikasi Servis",
-          Catatan: "Klik Lanjut ke Google Review"
-        };
-
-        fetch(GOOGLE_SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(dataLogReview)
-        }).finally(function() {
-          submitBtn.innerText = originalBtnText;
-          submitBtn.disabled = false;
-          form.reset();
-          window.location.href = linkReview;
+          if (hasil.terdaftar) {
+            document.getElementById('review-step-verify').style.display = 'none';
+            document.getElementById('review-step-questions').style.display = 'block';
+            document.getElementById('survey-customer-info').innerText = nama + " — " + nopol;
+          } else {
+            alert("Maaf, Nomor Polisi " + nopol + " belum terdaftar dalam riwayat Booking Service atau Walk-In Service bengkel JAECOO Sunter.");
+          }
+        })
+        .catch(function() {
+          btn.innerText = originalText;
+          btn.disabled = false;
+          alert("Terjadi gangguan koneksi saat memverifikasi data. Silakan coba kembali.");
         });
+    }
+
+    // 2. KIRIM 5 JAWABAN KUESIONER KE GOOGLE SHEETS & TAMPILKAN UCAPAN TERIMA KASIH
+    function kirimHasilSurvey(event) {
+      event.preventDefault();
+      var nama = document.getElementById('rev-nama').value.trim();
+      var nopol = document.getElementById('rev-nopol').value.trim().toUpperCase();
+      var q1 = document.querySelector('input[name="sq1"]:checked').value;
+      var q2 = document.querySelector('input[name="sq2"]:checked').value;
+      var q3 = document.querySelector('input[name="sq3"]:checked').value;
+      var q4 = document.querySelector('input[name="sq4"]:checked').value;
+      var q5 = document.querySelector('input[name="sq5"]:checked').value;
+
+      var btn = document.getElementById('btn-submit-survey');
+      var originalText = btn.innerText;
+      btn.innerText = "Menyimpan penilaian...";
+      btn.disabled = true;
+
+      var payload = {
+        action: "submit_survey",
+        nama: nama,
+        nopol: nopol,
+        q1: q1,
+        q2: q2,
+        q3: q3,
+        q4: q4,
+        q5: q5
+      };
+
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify(payload)
+      })
+      .then(function() {
+        btn.innerText = originalText;
+        btn.disabled = false;
+        document.getElementById('review-step-questions').style.display = 'none';
+        document.getElementById('review-step-thanks').style.display = 'block';
+        document.getElementById('thanks-customer-name').innerText = "Bapak/Ibu " + nama + " (" + nopol + ")";
       })
       .catch(function() {
-        submitBtn.innerText = originalBtnText;
-        submitBtn.disabled = false;
-        alert("Gagal terhubung ke server verifikasi. Silakan periksa koneksi internet Anda dan coba lagi.");
+        btn.innerText = originalText;
+        btn.disabled = false;
+        alert("Gagal menyimpan penilaian. Silakan periksa koneksi internet Anda dan coba lagi.");
       });
-  }
+    }
+
+    // 3. RESET TAMPILAN SETELAH KLIK SELESAI
+    function resetTampilanSurvey() {
+      document.getElementById('rev-nama').value = '';
+      document.getElementById('rev-nopol').value = '';
+      document.getElementById('form-survey-questions').reset();
+      document.getElementById('review-step-thanks').style.display = 'none';
+      document.getElementById('review-step-questions').style.display = 'none';
+      document.getElementById('review-step-verify').style.display = 'block';
+    }
+
 </script>
 </body>
 </html>
