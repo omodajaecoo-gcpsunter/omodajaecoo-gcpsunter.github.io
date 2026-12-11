@@ -886,48 +886,250 @@
     </div>
   </div>
 </div>
-
+<div id="omjBookingPopupModal" style="display:none; position:fixed; inset:0; background:rgba(15, 23, 42, 0.78); z-index:100000; align-items:center; justify-content:center; padding:16px; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+  <div style="background:#ffffff; border-radius:16px; max-width:440px; width:100%; padding:32px 24px; text-align:center; box-shadow:0 20px 40px rgba(0,0,0,0.25);">
+    <div style="font-size:44px; margin-bottom:10px;">🎉</div>
+    <h2 style="color:#0f172a; margin:0 0 8px; font-size:22px;">Booking Service Berhasil!</h2>
+    <p style="color:#0f5132; font-weight:700; font-size:16px; margin:0 0 14px;">
+      Bapak/Ibu <span id="popNama">-</span> (<span id="popNopol">-</span> - <span id="popType">-</span>)
+    </p>
+    <div style="background:#ecfdf5; border:1px solid #0f5132; border-radius:12px; padding:14px; margin-bottom:16px;">
+      <div style="font-size:13px; color:#0f5132; margin-bottom:4px;">Anda Mendapatkan Jadwal:</div>
+      <div style="font-size:22px; font-weight:800; color:#0f5132;">Nomor Antrean <span id="popNomor">-</span></div>
+      <div style="font-size:16px; font-weight:700; color:#1e293b; margin-top:4px;">Pukul <span id="popJam">-</span></div>
+      <div style="font-size:12px; color:#64748b; margin-top:4px;">Tanggal: <span id="popTanggal">-</span></div>
+    </div>
+    <p style="color:#475569; font-size:13px; line-height:1.5; margin:0 0 20px;">
+      Terima kasih telah mempercayakan perawatan kendaraan Anda di Dealer Resmi <strong>OMODA &amp; JAECOO Sunter (GCP)</strong>.
+    </p>
+    <button type="button" onclick="tutupPopupLihatFullWeb()" style="background:#0f172a; color:#ffffff; border:none; border-radius:8px; padding:13px 20px; width:100%; font-size:15px; font-weight:600; cursor:pointer;">
+      Lihat Jadwal Antrean Full Web
+    </button>
+  </div>
+</div>
 <script>
   const SCRIPT_URL_BOOKING = (typeof GOOGLE_SCRIPT_URL !== "undefined") ? GOOGLE_SCRIPT_URL : "";
   const JADWAL_MAP = { 1: "08:30", 2: "08:30", 3: "09:30", 4: "09:30", 5: "10:30", 6: "10:30", 7: "11:30", 8: "11:30", 9: "13:30", 10: "13:30" };
 
-  let bookingState = { bookingId: null, nama: "", noHp: "", nopol: "", type: "", kategori: "", tanggal: "", selectedNo: null, selectedJam: "", changeCount: 0, bookedData: [] };
+  let bookingState = { bookingId: null, nama: "", noHp: "", nopol: "", type: "", kategori: "", tanggal: "", selectedNo: null, selectedJam: "", changeCount: 0, bookedData: new Array() };
+
+  function getTodayWIB() {
+    const now = new Date();
+    const offset = 7 * 60 * 60 * 1000;
+    return new Date(now.getTime() + offset).toISOString().split("T")[0];
+  }
 
   document.addEventListener("DOMContentLoaded", function() {
     const inputTanggal = document.querySelector('input[name="Tanggal_Servis"]');
-    if (inputTanggal) {
-      const bookingForm = inputTanggal.closest("form");
-      if (bookingForm) {
-        const jamSelect = bookingForm.querySelector('[name="Jam_Servis"]');
-        if (jamSelect) {
-          jamSelect.removeAttribute("required");
-          const jamGroup = jamSelect.closest(".form-group");
-          if (jamGroup) jamGroup.style.display = "none";
-        }
+    if (!inputTanggal) return;
+    const bookingForm = inputTanggal.closest("form");
+    if (!bookingForm) return;
 
-        bookingForm.addEventListener("submit", function(e) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
+    const jamSelect = bookingForm.querySelector('[name="Jam_Servis"]');
+    if (jamSelect) {
+      jamSelect.removeAttribute("required");
+      const jamGroup = jamSelect.closest(".form-group");
+      if (jamGroup) jamGroup.style.display = "none";
+    }
 
-          const elNama = bookingForm.querySelector('[name="Nama"]') || bookingForm.querySelector('input[type="text"]');
-          const elHp = bookingForm.querySelector('[name="No_HP"]') || bookingForm.querySelector('[name="No_WA"]') || bookingForm.querySelector('input[type="tel"]');
-          const elType = bookingForm.querySelector('[name="Model_Mobil"]');
-          const elNopol = bookingForm.querySelector('[name="No_Polisi"]');
-          const elKat = bookingForm.querySelector('[name="Jenis_Servis"]');
+    const leadBoard = document.createElement("div");
+    leadBoard.id = "omjInlineLeadBoard";
+    leadBoard.style.cssText = "background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:20px; margin-bottom:16px;";
 
-          bookingState.nama = elNama ? elNama.value : "Pelanggan";
-          bookingState.noHp = elHp ? elHp.value : "-";
-          bookingState.type = elType ? elType.value : "";
-          bookingState.nopol = elNopol ? elNopol.value.toUpperCase() : "";
-          bookingState.kategori = elKat ? elKat.value : "";
-          bookingState.tanggal = inputTanggal.value;
-          bookingState.selectedNo = null;
+    const todayStr = getTodayWIB();
+    inputTanggal.value = todayStr;
 
-          bukaDashboardSlot();
-        }, true);
+    leadBoard.innerHTML =
+      '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">' +
+        '<div>' +
+          '<h3 style="margin:0; color:#0f5132; font-size:18px;">Jadwal &amp; Antrean Booking Service</h3>' +
+          '<p style="margin:2px 0 0; color:#64748b; font-size:13px;">Cek ketersediaan slot sebelum melakukan booking</p>' +
+        '</div>' +
+        '<div style="display:flex; align-items:center; gap:8px;">' +
+          '<label for="inlineLeadDate" style="font-size:13px; font-weight:600; color:#334155;">Tanggal:</label>' +
+          '<input type="date" id="inlineLeadDate" value="' + todayStr + '" style="padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; font-weight:600; color:#0f5132;">' +
+        '</div>' +
+      '</div>' +
+      '<div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">' +
+        '<div style="background:#fef3c7; border:1px solid #f59e0b; border-radius:10px; padding:12px 16px; text-align:center;">' +
+          '<div style="font-size:12px; font-weight:600; color:#92400e; text-transform:uppercase;">Sudah Booking</div>' +
+          '<div style="font-size:24px; font-weight:800; color:#b45309; margin-top:2px;"><span id="inlineCountBooked">0</span> <span style="font-size:13px; font-weight:600;">Slot</span></div>' +
+        '</div>' +
+        '<div style="background:#dcfce7; border:1px solid #16a34a; border-radius:10px; padding:12px 16px; text-align:center;">' +
+          '<div style="font-size:12px; font-weight:600; color:#166534; text-transform:uppercase;">Masih Sisa</div>' +
+          '<div style="font-size:24px; font-weight:800; color:#15803d; margin-top:2px;"><span id="inlineCountRemain">10</span> <span style="font-size:13px; font-weight:600;">Slot</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<button type="button" id="btnMulaiIsiBooking" style="background:#0f5132; color:#ffffff; border:none; border-radius:8px; padding:14px 20px; width:100%; font-size:15px; font-weight:700; cursor:pointer; margin-bottom:16px; box-shadow:0 4px 12px rgba(15,81,50,0.2);">' +
+        '+ Klik Booking Service Sekarang' +
+      '</button>' +
+      '<div id="inlineLeadLoading" style="text-align:center; padding:10px; font-size:13px; color:#0f5132; font-weight:600;">Memuat jadwal antrean...</div>' +
+      '<div style="overflow-x:auto;">' +
+        '<table class="omj-slot-table" style="margin:0;">' +
+          '<thead>' +
+            '<tr>' +
+              '<th style="width:65px; text-align:center;">NO</th>' +
+              '<th>NOPOL</th>' +
+              '<th>TYPE</th>' +
+              '<th>KATEGORI</th>' +
+              '<th style="width:100px; text-align:center;">JAM</th>' +
+            '</tr>' +
+          '</thead>' +
+          '<tbody id="tbodyInlineLead"></tbody>' +
+        '</table>' +
+      '</div>';
+
+    bookingForm.parentNode.insertBefore(leadBoard, bookingForm);
+    bookingForm.style.display = "none";
+
+    const btnBackToLead = document.createElement("button");
+    btnBackToLead.type = "button";
+    btnBackToLead.textContent = "← Kembali ke Daftar Antrean Booking";
+    btnBackToLead.style.cssText = "background:#e2e8f0; color:#1e293b; border:none; border-radius:6px; padding:8px 14px; font-size:13px; font-weight:600; cursor:pointer; margin-bottom:14px;";
+    btnBackToLead.onclick = function() {
+      bookingForm.style.display = "none";
+      leadBoard.style.display = "block";
+      muatInlineLeadBoard(document.getElementById("inlineLeadDate").value);
+    };
+    bookingForm.insertBefore(btnBackToLead, bookingForm.firstChild);
+
+    document.getElementById("btnMulaiIsiBooking").onclick = function() {
+      const dipilihTgl = document.getElementById("inlineLeadDate").value || todayStr;
+      inputTanggal.value = dipilihTgl;
+      leadBoard.style.display = "none";
+      bookingForm.style.display = "block";
+      bookingForm.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    const inlineDateEl = document.getElementById("inlineLeadDate");
+    inlineDateEl.addEventListener("change", function() {
+      inputTanggal.value = this.value;
+      muatInlineLeadBoard(this.value);
+    });
+
+    muatInlineLeadBoard(todayStr);
+
+    bookingForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+
+      const elNama = bookingForm.querySelector('[name="Nama"]') || bookingForm.querySelector('input[type="text"]');
+      const elHp = bookingForm.querySelector('[name="No_HP"]') || bookingForm.querySelector('[name="No_WA"]') || bookingForm.querySelector('input[type="tel"]');
+      const elType = bookingForm.querySelector('[name="Model_Mobil"]');
+      const elNopol = bookingForm.querySelector('[name="No_Polisi"]');
+      const elKat = bookingForm.querySelector('[name="Jenis_Servis"]');
+
+      bookingState.nama = elNama ? elNama.value : "Pelanggan";
+      bookingState.noHp = elHp ? elHp.value : "-";
+      bookingState.type = elType ? elType.value : "";
+      bookingState.nopol = elNopol ? elNopol.value.toUpperCase() : "";
+      bookingState.kategori = elKat ? elKat.value : "";
+      bookingState.tanggal = inputTanggal.value;
+      bookingState.selectedNo = null;
+
+      bukaDashboardSlot();
+    }, true);
+  });
+
+  async function muatInlineLeadBoard(tanggal) {
+    const loadingEl = document.getElementById("inlineLeadLoading");
+    const tbody = document.getElementById("tbodyInlineLead");
+    if (!tbody) return;
+
+    loadingEl.style.display = "block";
+    renderTabelInlineLead(new Array());
+
+    try {
+      const res = await fetch(SCRIPT_URL_BOOKING + "?action=getSlots&tanggal=" + encodeURIComponent(tanggal) + "&t=" + Date.now());
+      const data = await res.json();
+      bookingState.bookedData = data;
+      renderTabelInlineLead(data);
+    } catch (err) {
+      renderTabelInlineLead(new Array());
+    }
+    loadingEl.style.display = "none";
+  }
+
+  function renderTabelInlineLead(dataList) {
+    const tbody = document.getElementById("tbodyInlineLead");
+    if (!tbody) return;
+    tbody.innerHTML = "";
+
+    const terisiCount = dataList.length;
+    const sisaCount = Math.max(0, 10 - terisiCount);
+    const elBooked = document.getElementById("inlineCountBooked");
+    const elRemain = document.getElementById("inlineCountRemain");
+    if (elBooked) elBooked.textContent = terisiCount;
+    if (elRemain) elRemain.textContent = sisaCount;
+
+    const btnMulai = document.getElementById("btnMulaiIsiBooking");
+    if (btnMulai) {
+      if (sisaCount === 0) {
+        btnMulai.disabled = true;
+        btnMulai.textContent = "Kuota Booking Tanggal Ini Sudah Penuh (10/10)";
+        btnMulai.style.background = "#94a3b8";
+      } else {
+        btnMulai.disabled = false;
+        btnMulai.textContent = "+ Klik Booking Service Sekarang (Tersisa " + sisaCount + " Slot)";
+        btnMulai.style.background = "#0f5132";
       }
     }
-  });
+
+    for (let no = 1; no <= 10; no++) {
+      const tr = document.createElement("tr");
+      if (no % 2 === 0 && no < 10) tr.classList.add("omj-slot-row-pair");
+
+      const terisi = dataList.find(function(item) { return Number(item.no) === no; });
+
+      const tdNo = document.createElement("td");
+      tdNo.style.textAlign = "center";
+      const badge = document.createElement("span");
+      badge.textContent = no;
+      badge.style.cssText = terisi
+        ? "display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#cbd5e1;color:#475569;font-weight:700;font-size:13px;"
+        : "display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#e6f4ea;border:1.5px solid #0f5132;color:#0f5132;font-weight:700;font-size:13px;";
+      tdNo.appendChild(badge);
+
+      const tdNopol = document.createElement("td");
+      const tdType = document.createElement("td");
+      const tdKat = document.createElement("td");
+
+      if (terisi) {
+        const maskedNopol = terisi.nopol.length > 4 ? terisi.nopol.slice(0, 3) + "***" + terisi.nopol.slice(-2) : terisi.nopol;
+        tdNopol.style.cssText = "color:#64748b;font-weight:600;";
+        tdNopol.textContent = maskedNopol + " (Terisi)";
+        tdType.style.color = "#64748b";
+        tdType.textContent = terisi.type;
+        tdKat.style.color = "#64748b";
+        tdKat.textContent = terisi.kategori;
+      } else {
+        tdNopol.style.cssText = "color:#16a34a;font-weight:600;";
+        tdNopol.textContent = "Tersedia";
+        tdType.textContent = "-";
+        tdKat.textContent = "-";
+      }
+
+      tr.appendChild(tdNo);
+      tr.appendChild(tdNopol);
+      tr.appendChild(tdType);
+      tr.appendChild(tdKat);
+
+      if (no % 2 === 1) {
+        const tdJam = document.createElement("td");
+        tdJam.rowSpan = 2;
+        tdJam.style.textAlign = "center";
+        tdJam.style.background = "#f8fafc";
+        tdJam.style.borderLeft = "1px solid #e2e8f0";
+        const jamSpan = document.createElement("span");
+        jamSpan.className = "jam-badge";
+        jamSpan.textContent = JADWAL_MAP[no];
+        tdJam.appendChild(jamSpan);
+        tr.appendChild(tdJam);
+      }
+
+      tbody.appendChild(tr);
+    }
+  }
 
   async function bukaDashboardSlot() {
     document.getElementById("omjThankYouPage").style.display = "none";
@@ -990,13 +1192,19 @@
 
       if (terisi) {
         const maskedNopol = terisi.nopol.length > 4 ? terisi.nopol.slice(0, 3) + "***" + terisi.nopol.slice(-2) : terisi.nopol;
-        tdNopol.innerHTML = '<span style="color:#64748b;font-weight:600;">' + maskedNopol + ' (Terisi)</span>';
-        tdType.innerHTML = '<span style="color:#64748b;">' + terisi.type + '</span>';
-        tdKat.innerHTML = '<span style="color:#64748b;">' + terisi.kategori + '</span>';
+        tdNopol.style.cssText = "color:#64748b;font-weight:600;";
+        tdNopol.textContent = maskedNopol + " (Terisi)";
+        tdType.style.color = "#64748b";
+        tdType.textContent = terisi.type;
+        tdKat.style.color = "#64748b";
+        tdKat.textContent = terisi.kategori;
       } else if (isMyTempChoice) {
-        tdNopol.innerHTML = '<strong style="color:#0f5132;">' + bookingState.nopol + '</strong>';
-        tdType.innerHTML = '<strong style="color:#0f5132;">' + bookingState.type + '</strong>';
-        tdKat.innerHTML = '<strong style="color:#0f5132;">' + bookingState.kategori + '</strong>';
+        tdNopol.style.cssText = "color:#0f5132;font-weight:700;";
+        tdNopol.textContent = bookingState.nopol;
+        tdType.style.cssText = "color:#0f5132;font-weight:700;";
+        tdType.textContent = bookingState.type;
+        tdKat.style.cssText = "color:#0f5132;font-weight:700;";
+        tdKat.textContent = bookingState.kategori;
       } else {
         tdNopol.textContent = "-";
         tdType.textContent = "-";
@@ -1014,7 +1222,10 @@
         tdJam.style.textAlign = "center";
         tdJam.style.background = "#f8fafc";
         tdJam.style.borderLeft = "1px solid #e2e8f0";
-        tdJam.innerHTML = '<span class="jam-badge">' + JADWAL_MAP[no] + '</span>';
+        const jamSpan = document.createElement("span");
+        jamSpan.className = "jam-badge";
+        jamSpan.textContent = JADWAL_MAP[no];
+        tdJam.appendChild(jamSpan);
         tr.appendChild(tdJam);
       }
 
@@ -1074,9 +1285,17 @@
     }
   }
 
-   function tampilkanNotifikasiTerimaKasih() {
+  function tampilkanNotifikasiTerimaKasih() {
     document.getElementById("omjSlotDashboard").style.display = "none";
     document.getElementById("omjThankYouPage").style.display = "block";
+
+    document.getElementById("popNama").textContent = bookingState.nama;
+    document.getElementById("popNopol").textContent = bookingState.nopol;
+    document.getElementById("popType").textContent = bookingState.type;
+    document.getElementById("popNomor").textContent = bookingState.selectedNo;
+    document.getElementById("popJam").textContent = bookingState.selectedJam + " WIB";
+    document.getElementById("popTanggal").textContent = bookingState.tanggal;
+    document.getElementById("omjBookingPopupModal").style.display = "flex";
 
     document.getElementById("tyNama").textContent = bookingState.nama;
     document.getElementById("tyNomor").textContent = bookingState.selectedNo;
@@ -1120,14 +1339,20 @@
       const tdKat = document.createElement("td");
 
       if (isMyBooking) {
-        tdNopol.innerHTML = '<strong style="color:#0f5132;">' + bookingState.nopol + ' (Booking Anda)</strong>';
-        tdType.innerHTML = '<strong style="color:#0f5132;">' + bookingState.type + '</strong>';
-        tdKat.innerHTML = '<strong style="color:#0f5132;">' + bookingState.kategori + '</strong>';
+        tdNopol.style.cssText = "color:#0f5132;font-weight:700;";
+        tdNopol.textContent = bookingState.nopol + " (Booking Anda)";
+        tdType.style.cssText = "color:#0f5132;font-weight:700;";
+        tdType.textContent = bookingState.type;
+        tdKat.style.cssText = "color:#0f5132;font-weight:700;";
+        tdKat.textContent = bookingState.kategori;
       } else if (terisiLain) {
         const maskedNopol = terisiLain.nopol.length > 4 ? terisiLain.nopol.slice(0, 3) + "***" + terisiLain.nopol.slice(-2) : terisiLain.nopol;
-        tdNopol.innerHTML = '<span style="color:#64748b;font-weight:600;">' + maskedNopol + ' (Terisi)</span>';
-        tdType.innerHTML = '<span style="color:#64748b;">' + terisiLain.type + '</span>';
-        tdKat.innerHTML = '<span style="color:#64748b;">' + terisiLain.kategori + '</span>';
+        tdNopol.style.cssText = "color:#64748b;font-weight:600;";
+        tdNopol.textContent = maskedNopol + " (Terisi)";
+        tdType.style.color = "#64748b";
+        tdType.textContent = terisiLain.type;
+        tdKat.style.color = "#64748b";
+        tdKat.textContent = terisiLain.kategori;
       } else {
         tdNopol.textContent = "-";
         tdType.textContent = "-";
@@ -1145,7 +1370,10 @@
         tdJam.style.textAlign = "center";
         tdJam.style.background = "#f8fafc";
         tdJam.style.borderLeft = "1px solid #e2e8f0";
-        tdJam.innerHTML = '<span class="jam-badge">' + JADWAL_MAP[no] + '</span>';
+        const jamSpan = document.createElement("span");
+        jamSpan.className = "jam-badge";
+        jamSpan.textContent = JADWAL_MAP[no];
+        tdJam.appendChild(jamSpan);
         tr.appendChild(tdJam);
       }
 
@@ -1154,6 +1382,10 @@
 
     const btnUbah = document.getElementById("btnUbahAntrean");
     btnUbah.style.display = (bookingState.changeCount >= 1) ? "none" : "inline-block";
+  }
+
+  function tutupPopupLihatFullWeb() {
+    document.getElementById("omjBookingPopupModal").style.display = "none";
   }
 
   function prosesUbahNomor() {
@@ -1176,12 +1408,12 @@
   }
 
   function selesaiKembaliAwal() {
+    document.getElementById("omjBookingPopupModal").style.display = "none";
     document.getElementById("omjThankYouPage").style.display = "none";
     document.getElementById("omjSlotDashboard").style.display = "none";
-    bookingState = { bookingId: null, nama: "", noHp: "", nopol: "", type: "", kategori: "", tanggal: "", selectedNo: null, selectedJam: "", changeCount: 0, bookedData: [] };
+    bookingState = { bookingId: null, nama: "", noHp: "", nopol: "", type: "", kategori: "", tanggal: "", selectedNo: null, selectedJam: "", changeCount: 0, bookedData: new Array() };
     window.location.href = window.location.pathname;
   }
 </script>
-
 </body>
 </html>
