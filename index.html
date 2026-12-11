@@ -818,16 +818,38 @@
   .omj-btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
   .omj-btn-warning { background: #f59e0b; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; }
   .omj-btn-secondary { background: #1e293b; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; }
-      /* === TAMPILAN PRESISI LAYAR HP (MOBILE RESPONSIVE) === */
+   /* === TAMPILAN FULL MELEBAR DI PC & HP === */
+  #omjInlineLeadBoard {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    grid-column: 1 / -1 !important;
+  }
+  .omj-slot-table th, .omj-slot-table td {
+    white-space: nowrap;
+  }
+  .omj-slot-table td:nth-child(4) {
+    white-space: normal;
+  }
   @media (max-width: 640px) {
-    .omj-full-overlay { padding: 12px 8px; }
-    .omj-overlay-card { padding: 16px 12px; border-radius: 10px; }
-    #omjInlineLeadBoard { padding: 14px 10px !important; }
-    .omj-slot-table { font-size: 12px; }
-    .omj-slot-table th { padding: 8px 4px; font-size: 11px; }
-    .omj-slot-table td { padding: 8px 4px; word-break: break-word; }
-    .btn-no-slot { width: 30px; height: 30px; font-size: 12px; }
-    .jam-badge { padding: 4px 6px; font-size: 11px; }
+    body, .container, .card, .form-container, .main-content {
+      padding-left: 4px !important;
+      padding-right: 4px !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      max-width: 100% !important;
+      width: 100% !important;
+    }
+    .omj-full-overlay { padding: 8px 4px; }
+    .omj-overlay-card { padding: 14px 8px; border-radius: 8px; }
+    #omjInlineLeadBoard {
+      padding: 12px 6px !important;
+      border-radius: 8px !important;
+    }
+    .omj-slot-table { font-size: 11px; width: 100%; }
+    .omj-slot-table th { padding: 7px 3px; font-size: 10px; }
+    .omj-slot-table td { padding: 7px 3px; line-height: 1.3; }
+    .btn-no-slot { width: 26px; height: 26px; font-size: 11px; }
+    .jam-badge { padding: 3px 5px; font-size: 10px; }
   }
 </style>
 
@@ -990,8 +1012,8 @@
         '</table>' +
       '</div>';
 
-    let bookingTabSection = inputTanggal.parentElement;
-    while (bookingTabSection && bookingTabSection !== bookingForm && bookingTabSection.parentElement !== bookingForm) {
+     let bookingTabSection = inputTanggal.closest(".tab-content, .tab-pane, .form-section") || bookingForm;
+    if (bookingTabSection.classList.contains("form-grid") || bookingTabSection.classList.contains("form-group")) {
       bookingTabSection = bookingTabSection.parentElement;
     }
 
