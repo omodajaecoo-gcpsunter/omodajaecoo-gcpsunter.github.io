@@ -979,8 +979,31 @@
         '</table>' +
       '</div>';
 
-    bookingForm.parentNode.insertBefore(leadBoard, bookingForm);
+      const tabContainer = bookingForm.parentElement;
+    tabContainer.insertBefore(leadBoard, bookingForm);
     bookingForm.style.display = "none";
+
+    function sinkronVisibilitasLeadBoard() {
+      let el = tabContainer;
+      let tersembunyi = false;
+      while (el && el !== document.body) {
+        if (window.getComputedStyle(el).display === "none") {
+          tersembunyi = true;
+          break;
+        }
+        el = el.parentElement;
+      }
+      if (tersembunyi) {
+        leadBoard.style.display = "none";
+      } else if (bookingForm.style.display === "none") {
+        leadBoard.style.display = "block";
+      }
+    }
+    document.addEventListener("click", function() {
+      setTimeout(sinkronVisibilitasLeadBoard, 30);
+    });
+    sinkronVisibilitasLeadBoard();
+
 
     const btnBackToLead = document.createElement("button");
     btnBackToLead.type = "button";
