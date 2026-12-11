@@ -1224,7 +1224,7 @@
     }
   }
 
-  async function bukaDashboardSlot() {
+   async function bukaDashboardSlot() {
     document.getElementById("omjThankYouPage").style.display = "none";
     document.getElementById("omjSlotDashboard").style.display = "block";
     document.getElementById("displayTanggalBooking").textContent = bookingState.tanggal;
@@ -1252,9 +1252,17 @@
     }
 
     document.getElementById("loadingSlotsMsg").style.display = "none";
+
+    if (bookingState.bookedData.length >= 10) {
+      alert("Maaf, kuota booking service pada tanggal " + bookingState.tanggal + " sudah penuh (10/10). Silakan pilih tanggal yang lain.");
+      tutupDashboardSlot();
+      const inputTgl = document.querySelector('input[name="Tanggal_Servis"]');
+      if (inputTgl) inputTgl.focus();
+      return;
+    }
+
     renderTabelSlot();
   }
-
   function renderTabelSlot() {
     const tbody = document.getElementById("tbodySlotAntrean");
     tbody.innerHTML = "";
