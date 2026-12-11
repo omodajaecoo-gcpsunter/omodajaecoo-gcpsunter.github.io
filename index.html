@@ -979,50 +979,65 @@
         '</table>' +
       '</div>';
 
-      const tabContainer = bookingForm.parentElement;
-    tabContainer.insertBefore(leadBoard, bookingForm);
-    bookingForm.style.display = "none";
-
-    function sinkronVisibilitasLeadBoard() {
-      let el = tabContainer;
-      let tersembunyi = false;
-      while (el && el !== document.body) {
-        if (window.getComputedStyle(el).display === "none") {
-          tersembunyi = true;
-          break;
-        }
-        el = el.parentElement;
-      }
-      if (tersembunyi) {
-        leadBoard.style.display = "none";
-      } else if (bookingForm.style.display === "none") {
-        leadBoard.style.display = "block";
-      }
+      let bookingTabSection = inputTanggal.parentElement;
+    while (bookingTabSection && bookingTabSection !== bookingForm && bookingTabSection.parentElement !== bookingForm) {
+      bookingTabSection = bookingTabSection.parentElement;
     }
-    document.addEventListener("click", function() {
-      setTimeout(sinkronVisibilitasLeadBoard, 30);
-    });
-    sinkronVisibilitasLeadBoard();
 
+    const originalBookingChildren = Array.from(bookingTabSection.children);
+    originalBookingChildren.forEach(function(child) {
+      child.style.display = "none";
+    });
+
+    bookingTabSection.insertBefore(leadBoard, bookingTabSection.firstChild);
 
     const btnBackToLead = document.createElement("button");
     btnBackToLead.type = "button";
     btnBackToLead.textContent = "← Kembali ke Daftar Antrean Booking";
-    btnBackToLead.style.cssText = "background:#e2e8f0; color:#1e293b; border:none; border-radius:6px; padding:8px 14px; font-size:13px; font-weight:600; cursor:pointer; margin-bottom:14px;";
+    btnBackToLead.style.cssText = "background:#e2e8f0; color:#1e293b; border:none; border-radius:6px; padding:8px 14px; font-size:13px; font-weight:600; cursor:pointer; margin-bottom:14px; display:none;";
     btnBackToLead.onclick = function() {
-      bookingForm.style.display = "none";
+      btnBackToLead.style.display = "none";
+      originalBookingChildren.forEach(function(child) { child.style.display = "none"; });
       leadBoard.style.display = "block";
       muatInlineLeadBoard(document.getElementById("inlineLeadDate").value);
     };
-    bookingForm.insertBefore(btnBackToLead, bookingForm.firstChild);
+    bookingTabSection.insertBefore(btnBackToLead, leadBoard.nextSibling);
 
     document.getElementById("btnMulaiIsiBooking").onclick = function() {
       const dipilihTgl = document.getElementById("inlineLeadDate").value || todayStr;
       inputTanggal.value = dipilihTgl;
       leadBoard.style.display = "none";
-      bookingForm.style.display = "block";
-      bookingForm.scrollIntoView({ behavior: "smooth", block: "start" });
+      btnBackToLead.style.display = "inline-block";
+      originalBookingChildren.forEach(function(child) { child.style.display = ""; });
+      bookingTabSection.scrollIntoView({ behavior: "smooth", block: "start" });
     };
+
+    function cekTabBookingAktif() {
+      const semuaTombol = Array.from(document.querySelectorAll("button, .tab-btn, .sub-tab-btn"));
+      const tombolBooking = semuaTombol.find(function(b) {
+        return b.textContent && b.textContent.indexOf("1. Booking Service") !== -1;
+      });
+
+      const bookingSedangAktif = tombolBooking &&
+        (tombolBooking.classList.contains("active") || window.getComputedStyle(tombolBooking).backgroundColor === "rgb(15, 81, 50)" || window.getComputedStyle(tombolBooking).color === "rgb(255, 255, 255)");
+
+      const afterSalesTerlihat = tombolBooking && tombolBooking.offsetParent !== null;
+
+      if (!bookingSedangAktif || !afterSalesTerlihat) {
+        leadBoard.style.display = "none";
+        btnBackToLead.style.display = "none";
+      } else {
+        const formSedangTerbuka = originalBookingChildren.some(function(c) { return c.style.display !== "none"; });
+        if (!formSedangTerbuka) {
+          leadBoard.style.display = "block";
+        }
+      }
+    }
+
+    document.addEventListener("click", function() {
+      setTimeout(cekTabBookingAktif, 20);
+    });
+    cekTabBookingAktif();
 
     const inlineDateEl = document.getElementById("inlineLeadDate");
     inlineDateEl.addEventListener("change", function() {
@@ -1033,14 +1048,16 @@
     muatInlineLeadBoard(todayStr);
 
     bookingForm.addEventListener("submit", function(e) {
+      if (window.getComputedStyle(bookingTabSection).display === "none") return;
+
       e.preventDefault();
       e.stopImmediatePropagation();
 
-      const elNama = bookingForm.querySelector('[name="Nama"]') || bookingForm.querySelector('input[type="text"]');
-      const elHp = bookingForm.querySelector('[name="No_HP"]') || bookingForm.querySelector('[name="No_WA"]') || bookingForm.querySelector('input[type="tel"]');
-      const elType = bookingForm.querySelector('[name="Model_Mobil"]');
-      const elNopol = bookingForm.querySelector('[name="No_Polisi"]');
-      const elKat = bookingForm.querySelector('[name="Jenis_Servis"]');
+      const elNama = bookingTabSection.querySelector('[name="Nama"]') || bookingForm.querySelector('[name="Nama"]') || bookingForm.querySelector('input[type="text"]');
+      const elHp = bookingTabSection.querySelector('[name="No_HP"]') || bookingTabSection.querySelector('[name="No_WA"]') || bookingForm.querySelector('[name="No_HP"]') || bookingForm.querySelector('[name="No_WA"]') || bookingForm.querySelector('input[type="tel"]');
+      const elType = bookingTabSection.querySelector('[name="Model_Mobil"]') || bookingForm.querySelector('[name="Model_Mobil"]');
+      const elNopol = bookingTabSection.querySelector('[name="No_Polisi"]') || bookingForm.querySelector('[name="No_Polisi"]');
+      const elKat = bookingTabSection.querySelector('[name="Jenis_Servis"]') || bookingForm.querySelector('[name="Jenis_Servis"]');
 
       bookingState.nama = elNama ? elNama.value : "Pelanggan";
       bookingState.noHp = elHp ? elHp.value : "-";
