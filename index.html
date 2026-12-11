@@ -818,6 +818,17 @@
   .omj-btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
   .omj-btn-warning { background: #f59e0b; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; }
   .omj-btn-secondary { background: #1e293b; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+      /* === TAMPILAN PRESISI LAYAR HP (MOBILE RESPONSIVE) === */
+  @media (max-width: 640px) {
+    .omj-full-overlay { padding: 12px 8px; }
+    .omj-overlay-card { padding: 16px 12px; border-radius: 10px; }
+    #omjInlineLeadBoard { padding: 14px 10px !important; }
+    .omj-slot-table { font-size: 12px; }
+    .omj-slot-table th { padding: 8px 4px; font-size: 11px; }
+    .omj-slot-table td { padding: 8px 4px; word-break: break-word; }
+    .btn-no-slot { width: 30px; height: 30px; font-size: 12px; }
+    .jam-badge { padding: 4px 6px; font-size: 11px; }
+  }
 </style>
 
 <div id="omjSlotDashboard" class="omj-full-overlay">
@@ -979,40 +990,22 @@
         '</table>' +
       '</div>';
 
-      let bookingTabSection = inputTanggal.parentElement;
+    let bookingTabSection = inputTanggal.parentElement;
     while (bookingTabSection && bookingTabSection !== bookingForm && bookingTabSection.parentElement !== bookingForm) {
       bookingTabSection = bookingTabSection.parentElement;
     }
 
-    const originalBookingChildren = Array.from(bookingTabSection.children);
-    originalBookingChildren.forEach(function(child) {
-      child.style.display = "none";
-    });
-
-    bookingTabSection.insertBefore(leadBoard, bookingTabSection.firstChild);
+    let modeIsiForm = false;
 
     const btnBackToLead = document.createElement("button");
     btnBackToLead.type = "button";
     btnBackToLead.textContent = "← Kembali ke Daftar Antrean Booking";
-    btnBackToLead.style.cssText = "background:#e2e8f0; color:#1e293b; border:none; border-radius:6px; padding:8px 14px; font-size:13px; font-weight:600; cursor:pointer; margin-bottom:14px; display:none;";
-    btnBackToLead.onclick = function() {
-      btnBackToLead.style.display = "none";
-      originalBookingChildren.forEach(function(child) { child.style.display = "none"; });
-      leadBoard.style.display = "block";
-      muatInlineLeadBoard(document.getElementById("inlineLeadDate").value);
-    };
+    btnBackToLead.style.cssText = "background:#e2e8f0; color:#1e293b; border:none; border-radius:6px; padding:10px 14px; font-size:13px; font-weight:600; cursor:pointer; margin-bottom:14px; display:none; width:100%;";
+
+    bookingTabSection.insertBefore(leadBoard, bookingTabSection.firstChild);
     bookingTabSection.insertBefore(btnBackToLead, leadBoard.nextSibling);
 
-    document.getElementById("btnMulaiIsiBooking").onclick = function() {
-      const dipilihTgl = document.getElementById("inlineLeadDate").value || todayStr;
-      inputTanggal.value = dipilihTgl;
-      leadBoard.style.display = "none";
-      btnBackToLead.style.display = "inline-block";
-      originalBookingChildren.forEach(function(child) { child.style.display = ""; });
-      bookingTabSection.scrollIntoView({ behavior: "smooth", block: "start" });
-    };
-
-    function cekTabBookingAktif() {
+    function aturTampilanTabBooking() {
       const semuaTombol = Array.from(document.querySelectorAll("button, .tab-btn, .sub-tab-btn"));
       const tombolBooking = semuaTombol.find(function(b) {
         return b.textContent && b.textContent.indexOf("1. Booking Service") !== -1;
@@ -1020,24 +1013,49 @@
 
       const bookingSedangAktif = tombolBooking &&
         (tombolBooking.classList.contains("active") || window.getComputedStyle(tombolBooking).backgroundColor === "rgb(15, 81, 50)" || window.getComputedStyle(tombolBooking).color === "rgb(255, 255, 255)");
-
       const afterSalesTerlihat = tombolBooking && tombolBooking.offsetParent !== null;
 
+      const elemenAsli = Array.from(bookingTabSection.children).filter(function(el) {
+        return el !== leadBoard && el !== btnBackToLead;
+      });
+
       if (!bookingSedangAktif || !afterSalesTerlihat) {
+        modeIsiForm = false;
         leadBoard.style.display = "none";
         btnBackToLead.style.display = "none";
       } else {
-        const formSedangTerbuka = originalBookingChildren.some(function(c) { return c.style.display !== "none"; });
-        if (!formSedangTerbuka) {
+        if (!modeIsiForm) {
           leadBoard.style.display = "block";
+          btnBackToLead.style.display = "none";
+          elemenAsli.forEach(function(el) { el.style.display = "none"; });
+        } else {
+          leadBoard.style.display = "none";
+          btnBackToLead.style.display = "block";
+          elemenAsli.forEach(function(el) { el.style.display = ""; });
         }
       }
     }
 
-    document.addEventListener("click", function() {
-      setTimeout(cekTabBookingAktif, 20);
+    btnBackToLead.onclick = function() {
+      modeIsiForm = false;
+      aturTampilanTabBooking();
+      muatInlineLeadBoard(document.getElementById("inlineLeadDate").value);
+    };
+
+    document.getElementById("btnMulaiIsiBooking").onclick = function() {
+      const dipilihTgl = document.getElementById("inlineLeadDate").value || todayStr;
+      inputTanggal.value = dipilihTgl;
+      modeIsiForm = true;
+      aturTampilanTabBooking();
+      bookingTabSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    document.addEventListener("click", function(e) {
+      if (e.target && e.target.closest("button")) {
+        setTimeout(aturTampilanTabBooking, 30);
+      }
     });
-    cekTabBookingAktif();
+    aturTampilanTabBooking();
 
     const inlineDateEl = document.getElementById("inlineLeadDate");
     inlineDateEl.addEventListener("change", function() {
@@ -1126,8 +1144,8 @@
       const badge = document.createElement("span");
       badge.textContent = no;
       badge.style.cssText = terisi
-        ? "display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#cbd5e1;color:#475569;font-weight:700;font-size:13px;"
-        : "display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#e6f4ea;border:1.5px solid #0f5132;color:#0f5132;font-weight:700;font-size:13px;";
+         ? "display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#cbd5e1;color:#475569;font-weight:700;font-size:11px;"
+        : "display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#e6f4ea;border:1.5px solid #0f5132;color:#0f5132;font-weight:700;font-size:11px;";
       tdNo.appendChild(badge);
 
       const tdNopol = document.createElement("td");
