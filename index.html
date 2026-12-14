@@ -1826,6 +1826,80 @@
     win.focus();
     setTimeout(() => { win.print(); }, 400);
   }
+    // === PERBAIKAN TOMBOL ORANYE (WALK-IN HARI H) & TOMBOL HIJAU (BOOKING H+1) ===
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("#btnMulaiIsiBooking");
+    if (!btn || btn.disabled) return;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    const teksTombol = (btn.textContent || "").trim();
+    const pilihTglEl = document.getElementById("inlineLeadDate");
+    const dipilihTgl = pilihTglEl ? pilihTglEl.value : "";
+
+    // 1. TOMBOL ORANYE (HARI H -> MUNCULKAN FORM WALK-IN)
+    if (teksTombol.includes("Walk-In")) {
+      const formWalkin = document.getElementById("form-walkin");
+      const tabelJadwal = document.getElementById("tbodyInlineLead");
+      const papanJadwal = tabelJadwal ? tabelJadwal.closest("div").parentElement : btn.parentElement;
+
+      if (formWalkin && papanJadwal) {
+        papanJadwal.style.display = "none";
+
+        let btnKembali = document.getElementById("btn-kembali-jadwal-booking");
+        if (!btnKembali) {
+          btnKembali = document.createElement("button");
+          btnKembali.id = "btn-kembali-jadwal-booking";
+          btnKembali.type = "button";
+          btnKembali.textContent = "← Kembali ke Jadwal & Pilih Tanggal Booking Lain";
+          btnKembali.style.cssText = "margin-bottom: 14px; padding: 10px 14px; background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; width: 100%; text-align: left;";
+          btnKembali.onclick = function() {
+            formWalkin.classList.add("hidden");
+            formWalkin.style.display = "none";
+            btnKembali.style.display = "none";
+            papanJadwal.style.display = "block";
+          };
+          formWalkin.insertBefore(btnKembali, formWalkin.firstChild);
+        }
+        btnKembali.style.display = "block";
+
+        const tglWalkin = formWalkin.querySelector('input[name="Tanggal_Servis"]');
+        if (tglWalkin && dipilihTgl) tglWalkin.value = dipilihTgl;
+
+        formWalkin.classList.remove("hidden");
+        formWalkin.style.setProperty("display", "block", "important");
+        papanJadwal.parentElement.appendChild(formWalkin);
+        formWalkin.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      return;
+    }
+
+    // 2. TOMBOL HIJAU (H+1 -> FORM DATA DIRI -> PILIH SLOT ANTREAN)
+    if (teksTombol.includes("Click For Booking")) {
+      const formBooking = document.getElementById("form-booking");
+      const tabelJadwal = document.getElementById("tbodyInlineLead");
+      const papanJadwal = tabelJadwal ? tabelJadwal.closest("div").parentElement : btn.parentElement;
+
+      if (typeof inputTanggal !== "undefined" && inputTanggal && dipilihTgl) {
+        inputTanggal.value = dipilihTgl;
+      }
+      if (typeof modeIsiForm !== "undefined") {
+        modeIsiForm = true;
+      }
+      if (typeof aturTampilanTabBooking === "function") {
+        aturTampilanTabBooking();
+      }
+      if (formBooking && papanJadwal && window.getComputedStyle(formBooking).display === "none") {
+        papanJadwal.style.display = "none";
+        const tglInp = formBooking.querySelector('input[name="Tanggal_Servis"]');
+        if (tglInp && dipilihTgl) tglInp.value = dipilihTgl;
+        formBooking.classList.remove("hidden");
+        formBooking.style.setProperty("display", "block", "important");
+        formBooking.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  }, true);
 </script>
 </body>
 </html>
