@@ -2000,7 +2000,7 @@
   }
   setInterval(updateJamBoard, 1000);
 
-  async function cariStatusKendaraan() {
+   function cariStatusKendaraan() {
     const inputEl = document.getElementById("input-cari-nopol");
     const pesanEl = document.getElementById("pesan-monitoring");
     const boardEl = document.getElementById("hasil-monitoring-board");
@@ -2019,69 +2019,98 @@
     pesanEl.style.display = "none";
     updateJamBoard();
 
-    try {      const url = ["https://", "docs.google", ".com/spreadsheets/d/", MONITORING_SHEET_ID, "/gviz/tq?tqx=out:json&sheet=", encodeURIComponent(MONITORING_SHEET_NAME)].join("");
-      const res = await fetch(url);
-      const text = await res.text();
-      const json = JSON.parse(text.substring(47).slice(0, -2));
-      const rows = json.table.rows || [];
+    const callbackName = "cbMonitoring_" + Date.now();
+    const scriptLama = document.getElementById("script-gviz-monitoring");
+    if (scriptLama) scriptLama.remove();
 
-      let ditemukan = null;
-      for (const r of rows) {
-        const c = r.c || [];
-        const nama = c[2] && c[2].v ? String(c[2].v).trim() : "";
-        const plat = c[3] && c[3].v ? String(c[3].v).trim() : "";
-        const platBersih = plat.replace(/\s+/g, "").toUpperCase();
-
-        if (platBersih && platBersih === keyword) {
-          ditemukan = {
-            nama: nama || "-",
-            plat: plat,
-            timer: c[10] && c[10].v ? String(c[10].v).trim() : "-",
-            status: c[11] && c[11].v ? String(c[11].v).trim().toUpperCase() : "WAITING",
-            type: c[12] && c[12].v ? String(c[12].v).trim() : "-"
-          };
-          break;
-        }
-      }
-
-      if (!ditemukan) {
-        boardEl.style.display = "none";
-        pesanEl.textContent = `Nomor Polisi "${inputEl.value.toUpperCase()}" tidak ditemukan pada antrean workshop hari ini.`;
-        pesanEl.style.display = "block";
-      } else {
-        document.getElementById("board-nama-cust").textContent = ditemukan.nama;
-        document.getElementById("board-plat-nomor").textContent = ditemukan.plat;
-        document.getElementById("board-tipe-mobil").textContent = ditemukan.type;
-        document.getElementById("board-timer").textContent = ditemukan.timer !== "-" ? `${ditemukan.timer} Menit` : "-";
-
-        document.getElementById("slot-waiting").innerHTML = "";
-        document.getElementById("slot-progress").innerHTML = "";
-        document.getElementById("slot-finish").innerHTML = "";
-        document.getElementById("slot-out").innerHTML = "";
-
-        const st = ditemukan.status;
-        if (st.includes("PROGRES")) {
-          document.getElementById("slot-progress").innerHTML = IKON_MOBIL_JAECOO;
-        } else if (st.includes("FINISH") || st.includes("SELESAI")) {
-          document.getElementById("slot-finish").innerHTML = IKON_MOBIL_JAECOO;
-        } else if (st.includes("OUT") || st.includes("KELUAR")) {
-          document.getElementById("slot-out").innerHTML = IKON_MOBIL_JAECOO;
-        } else {
-          document.getElementById("slot-waiting").innerHTML = IKON_MOBIL_JAECOO;
-        }
-
-        document.getElementById("board-status-teks").innerHTML = `Status saat ini: <strong style="color:#09192f;">${ditemukan.status}</strong>`;
-        boardEl.style.display = "block";
-      }
-    } catch (err) {
-      pesanEl.textContent = "Gagal terhubung ke papan monitoring. Coba beberapa saat lagi.";
-      pesanEl.style.display = "block";
-    } finally {
+    const timeoutId = setTimeout(() => {
+      delete window[callbackName];
       btnEl.disabled = false;
       btnEl.textContent = "Cek Status Mobil";
-    }
-  }
+      pesanEl.textContent = "Waktu koneksi habis. Pastikan Google Sheets sudah diatur 'Siapa saja yang memiliki link'.";
+      pesanEl.style.display = "block";
+    }, 10000);
 
+    window[callbackName] = function(json) {
+      clearTimeout(timeoutId);
+      delete window[callbackName];
+      btnEl.disabled = false;
+      btnEl.textContent = "Cek Status Mobil";
+
+      try {
+        const rows = (json && json.table && json.table.rows) ? json.table.rows : [];
+        let ditemukan = null;
+
+        for (const r of rows) {
+          const c = r.c || [];
+          const nama = c[2] && c[2].v != null ? String(c[2].v).trim() : "";
+          const plat = c[3] && c[3].v != null ? String(c[3].v).trim() : "";
+          const platBersih = plat.replace(/\s+/g, "").toUpperCase();
+
+          if (platBersih && platBersih === keyword) {
+            ditemukan = {
+              nama: nama || "-",
+              plat: plat,
+              timer: c[10] && c[10].v != null ? String(c[10].v).trim() : "-",
+              status: c[11] && c[11].v != null ? String(c[11].v).trim().toUpperCase() : "WAITING",
+              type: c[12] && c[12].v != null ? String(c[12].v).trim() : "-"
+            };
+            break;
+          }
+        }
+
+        if (!ditemukan) {
+          boardEl.style.display = "none";
+          pesanEl.textContent = `Nomor Polisi "${inputEl.value.toUpperCase()}" tidak ditemukan pada antrean workshop hari ini.`;
+          pesanEl.style.display = "block";
+        } else {
+          document.getElementById("board-nama-cust").textContent = ditemukan.nama;
+          document.getElementById("board-plat-nomor").textContent = ditemukan.plat;
+          document.getElementById("board-tipe-mobil").textContent = ditemukan.type;
+          document.getElementById("board-timer").textContent = ditemukan.timer !== "-" ? `${ditemukan.timer} Menit` : "-";
+
+          document.getElementById("slot-waiting").innerHTML = "";
+          document.getElementById("slot-progress").innerHTML = "";
+          document.getElementById("slot-finish").innerHTML = "";
+          document.getElementById("slot-out").innerHTML = "";
+
+          const st = ditemukan.status;
+          if (st.includes("PROGRES")) {
+            document.getElementById("slot-progress").innerHTML = IKON_MOBIL_JAECOO;
+          } else if (st.includes("FINISH") || st.includes("SELESAI")) {
+            document.getElementById("slot-finish").innerHTML = IKON_MOBIL_JAECOO;
+          } else if (st.includes("OUT") || st.includes("KELUAR")) {
+            document.getElementById("slot-out").innerHTML = IKON_MOBIL_JAECOO;
+          } else {
+            document.getElementById("slot-waiting").innerHTML = IKON_MOBIL_JAECOO;
+          }
+
+          document.getElementById("board-status-teks").innerHTML = `Status saat ini: <strong style="color:#09192f;">${ditemukan.status}</strong>`;
+          boardEl.style.display = "block";
+        }
+      } catch (e) {
+        pesanEl.textContent = "Terjadi kesalahan membaca data papan monitoring.";
+        pesanEl.style.display = "block";
+      }
+    };
+
+    const script = document.createElement("script");
+    script.id = "script-gviz-monitoring";
+    script.src = [
+      "https://", "docs.google", ".com/spreadsheets/d/", MONITORING_SHEET_ID,
+      "/gviz/tq?tqx=responseHandler:", callbackName,
+      "&sheet=", encodeURIComponent(MONITORING_SHEET_NAME)
+    ].join("");
+    script.onerror = function() {
+      clearTimeout(timeoutId);
+      delete window[callbackName];
+      btnEl.disabled = false;
+      btnEl.textContent = "Cek Status Mobil";
+      pesanEl.textContent = "Gagal terhubung ke Google Sheets. Periksa koneksi internet Anda.";
+      pesanEl.style.display = "block";
+    };
+    document.body.appendChild(script);
+  }
   document.addEventListener("DOMContentLoaded", () => {
     const inp = document.getElementById("input-cari-nopol");
     if (inp) {
