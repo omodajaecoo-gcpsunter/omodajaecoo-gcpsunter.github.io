@@ -1704,7 +1704,7 @@
     btn.textContent = "Masuk Dashboard";
   }
 
-  function filterTabelAdmin() {
+   function filterTabelAdmin() {
     const q = document.getElementById("admin-search-input").value.toLowerCase();
     const tgl = document.getElementById("admin-filter-date").value;
 
@@ -1718,6 +1718,11 @@
         (item.kategori && item.kategori.toLowerCase().includes(q));
       return cocokTgl && cocokTeks;
     });
+
+    if (tgl) {
+      filteredAdminLeads.sort((a, b) => Number(a.no) - Number(b.no));
+    }
+
     renderTabelAdmin();
   }
 
