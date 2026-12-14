@@ -1166,8 +1166,13 @@
     if (!tbody) return;
     tbody.innerHTML = "";
 
+    const selectedDate = document.getElementById("inlineLeadDate")?.value || "";
+    const now = new Date();
+    const todayLocal = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+    const isHariHAtauLewat = selectedDate !== "" && selectedDate <= todayLocal;
+
     const terisiCount = dataList.length;
-    const sisaCount = isLibur ? 0 : Math.max(0, 10 - terisiCount);
+    const sisaCount = (isLibur || isHariHAtauLewat) ? 0 : Math.max(0, 10 - terisiCount);
     const elBooked = document.getElementById("inlineCountBooked");
     const elRemain = document.getElementById("inlineCountRemain");
     if (elBooked) elBooked.textContent = terisiCount;
@@ -1179,14 +1184,33 @@
         btnMulai.disabled = true;
         btnMulai.textContent = "Silakan Pilih Tanggal Lain - Bengkel Libur (" + ketLibur + ")";
         btnMulai.style.background = "#94a3b8";
+        btnMulai.onclick = null;
+      } else if (isHariHAtauLewat) {
+        btnMulai.disabled = false;
+        btnMulai.textContent = "Booking Hari H Ditutup — Klik untuk ke Walk-In Service 👉🏻";
+        btnMulai.style.background = "#d97706";
+        btnMulai.onclick = function(e) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          const tabWalkin = Array.from(document.querySelectorAll("button, .sub-tab-btn")).find(b => b.textContent && b.textContent.indexOf("2. Walk-In Service") !== -1);
+          if (tabWalkin) tabWalkin.click();
+        };
       } else if (sisaCount === 0) {
         btnMulai.disabled = true;
         btnMulai.textContent = "Kuota Booking Tanggal Ini Sudah Penuh (10/10)";
         btnMulai.style.background = "#94a3b8";
+        btnMulai.onclick = null;
       } else {
         btnMulai.disabled = false;
         btnMulai.textContent = "👉🏻 Click For Booking";
         btnMulai.style.background = "#0f5132";
+        btnMulai.onclick = function() {
+          const dipilihTgl = document.getElementById("inlineLeadDate").value || todayStr;
+          inputTanggal.value = dipilihTgl;
+          modeIsiForm = true;
+          aturTampilanTabBooking();
+          bookingTabSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        };
       }
     }
     for (let no = 1; no <= 10; no++) {
