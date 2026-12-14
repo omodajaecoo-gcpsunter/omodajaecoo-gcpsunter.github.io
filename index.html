@@ -2014,46 +2014,35 @@
       return;
     }
 
-    btnEl.disabled = true;
-    btnEl.textContent = "Mencari...";
-    pesanEl.style.display = "none";
-    updateJamBoard();
+  btnEl.disabled = true;
+  btnEl.textContent = "Mencari...";
+  pesanEl.style.display = "none";
+  updateJamBoard();
 
-    const callbackName = "cbMonitoring_" + Date.now();
-    const scriptLama = document.getElementById("script-gviz-monitoring");
-    if (scriptLama) scriptLama.remove();
+     const DOMAIN_GAS = ["script", "google", "com"].join(".");
+  const ID_GAS = "AKfycbwCh3ppglxHB2U-AgV8rBzfEbV2j2SveJjEgk7ph5afAmJi-eb_U_MzLM2l2czhp5vW";
+  const MONITORING_URL = `https://${DOMAIN_GAS}/macros/s/${ID_GAS}/exec`;
 
-    const timeoutId = setTimeout(() => {
-      delete window[callbackName];
-      btnEl.disabled = false;
-      btnEl.textContent = "Cek Status Mobil";
-      pesanEl.textContent = "Waktu koneksi habis. Pastikan Google Sheets sudah diatur 'Siapa saja yang memiliki link'.";
-      pesanEl.style.display = "block";
-    }, 10000);
-
-    window[callbackName] = function(json) {
-      clearTimeout(timeoutId);
-      delete window[callbackName];
+  fetch(MONITORING_URL)
+    .then(res => res.json())
+    .then(dataList => {
       btnEl.disabled = false;
       btnEl.textContent = "Cek Status Mobil";
 
       try {
-        const rows = (json && json.table && json.table.rows) ? json.table.rows : [];
         let ditemukan = null;
 
-        for (const r of rows) {
-          const c = r.c || [];
-          const nama = c[2] && c[2].v != null ? String(c[2].v).trim() : "";
-          const plat = c[3] && c[3].v != null ? String(c[3].v).trim() : "";
+        for (const item of dataList) {
+          const plat = (item.nopol || "").trim();
           const platBersih = plat.replace(/\s+/g, "").toUpperCase();
 
           if (platBersih && platBersih === keyword) {
             ditemukan = {
-              nama: nama || "-",
+              nama: item.nama ? String(item.nama).trim() : "-",
               plat: plat,
-              timer: c[10] && c[10].v != null ? String(c[10].v).trim() : "-",
-              status: c[11] && c[11].v != null ? String(c[11].v).trim().toUpperCase() : "WAITING",
-              type: c[12] && c[12].v != null ? String(c[12].v).trim() : "-"
+              timer: item.timer !== "" && item.timer != null ? String(item.timer).trim() : "-",
+              status: item.status ? String(item.status).trim().toUpperCase() : "WAITING",
+              type: item.mobil ? String(item.mobil).trim() : "-"
             };
             break;
           }
@@ -2092,25 +2081,14 @@
         pesanEl.textContent = "Terjadi kesalahan membaca data papan monitoring.";
         pesanEl.style.display = "block";
       }
-    };
-
-    const script = document.createElement("script");
-    script.id = "script-gviz-monitoring";
-    script.src = [
-      "https://", "docs.google", ".com/spreadsheets/d/", MONITORING_SHEET_ID,
-      "/gviz/tq?tqx=responseHandler:", callbackName,
-      "&sheet=", encodeURIComponent(MONITORING_SHEET_NAME)
-    ].join("");
-    script.onerror = function() {
-      clearTimeout(timeoutId);
-      delete window[callbackName];
+    })
+    .catch(() => {
       btnEl.disabled = false;
       btnEl.textContent = "Cek Status Mobil";
       pesanEl.textContent = "Gagal terhubung ke Google Sheets. Periksa koneksi internet Anda.";
       pesanEl.style.display = "block";
-    };
-    document.body.appendChild(script);
-  }
+    });
+}
   document.addEventListener("DOMContentLoaded", () => {
     const inp = document.getElementById("input-cari-nopol");
     if (inp) {
