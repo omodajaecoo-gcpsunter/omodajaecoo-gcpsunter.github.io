@@ -1201,9 +1201,10 @@
 
           const formWalkin = document.getElementById("form-walkin");
           if (formWalkin) {
-            const wadahBooking = btnMulai.parentElement;
+                const wadahBooking = btnMulai.parentElement;
             Array.from(wadahBooking.children).forEach(child => {
               if (child !== formWalkin) {
+                child.dataset.displayAsli = child.style.display;
                 child.style.display = "none";
               }
             });
@@ -1220,11 +1221,11 @@
                 formWalkin.classList.add("hidden");
                 formWalkin.style.display = "none";
                 btnKembali.style.display = "none";
-                             Array.from(wadahBooking.children).forEach(child => {
-                  if (child !== formWalkin && !(child.textContent && child.textContent.includes("Memuat"))) {
-                    child.style.display = "";
-                  }
-                });
+                                       Array.from(wadahBooking.children).forEach(child => {
+               if (child !== formWalkin && !(child.textContent && child.textContent.includes("Memuat"))) {
+                 child.style.display = child.dataset.displayAsli !== undefined ? child.dataset.displayAsli : "";
+               }
+             });
               };
               formWalkin.insertBefore(btnKembali, formWalkin.firstChild);
             }
