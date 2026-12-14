@@ -1195,53 +1195,32 @@
         btnMulai.textContent = "Booking Hari H Ditutup — Klik untuk ke Walk-In Service 👉";
         btnMulai.style.background = "#d97706";
         btnMulai.style.cursor = "pointer";
-        btnMulai.onclick = function(e) {
+              btnMulai.onclick = function(e) {
           e.preventDefault();
           e.stopImmediatePropagation();
 
-          // 1. Cari & tampilkan form Walk-In di dalam tab Booking Service
-          let formWalkin = document.getElementById("form-walkin");
-          if (!formWalkin) {
-            const judulWalkin = Array.from(document.querySelectorAll('h1, h2, h3, h4, p, div')).find(
-              el => el.children.length === 0 && el.textContent && el.textContent.includes('Walk-In Service Bengkel')
-            );
-            if (judulWalkin) {
-              formWalkin = judulWalkin.closest('form') || judulWalkin.parentElement;
-            }
-          }
-
+          const formWalkin = document.getElementById("form-walkin");
           if (formWalkin) {
-            // 2. Sembunyikan tabel antrean, kartu slot, dan tombol oranye agar tampilan bersih
-            const tabelAntrean = bookingTabSection.querySelector('table');
-            if (tabelAntrean) {
-              const pembungkusTabel = tabelAntrean.closest('div') || tabelAntrean;
-              pembungkusTabel.style.display = "none";
-            }
-            btnMulai.style.display = "none";
-
-            // Sembunyikan kartu slot (Sudah Booking / Masih Sisa) jika berada di atas tombol
-            Array.from(bookingTabSection.children).forEach(child => {
-              if (child !== formWalkin && !child.querySelector('input[type="date"]')) {
+            const wadahBooking = btnMulai.parentElement;
+            Array.from(wadahBooking.children).forEach(child => {
+              if (child !== formWalkin) {
                 child.style.display = "none";
               }
             });
 
-            // 3. Tampilkan form Walk-In sebagai penggantinya
             formWalkin.classList.remove("hidden");
-            formWalkin.style.display = "block";
-            formWalkin.style.marginTop = "16px";
+            formWalkin.style.setProperty("display", "block", "important");
 
-            // Isi tanggal kedatangan otomatis sesuai tanggal yang dipilih
-            const tglWalkin = formWalkin.querySelector('input[type="date"], input[name*="Tanggal"]');
+            const tglWalkin = formWalkin.querySelector('input[name="Tanggal_Servis"]');
             if (tglWalkin) tglWalkin.value = selectedDate || todayLocal;
 
-            bookingTabSection.appendChild(formWalkin);
+            wadahBooking.appendChild(formWalkin);
             formWalkin.scrollIntoView({ behavior: "smooth", block: "start" });
           }
         };
       } else if (sisaCount === 0) {
-        // Kembalikan tampilan jadwal booking jika pindah dari Hari H ke tanggal lain
-        Array.from(bookingTabSection.children).forEach(child => {
+        const wadahBooking = btnMulai.parentElement;
+        Array.from(wadahBooking.children).forEach(child => {
           if (child.id !== "form-walkin") child.style.display = "";
         });
         btnMulai.style.display = "";
@@ -1250,8 +1229,8 @@
         btnMulai.style.background = "#94a3b8";
         btnMulai.onclick = null;
       } else {
-        // Kembalikan tampilan jadwal booking normal
-        Array.from(bookingTabSection.children).forEach(child => {
+        const wadahBooking = btnMulai.parentElement;
+        Array.from(wadahBooking.children).forEach(child => {
           if (child.id !== "form-walkin") child.style.display = "";
         });
         btnMulai.style.display = "";
@@ -1259,7 +1238,7 @@
         btnMulai.textContent = "👉 Click For Booking";
         btnMulai.style.background = "#0f5132";
         const formWalkin = document.getElementById("form-walkin");
-        if (formWalkin && bookingTabSection.contains(formWalkin)) {
+        if (formWalkin && wadahBooking.contains(formWalkin)) {
           formWalkin.classList.add("hidden");
           formWalkin.style.display = "none";
         }
@@ -1268,7 +1247,7 @@
           inputTanggal.value = dipilihTgl;
           modeIsiForm = true;
           aturTampilanTabBooking();
-          bookingTabSection.scrollIntoView({ behavior: "smooth", block: "start" });
+          wadahBooking.scrollIntoView({ behavior: "smooth", block: "start" });
         };
       }
     }
