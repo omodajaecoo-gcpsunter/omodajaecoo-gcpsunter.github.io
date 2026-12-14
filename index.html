@@ -1877,28 +1877,24 @@
 
     // 2. TOMBOL HIJAU (H+1 -> FORM DATA DIRI -> PILIH SLOT ANTREAN)
     if (teksTombol.includes("Click For Booking")) {
-      const formBooking = document.getElementById("form-booking");
-      const tabelJadwal = document.getElementById("tbodyInlineLead");
-      const papanJadwal = tabelJadwal ? tabelJadwal.closest("div").parentElement : btn.parentElement;
+   const tabelJadwal = document.getElementById("tbodyInlineLead");
+   const papanJadwal = tabelJadwal ? tabelJadwal.closest("div").parentElement : btn.parentElement;
+   const wadahUtama = papanJadwal ? papanJadwal.parentElement : null;
 
-      if (typeof inputTanggal !== "undefined" && inputTanggal && dipilihTgl) {
-        inputTanggal.value = dipilihTgl;
-      }
-      if (typeof modeIsiForm !== "undefined") {
-        modeIsiForm = true;
-      }
-      if (typeof aturTampilanTabBooking === "function") {
-        aturTampilanTabBooking();
-      }
-      if (formBooking && papanJadwal && window.getComputedStyle(formBooking).display === "none") {
-        papanJadwal.style.display = "none";
-        const tglInp = formBooking.querySelector('input[name="Tanggal_Servis"]');
-        if (tglInp && dipilihTgl) tglInp.value = dipilihTgl;
-        formBooking.classList.remove("hidden");
-        formBooking.style.setProperty("display", "block", "important");
-        formBooking.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }
+   if (wadahUtama) {
+     papanJadwal.style.display = "none";
+
+     Array.from(wadahUtama.children).forEach(el => {
+       if (el !== papanJadwal && el.id !== "form-walkin" && el.id !== "panel-monitoring-servis") {
+         el.style.display = el.tagName === "BUTTON" ? "block" : "";
+         const tglInp = el.querySelector('input[name="Tanggal_Servis"], input[type="date"]');
+         if (tglInp && dipilihTgl) tglInp.value = dipilihTgl;
+       }
+     });
+
+     wadahUtama.scrollIntoView({ behavior: "smooth", block: "start" });
+   }
+ }
   }, true);
 </script>
 </body>
