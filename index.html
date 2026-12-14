@@ -1269,12 +1269,18 @@
           formWalkin.classList.add("hidden");
           formWalkin.style.display = "none";
         }
-        btnMulai.onclick = function() {
+              btnMulai.onclick = function() {
           const dipilihTgl = document.getElementById("inlineLeadDate").value || todayStr;
-          inputTanggal.value = dipilihTgl;
-          modeIsiForm = true;
-          aturTampilanTabBooking();
-          wadahBooking.scrollIntoView({ behavior: "smooth", block: "start" });
+          const formBooking = document.getElementById("form-booking");
+          if (formBooking) {
+            const tglInp = formBooking.querySelector('input[name="Tanggal_Servis"]');
+            if (tglInp) tglInp.value = dipilihTgl;
+            formBooking.classList.remove("hidden");
+            formBooking.style.display = "block";
+            formBooking.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+          if (typeof modeIsiForm !== "undefined") modeIsiForm = true;
+          if (typeof aturTampilanTabBooking === "function") aturTampilanTabBooking();
         };
       }
     }
