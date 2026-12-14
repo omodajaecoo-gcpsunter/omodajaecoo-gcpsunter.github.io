@@ -567,6 +567,11 @@
             <li><a href="#tabs-aftersales" onclick="switchCategory('aftersales'); openForm('complaint', document.querySelectorAll('#tabs-aftersales button')[3])" style="color: #cbd5e1; text-decoration: none;">4. Complaint</a></li>
             <li><a href="#tabs-aftersales" onclick="switchCategory('aftersales'); openForm('review', document.querySelectorAll('#tabs-aftersales button')[4])" style="color: #cbd5e1; text-decoration: none;">5. Google Review</a></li>
           </ul>
+                  <div style="margin-top: 14px; padding-top: 10px; border-top: 1px dashed #334155;">
+          <button type="button" onclick="bukaLoginAdmin()" style="background: #1e293b; color: #cbd5e1; border: 1px solid #475569; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+            🔒 Login Admin
+          </button>
+        </div>
         </div>
       </div>
 
@@ -1558,6 +1563,210 @@
     document.getElementById("omjSlotDashboard").style.display = "none";
     bookingState = { bookingId: null, nama: "", noHp: "", nopol: "", type: "", kategori: "", tanggal: "", selectedNo: null, selectedJam: "", changeCount: 0, bookedData: new Array() };
     window.location.href = window.location.pathname;
+  }
+</script>
+  <!-- MODAL LOGIN ADMIN -->
+<div id="modal-login-admin" style="display: none; position: fixed; inset: 0; z-index: 10000; background: rgba(15, 23, 42, 0.85); align-items: center; justify-content: center; padding: 16px;">
+  <div style="background: #ffffff; width: 100%; max-width: 380px; border-radius: 14px; padding: 24px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3); font-family: inherit;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+      <h3 style="margin: 0; font-size: 18px; color: #0f172a;">🔒 Login Admin Sunter</h3>
+      <button type="button" onclick="tutupLoginAdmin()" style="background: none; border: none; font-size: 20px; cursor: pointer; color: #64748b;">&times;</button>
+    </div>
+    <p style="font-size: 12px; color: #64748b; margin-top: 0; margin-bottom: 16px;">Masukkan Username dan Password untuk mengakses data booking lengkap.</p>
+    <div style="margin-bottom: 12px;">
+      <label style="display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">Username</label>
+      <input type="text" id="admin-user-input" placeholder="Username Admin" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box;">
+    </div>
+    <div style="margin-bottom: 16px;">
+      <label style="display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">Password</label>
+      <input type="password" id="admin-pass-input" placeholder="••••••••" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box;">
+    </div>
+    <div id="admin-login-error" style="display: none; color: #dc2626; font-size: 12px; margin-bottom: 12px; font-weight: 600;"></div>
+    <button type="button" id="btn-submit-admin" onclick="prosesLoginAdmin()" style="width: 100%; background: #0f5132; color: #ffffff; border: none; padding: 11px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px;">Masuk Dashboard</button>
+  </div>
+</div>
+
+<!-- DASHBOARD FULL-SCREEN ADMIN -->
+<div id="dashboard-admin-full" style="display: none; position: fixed; inset: 0; z-index: 10001; background: #f8fafc; overflow-y: auto; padding: 20px; font-family: inherit;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div style="background: #0f172a; color: #ffffff; padding: 16px 20px; border-radius: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px;">
+      <div>
+        <h2 style="margin: 0; font-size: 18px;">📊 Dashboard Data Booking Service — JAECOO Sunter</h2>
+        <span style="font-size: 12px; color: #94a3b8;">Data lengkap tanpa sensor (Real-Time dari Google Sheets)</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <button type="button" onclick="downloadExcelAdmin()" style="background: #16a34a; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;">📥 Download Excel</button>
+        <button type="button" onclick="downloadPdfAdmin()" style="background: #dc2626; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;">📄 Download PDF</button>
+        <button type="button" onclick="tutupDashboardAdmin()" style="background: #475569; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;">✖ Tutup / Keluar</button>
+      </div>
+    </div>
+
+    <!-- FILTER & PENCARIAN -->
+    <div style="background: #ffffff; padding: 14px; border-radius: 10px; border: 1px solid #e2e8f0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px;">
+      <input type="text" id="admin-search-input" onkeyup="filterTabelAdmin()" placeholder="Cari Nama / Nopol / Tipe / Kategori..." style="flex: 1; min-width: 200px; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px;">
+      <input type="date" id="admin-filter-date" onchange="filterTabelAdmin()" style="padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px;">
+      <button type="button" onclick="resetFilterAdmin()" style="background: #e2e8f0; color: #334155; border: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;">Tampilkan Semua</button>
+      <span id="admin-total-badge" style="font-size: 12px; font-weight: 700; color: #0f5132; background: #dcfce7; padding: 6px 12px; border-radius: 20px;">Total: 0 Data</span>
+    </div>
+
+    <!-- TABEL DATA UTUH -->
+    <div id="area-print-admin" style="background: #ffffff; border-radius: 10px; border: 1px solid #e2e8f0; overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+        <thead>
+          <tr style="background: #1e293b; color: #ffffff;">
+            <th style="padding: 10px;">No</th>
+            <th style="padding: 10px;">Tgl Servis</th>
+            <th style="padding: 10px;">Antrean</th>
+            <th style="padding: 10px;">Jam</th>
+            <th style="padding: 10px;">Nama Customer</th>
+            <th style="padding: 10px;">No. HP / WA</th>
+            <th style="padding: 10px;">Nomor Polisi</th>
+            <th style="padding: 10px;">Tipe Mobil</th>
+            <th style="padding: 10px;">Kategori Pekerjaan</th>
+            <th style="padding: 10px;">ID Booking</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-admin-leads"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  let rawAdminLeads = [];
+  let filteredAdminLeads = [];
+
+  function bukaLoginAdmin() {
+    document.getElementById("modal-login-admin").style.display = "flex";
+    document.getElementById("admin-login-error").style.display = "none";
+    document.getElementById("admin-user-input").focus();
+  }
+
+  function tutupLoginAdmin() {
+    document.getElementById("modal-login-admin").style.display = "none";
+  }
+
+  function tutupDashboardAdmin() {
+    document.getElementById("dashboard-admin-full").style.display = "none";
+  }
+
+  async function prosesLoginAdmin() {
+    const user = document.getElementById("admin-user-input").value.trim();
+    const pass = document.getElementById("admin-pass-input").value.trim();
+    const errEl = document.getElementById("admin-login-error");
+    const btn = document.getElementById("btn-submit-admin");
+
+    if (!user || !pass) {
+      errEl.textContent = "Username dan Password wajib diisi!";
+      errEl.style.display = "block";
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Memverifikasi...";
+    errEl.style.display = "none";
+
+    try {
+      const url = SCRIPT_URL_BOOKING + "?action=getAdminLeads&user=" + encodeURIComponent(user) + "&pass=" + encodeURIComponent(pass) + "&t=" + Date.now();
+      const res = await fetch(url);
+      const json = await res.json();
+
+      if (json.status === "ok") {
+        rawAdminLeads = json.data || [];
+        filteredAdminLeads = [...rawAdminLeads];
+        tutupLoginAdmin();
+        document.getElementById("admin-pass-input").value = "";
+        document.getElementById("dashboard-admin-full").style.display = "block";
+        renderTabelAdmin();
+      } else {
+        errEl.textContent = json.message || "Username atau Password salah!";
+        errEl.style.display = "block";
+      }
+    } catch (e) {
+      errEl.textContent = "Gagal terhubung ke server. Periksa koneksi internet.";
+      errEl.style.display = "block";
+    }
+
+    btn.disabled = false;
+    btn.textContent = "Masuk Dashboard";
+  }
+
+  function filterTabelAdmin() {
+    const q = document.getElementById("admin-search-input").value.toLowerCase();
+    const tgl = document.getElementById("admin-filter-date").value;
+
+    filteredAdminLeads = rawAdminLeads.filter(item => {
+      const cocokTgl = !tgl || item.tanggal === tgl;
+      const cocokTeks = !q || 
+        (item.nama && item.nama.toLowerCase().includes(q)) ||
+        (item.nopol && item.nopol.toLowerCase().includes(q)) ||
+        (item.hp && item.hp.toLowerCase().includes(q)) ||
+        (item.type && item.type.toLowerCase().includes(q)) ||
+        (item.kategori && item.kategori.toLowerCase().includes(q));
+      return cocokTgl && cocokTeks;
+    });
+    renderTabelAdmin();
+  }
+
+  function resetFilterAdmin() {
+    document.getElementById("admin-search-input").value = "";
+    document.getElementById("admin-filter-date").value = "";
+    filteredAdminLeads = [...rawAdminLeads];
+    renderTabelAdmin();
+  }
+
+  function renderTabelAdmin() {
+    const tbody = document.getElementById("tbody-admin-leads");
+    document.getElementById("admin-total-badge").textContent = "Total: " + filteredAdminLeads.length + " Data";
+    tbody.innerHTML = "";
+
+    if (filteredAdminLeads.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="10" style="padding: 20px; text-align: center; color: #64748b;">Tidak ada data ditemukan.</td></tr>';
+      return;
+    }
+
+    filteredAdminLeads.forEach((row, idx) => {
+      const tr = document.createElement("tr");
+      tr.style.borderBottom = "1px solid #e2e8f0";
+      tr.innerHTML = `
+        <td style="padding: 9px 10px;">${idx + 1}</td>
+        <td style="padding: 9px 10px; font-weight: 600;">${row.tanggal}</td>
+        <td style="padding: 9px 10px;">#${row.no}</td>
+        <td style="padding: 9px 10px;">${row.jam}</td>
+        <td style="padding: 9px 10px; font-weight: 600; color: #0f172a;">${row.nama}</td>
+        <td style="padding: 9px 10px;">${row.hp}</td>
+        <td style="padding: 9px 10px; font-weight: 700; color: #0f5132;">${row.nopol}</td>
+        <td style="padding: 9px 10px;">${row.type}</td>
+        <td style="padding: 9px 10px;">${row.kategori}</td>
+        <td style="padding: 9px 10px; font-size: 11px; color: #64748b;">${row.id}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function downloadExcelAdmin() {
+        let tableHtml = '<table border="1"><tr><th>No</th><th>Tanggal Servis</th><th>Antrean</th><th>Jam</th><th>Nama Customer</th><th>No HP / WA</th><th>Nomor Polisi</th><th>Tipe Mobil</th><th>Kategori Pekerjaan</th><th>ID Booking</th></tr>';
+    filteredAdminLeads.forEach((r, i) => {
+      tableHtml += `<tr><td>${i + 1}</td><td>${r.tanggal}</td><td>${r.no}</td><td>${r.jam}</td><td>${r.nama}</td><td>'${r.hp}</td><td>${r.nopol}</td><td>${r.type}</td><td>${r.kategori}</td><td>${r.id}</td></tr>`;
+    });
+    tableHtml += '</table>';
+
+    const blob = new Blob([tableHtml], { type: "application/vnd.ms-excel" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "Data_Booking_JAECOO_Sunter_" + new Date().toISOString().slice(0, 10) + ".xls";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function downloadPdfAdmin() {
+    const printContents = document.getElementById("area-print-admin").innerHTML;
+    const win = window.open("", "_blank");
+    win.document.write(`<html><head><title>Laporan Booking Service JAECOO Sunter</title><style>body { font-family: Arial, sans-serif; padding: 20px; } h2 { margin-bottom: 12px; color: #0f172a; } table { width: 100%; border-collapse: collapse; font-size: 11px; } th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; } th { background: #1e293b !important; color: #fff !important; -webkit-print-color-adjust: exact; }</style></head><body><h2>Laporan Data Booking Service — JAECOO Sunter</h2>${printContents}</body></html>`);
+    win.document.close();
+    win.focus();
+    setTimeout(() => { win.print(); }, 400);
   }
 </script>
 </body>
