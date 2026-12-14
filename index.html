@@ -1190,97 +1190,71 @@
       btnMulai.textContent = "Silakan Pilih Tanggal Lain - Bengkel Libur (" + ketLibur + ")";
       btnMulai.style.background = "#94a3b8";
       btnMulai.onclick = null;
-    } else if (isHariHAtauLewat) {
+         } else if (isHariHAtauLewat) {
         btnMulai.disabled = false;
         btnMulai.textContent = "Booking Hari H Ditutup — Klik untuk ke Walk-In Service 👉";
         btnMulai.style.background = "#d97706";
         btnMulai.style.cursor = "pointer";
-                   btnMulai.onclick = function(e) {
+        btnMulai.onclick = function(e) {
           e.preventDefault();
           e.stopImmediatePropagation();
 
           const formWalkin = document.getElementById("form-walkin");
           if (formWalkin) {
-                const wadahBooking = btnMulai.parentElement;
-            Array.from(wadahBooking.children).forEach(child => {
-              if (child !== formWalkin) {
-                child.dataset.displayAsli = child.style.display;
-                child.style.display = "none";
-              }
-            });
+            leadBoard.style.display = "none";
 
-            // Tambahkan tombol Kembali jika belum ada
             let btnKembali = document.getElementById("btn-kembali-jadwal-booking");
             if (!btnKembali) {
               btnKembali = document.createElement("button");
               btnKembali.id = "btn-kembali-jadwal-booking";
               btnKembali.type = "button";
               btnKembali.textContent = "← Kembali ke Jadwal & Pilih Tanggal Booking Lain";
-              btnKembali.style.cssText = "margin-bottom: 14px; padding: 8px 14px; background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center;";
+              btnKembali.style.cssText = "margin-bottom: 14px; padding: 10px 14px; background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; width: 100%; text-align: left;";
               btnKembali.onclick = function() {
                 formWalkin.classList.add("hidden");
                 formWalkin.style.display = "none";
                 btnKembali.style.display = "none";
-                                       Array.from(wadahBooking.children).forEach(child => {
-               if (child !== formWalkin && !(child.textContent && child.textContent.includes("Memuat"))) {
-                 child.style.display = child.dataset.displayAsli !== undefined ? child.dataset.displayAsli : "";
-               }
-             });
+                leadBoard.style.display = "block";
               };
               formWalkin.insertBefore(btnKembali, formWalkin.firstChild);
             }
-            btnKembali.style.display = "inline-flex";
-
-            formWalkin.classList.remove("hidden");
-            formWalkin.style.setProperty("display", "block", "important");
+            btnKembali.style.display = "block";
 
             const tglWalkin = formWalkin.querySelector('input[name="Tanggal_Servis"]');
             if (tglWalkin) tglWalkin.value = selectedDate || todayLocal;
 
-            wadahBooking.appendChild(formWalkin);
-            formWalkin.scrollIntoView({ behavior: "smooth", block: "start" });
+            formWalkin.classList.remove("hidden");
+            formWalkin.style.setProperty("display", "block", "important");
+            bookingTabSection.appendChild(formWalkin);
+            bookingTabSection.scrollIntoView({ behavior: "smooth", block: "start" });
           }
         };
-         } else if (sisaCount === 0) {
-        const wadahBooking = btnMulai.parentElement;
-        Array.from(wadahBooking.children).forEach(child => {
-          if (child.id !== "form-walkin" && !(child.textContent && child.textContent.includes("Memuat"))) {
-            child.style.display = child.dataset.displayAsli !== undefined ? child.dataset.displayAsli : "";
-          }
-        });
-        btnMulai.style.display = "";
+      } else if (sisaCount === 0) {
+        const formWalkin = document.getElementById("form-walkin");
+        if (formWalkin) {
+          formWalkin.classList.add("hidden");
+          formWalkin.style.display = "none";
+        }
         btnMulai.disabled = true;
         btnMulai.textContent = "Kuota Booking Tanggal Ini Sudah Penuh (10/10)";
         btnMulai.style.background = "#94a3b8";
         btnMulai.onclick = null;
       } else {
-        const wadahBooking = btnMulai.parentElement;
-        Array.from(wadahBooking.children).forEach(child => {
-          if (child.id !== "form-walkin" && !(child.textContent && child.textContent.includes("Memuat"))) {
-            child.style.display = child.dataset.displayAsli !== undefined ? child.dataset.displayAsli : "";
-          }
-        });
-        btnMulai.style.display = "";
-        btnMulai.disabled = false;
-        btnMulai.textContent = "👉 Click For Booking";
-        btnMulai.style.background = "#0f5132";
         const formWalkin = document.getElementById("form-walkin");
-        if (formWalkin && wadahBooking.contains(formWalkin)) {
+        if (formWalkin) {
           formWalkin.classList.add("hidden");
           formWalkin.style.display = "none";
         }
-              btnMulai.onclick = function() {
-  const dipilihTgl = document.getElementById("inlineLeadDate").value || todayLocal;
-          const formBooking = document.getElementById("form-booking");
-          if (formBooking) {
-            const tglInp = formBooking.querySelector('input[name="Tanggal_Servis"]');
-            if (tglInp) tglInp.value = dipilihTgl;
-            formBooking.classList.remove("hidden");
-            formBooking.style.display = "block";
-            formBooking.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-          if (typeof modeIsiForm !== "undefined") modeIsiForm = true;
-          if (typeof aturTampilanTabBooking === "function") aturTampilanTabBooking();
+        btnMulai.disabled = false;
+        btnMulai.textContent = "👉 Click For Booking";
+        btnMulai.style.background = "#0f5132";
+        btnMulai.style.cursor = "pointer";
+        btnMulai.onclick = function() {
+          const dipilihTgl = document.getElementById("inlineLeadDate").value || todayStr;
+          inputTanggal.value = dipilihTgl;
+          modeIsiForm = true;
+          aturTampilanTabBooking();
+          bookingTabSection.scrollIntoView({ behavior: "smooth", block: "start" });
         };
       }
     }
