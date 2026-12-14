@@ -1241,10 +1241,12 @@
             formWalkin.scrollIntoView({ behavior: "smooth", block: "start" });
           }
         };
-      } else if (sisaCount === 0) {
+         } else if (sisaCount === 0) {
         const wadahBooking = btnMulai.parentElement;
         Array.from(wadahBooking.children).forEach(child => {
-          if (child.id !== "form-walkin") child.style.display = "";
+          if (child.id !== "form-walkin" && !(child.textContent && child.textContent.includes("Memuat"))) {
+            child.style.display = child.dataset.displayAsli !== undefined ? child.dataset.displayAsli : "";
+          }
         });
         btnMulai.style.display = "";
         btnMulai.disabled = true;
@@ -1254,7 +1256,9 @@
       } else {
         const wadahBooking = btnMulai.parentElement;
         Array.from(wadahBooking.children).forEach(child => {
-          if (child.id !== "form-walkin") child.style.display = "";
+          if (child.id !== "form-walkin" && !(child.textContent && child.textContent.includes("Memuat"))) {
+            child.style.display = child.dataset.displayAsli !== undefined ? child.dataset.displayAsli : "";
+          }
         });
         btnMulai.style.display = "";
         btnMulai.disabled = false;
