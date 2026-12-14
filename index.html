@@ -1577,9 +1577,12 @@
       <label style="display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">Username</label>
       <input type="text" id="admin-user-input" placeholder="Username Admin" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box;">
     </div>
-    <div style="margin-bottom: 16px;">
+        <div style="margin-bottom: 16px;">
       <label style="display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">Password</label>
-      <input type="password" id="admin-pass-input" placeholder="••••••••" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box;">
+      <div style="position: relative; display: flex; align-items: center;">
+        <input type="password" id="admin-pass-input" placeholder="••••••••" style="width: 100%; padding: 10px 38px 10px 10px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box;">
+        <button type="button" id="btn-toggle-pass" onclick="togglePasswordAdmin()" title="Lihat / Sembunyikan Password" style="position: absolute; right: 8px; background: none; border: none; cursor: pointer; font-size: 16px; padding: 4px; color: #64748b;">👁️</button>
+      </div>
     </div>
     <div id="admin-login-error" style="display: none; color: #dc2626; font-size: 12px; margin-bottom: 12px; font-weight: 600;"></div>
     <button type="button" id="btn-submit-admin" onclick="prosesLoginAdmin()" style="width: 100%; background: #0f5132; color: #ffffff; border: none; padding: 11px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px;">Masuk Dashboard</button>
@@ -1649,7 +1652,17 @@
   function tutupDashboardAdmin() {
     document.getElementById("dashboard-admin-full").style.display = "none";
   }
-
+  function togglePasswordAdmin() {
+    const passInput = document.getElementById("admin-pass-input");
+    const btnEye = document.getElementById("btn-toggle-pass");
+    if (passInput.type === "password") {
+      passInput.type = "text";
+      btnEye.textContent = "🙈";
+    } else {
+      passInput.type = "password";
+      btnEye.textContent = "👁️";
+    }
+  }
   async function prosesLoginAdmin() {
     const user = document.getElementById("admin-user-input").value.trim();
     const pass = document.getElementById("admin-pass-input").value.trim();
