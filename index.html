@@ -1220,8 +1220,10 @@
                 formWalkin.classList.add("hidden");
                 formWalkin.style.display = "none";
                 btnKembali.style.display = "none";
-                Array.from(wadahBooking.children).forEach(child => {
-                  if (child !== formWalkin) child.style.display = "";
+                             Array.from(wadahBooking.children).forEach(child => {
+                  if (child !== formWalkin && !(child.textContent && child.textContent.includes("Memuat"))) {
+                    child.style.display = "";
+                  }
                 });
               };
               formWalkin.insertBefore(btnKembali, formWalkin.firstChild);
