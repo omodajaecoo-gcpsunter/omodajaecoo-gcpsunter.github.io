@@ -1192,24 +1192,41 @@
       btnMulai.onclick = null;
     } else if (isHariHAtauLewat) {
       btnMulai.disabled = false;
-      btnMulai.textContent = "Booking Hari H Ditutup — Klik untuk ke Walk-In Service 👉🏻";
-      btnMulai.style.background = "#d97706";
-      btnMulai.onclick = function(e) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        const formWalkin = document.getElementById("form-walkin");
-        if (formWalkin) {
-          formWalkin.classList.remove("hidden");
-          formWalkin.style.display = "block";
-          formWalkin.style.marginTop = "18px";
-          formWalkin.style.paddingTop = "18px";
-          formWalkin.style.borderTop = "2px dashed #cbd5e1";
-          const tglWalkin = formWalkin.querySelector('input[name="Tanggal_Servis"]');
-          if (tglWalkin) tglWalkin.value = selectedDate || todayLocal;
-          bookingTabSection.appendChild(formWalkin);
-          formWalkin.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      };
+           btnMulai.textContent = "Booking Hari H Ditutup — Klik untuk ke Walk-In Service 👉";
+        btnMulai.style.background = "#d97706";
+        btnMulai.style.cursor = "pointer";
+        btnMulai.onclick = function(e) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+
+          // 1. Cari & klik tab "2. Walk-In Service" secara otomatis
+          const semuaTombol = Array.from(document.querySelectorAll('button, a, div, span'));
+          const tabWalkIn = semuaTombol.find(el => 
+            el.children.length === 0 && 
+            el.textContent && 
+            el.textContent.trim().includes('2. Walk-In Service')
+          );
+
+          if (tabWalkIn) {
+            tabWalkIn.click();
+          }
+
+          // 2. Tetap jalankan jika elemen form-walkin ada
+          const formWalkin = document.getElementById("form-walkin");
+          if (formWalkin) {
+            formWalkin.classList.remove("hidden");
+            formWalkin.style.display = "block";
+            formWalkin.style.marginTop = "18px";
+            formWalkin.style.paddingTop = "18px";
+            formWalkin.style.borderTop = "2px dashed #cbd5e1";
+            const tglWalkin = formWalkin.querySelector('input[name="Tanggal_Servis"]');
+            if (tglWalkin) tglWalkin.value = selectedDate || todayLocal;
+            if (typeof bookingTabSection !== "undefined") {
+              bookingTabSection.appendChild(formWalkin);
+            }
+            formWalkin.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        };
     } else if (sisaCount === 0) {
       btnMulai.disabled = true;
       btnMulai.textContent = "Kuota Booking Tanggal Ini Sudah Penuh (10/10)";
