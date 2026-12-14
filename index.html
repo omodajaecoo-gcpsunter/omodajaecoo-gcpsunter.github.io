@@ -1195,7 +1195,7 @@
         btnMulai.textContent = "Booking Hari H Ditutup — Klik untuk ke Walk-In Service 👉";
         btnMulai.style.background = "#d97706";
         btnMulai.style.cursor = "pointer";
-              btnMulai.onclick = function(e) {
+                   btnMulai.onclick = function(e) {
           e.preventDefault();
           e.stopImmediatePropagation();
 
@@ -1207,6 +1207,26 @@
                 child.style.display = "none";
               }
             });
+
+            // Tambahkan tombol Kembali jika belum ada
+            let btnKembali = document.getElementById("btn-kembali-jadwal-booking");
+            if (!btnKembali) {
+              btnKembali = document.createElement("button");
+              btnKembali.id = "btn-kembali-jadwal-booking";
+              btnKembali.type = "button";
+              btnKembali.textContent = "← Kembali ke Jadwal & Pilih Tanggal Booking Lain";
+              btnKembali.style.cssText = "margin-bottom: 14px; padding: 8px 14px; background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center;";
+              btnKembali.onclick = function() {
+                formWalkin.classList.add("hidden");
+                formWalkin.style.display = "none";
+                btnKembali.style.display = "none";
+                Array.from(wadahBooking.children).forEach(child => {
+                  if (child !== formWalkin) child.style.display = "";
+                });
+              };
+              formWalkin.insertBefore(btnKembali, formWalkin.firstChild);
+            }
+            btnKembali.style.display = "inline-flex";
 
             formWalkin.classList.remove("hidden");
             formWalkin.style.setProperty("display", "block", "important");
