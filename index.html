@@ -328,12 +328,7 @@
           <span id="board-tipe-mobil" style="background: #09192f; color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 5px; margin-left: 6px;">-</span>
         </div>
       </div>
-      <div>
-        <div style="font-size: 11px; color: #64748b; font-weight: 700; text-transform: uppercase;">Estimasi Waktu</div>
-        <div id="board-timer" style="font-size: 15px; font-weight: 800; color: #0f5132;">- Menit</div>
-      </div>
     </div>
-
     <div style="background: #09192f; color: #fff; text-align: center; font-size: 12px; font-weight: 700; padding: 6px; letter-spacing: 1px;">
       STATUS KENDARAAN
     </div>
@@ -2103,8 +2098,6 @@
           document.getElementById("board-nama-cust").textContent = ditemukan.nama;
           document.getElementById("board-plat-nomor").textContent = ditemukan.plat;
           document.getElementById("board-tipe-mobil").textContent = ditemukan.type;
-          document.getElementById("board-timer").textContent = ditemukan.timer !== "-" ? `${ditemukan.timer} Menit` : "-";
-
           document.getElementById("slot-waiting").innerHTML = "";
           document.getElementById("slot-progress").innerHTML = "";
           document.getElementById("slot-finish").innerHTML = "";
