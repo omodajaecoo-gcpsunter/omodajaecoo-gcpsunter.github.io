@@ -1880,9 +1880,13 @@
   <div id="admin-view-kpi" style="display: none; max-width: 1200px; margin: 10px auto;">
     <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
       <button type="button" onclick="kembaliKeHubAdmin()" style="background: #334155; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer;">← Kembali ke Menu Utama</button>
-      <button type="button" onclick="muatUlangDataKPI()" style="background: #007a5e; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer;">🔄 Refresh Data KPI</button>
+      <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+  <select id="filter-bulan-kpi" onchange="renderLaporanKPI()" style="padding: 9px 14px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 13px; font-weight: 600; color: #0f172a; background: #ffffff; cursor: pointer;">
+    <option value="ALL">📅 Semua Bulan</option>
+  </select>
+  <button type="button" onclick="muatUlangDataKPI()" style="background: #007a5e; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer;">🔄 Refresh Data KPI</button>
+</div>
     </div>
-
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px;">
       <div style="background: #fff; padding: 18px; border-radius: 10px; border: 1px solid #cbd5e1;">
         <div style="font-size: 12px; color: #64748b; font-weight: 600;">TOTAL BOOKING TERJADWAL</div>
@@ -2471,7 +2475,40 @@ async function kirimDataScanOperasional(kodeInput) {
 }
 
 function renderLaporanKPI() {
-  const totalBooking = rawAdminLeads.length;
+    const selectBulan = document.getElementById("filter-bulan-kpi");
+  const bulanTerpilihSaatIni = selectBulan ? selectBulan.value : "ALL";
+
+  // Ambil daftar bulan unik (YYYY-MM) dari data yang tersedia
+  const daftarBulanUnik = [...new Set(
+    rawAdminLeads
+      .map(item => String(item.tanggal || "").trim().slice(0, 7))
+      .filter(ym => /^\d{4}-\d{2}$/.test(ym))
+  )].sort().reverse();
+
+  // Isi opsi dropdown bulan secara otomatis
+  if (selectBulan) {
+    const namaBulanID = {
+      "01": "Januari", "02": "Februari", "03": "Maret", "04": "April",
+      "05": "Mei", "06": "Juni", "07": "Juli", "08": "Agustus",
+      "09": "September", "10": "Oktober", "11": "November", "12": "Desember"
+    };
+    let opsiHTML = '<option value="ALL">📅 Semua Bulan</option>';
+    daftarBulanUnik.forEach(ym => {
+      const [tahun, bln] = ym.split("-");
+      const label = `${namaBulanID[bln] || bln} ${tahun}`;
+      const selected = (ym === bulanTerpilihSaatIni) ? "selected" : "";
+      opsiHTML += `<option value="${ym}" ${selected}>${label}</option>`;
+    });
+    selectBulan.innerHTML = opsiHTML;
+  }
+
+  // Saring data sesuai bulan yang dipilih
+  const filterAktif = selectBulan ? selectBulan.value : "ALL";
+  const dataKPI = rawAdminLeads.filter(item => {
+    if (filterAktif === "ALL") return true;
+    return String(item.tanggal || "").trim().startsWith(filterAktif);
+  });
+  const totalBooking = dataKPI.length;
   let jumlahHadir = 0;
   let totalMenit = 0;
   let jumlahSelesaiLeadTime = 0;
@@ -2479,7 +2516,7 @@ function renderLaporanKPI() {
   const tbody = document.getElementById("tbody-kpi-admin");
   tbody.innerHTML = "";
 
-  rawAdminLeads.forEach(item => {
+  dataKPI.forEach(item => {
     const status = item.statusOp || "Booked";
     if (status !== "Booked" && status !== "") {
       jumlahHadir++;
