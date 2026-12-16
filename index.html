@@ -8,6 +8,8 @@
     document.write('<scr' + 'ipt src="https://' + 'cdnjs.cloudflare.com' + '/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"><\/scr' + 'ipt>');
        var d = "cdnjs." + "cloudflare." + "com";
     document.write('<scr' + 'ipt src="https://' + d + '/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/scr' + 'ipt>');
+          var cdnUnpkg = "unpkg." + "com";
+    document.write('<scr' + 'ipt src="https://' + cdnUnpkg + '/html5-qrcode@2.3.8/html5-qrcode.min.js"><\/scr' + 'ipt>');
   </script>
   <style>
     :root {
@@ -1744,6 +1746,42 @@
 
 <!-- DASHBOARD FULL-SCREEN ADMIN -->
 <div id="dashboard-admin-full" style="display: none; position: fixed; inset: 0; z-index: 10001; background: #f8fafc; overflow-y: auto; padding: 20px; font-family: inherit;">
+    <!-- 1. MENU UTAMA PORTAL ADMIN (HUB PILIHAN MODUL) -->
+  <div id="admin-hub-menu" style="max-width: 1100px; margin: 20px auto;">
+    <div style="background: #0f172a; color: #fff; padding: 20px 24px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px;">
+      <div>
+        <h2 style="margin: 0; font-size: 20px; letter-spacing: 0.5px;">PORTAL ADMIN — OMODA &amp; JAECOO SUNTER</h2>
+        <p style="margin: 4px 0 0 0; font-size: 13px; color: #94a3b8;">Pilih modul operasional bengkel atau laporan data pelanggan di bawah ini</p>
+      </div>
+      <button type="button" onclick="tutupDashboardAdmin()" style="background: #ef4444; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer;">Keluar Portal</button>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;">
+      <div onclick="bukaModulAdmin('booking')" style="background: #ffffff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 24px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.04);">
+        <div style="font-size: 32px; margin-bottom: 10px;">📋</div>
+        <h3 style="margin: 0 0 6px 0; color: #0f172a; font-size: 18px;">1. Data Booking Service</h3>
+        <p style="margin: 0; color: #64748b; font-size: 13px; line-height: 1.5;">Lihat jadwal booking pelanggan, filter tanggal, cari nopol, serta export laporan Excel &amp; PDF.</p>
+      </div>
+
+      <div onclick="bukaModulAdmin('operasional')" style="background: #ffffff; border: 2px solid #007a5e; border-radius: 12px; padding: 24px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,122,94,0.08);">
+        <div style="font-size: 32px; margin-bottom: 10px;">📷</div>
+        <h3 style="margin: 0 0 6px 0; color: #007a5e; font-size: 18px;">2. Operasional &amp; Scan QR</h3>
+        <p style="margin: 0; color: #64748b; font-size: 13px; line-height: 1.5;">Scan QR Check-In SA, Mulai &amp; Selesai Mekanik (+ Saran Perbaikan), serta Check-Out Security.</p>
+      </div>
+
+      <div onclick="bukaModulAdmin('kpi')" style="background: #ffffff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 24px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.04);">
+        <div style="font-size: 32px; margin-bottom: 10px;">📊</div>
+        <h3 style="margin: 0 0 6px 0; color: #0f172a; font-size: 18px;">3. Laporan KPI &amp; Lead Time</h3>
+        <p style="margin: 0; color: #64748b; font-size: 13px; line-height: 1.5;">Pantau persentase kehadiran booking (Show-Up Rate), durasi pengerjaan mekanik, dan saran servis.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. PEMBUKA PEMBUNGKUS TABEL BOOKING LAMA -->
+  <div id="admin-view-booking" style="display: none;">
+    <div style="max-width: 1200px; margin: 0 auto 12px auto;">
+      <button type="button" onclick="kembaliKeHubAdmin()" style="background: #334155; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer;">← Kembali ke Menu Utama Admin</button>
+    </div>
   <div style="max-width: 1200px; margin: 0 auto;">
     <div style="background: #0f172a; color: #ffffff; padding: 16px 20px; border-radius: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px;">
       <div>
@@ -1783,6 +1821,99 @@
           </tr>
         </thead>
         <tbody id="tbody-admin-leads"></tbody>
+      </table>
+    </div>
+  </div>
+      </div> <!-- PENUTUP AMAN UNTUK admin-view-booking -->
+
+  <!-- 3. MODUL OPERASIONAL & SCAN QR (SA -> MEKANIK -> SECURITY) -->
+  <div id="admin-view-operasional" style="display: none; max-width: 800px; margin: 10px auto;">
+    <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+      <button type="button" onclick="kembaliKeHubAdmin()" style="background: #334155; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer;">← Kembali ke Menu Utama</button>
+      <span style="font-size: 12px; font-weight: 700; color: #007a5e; background: #ecfdf5; padding: 6px 12px; border-radius: 20px;">OPERASIONAL REAL-TIME</span>
+    </div>
+
+    <div style="background: #ffffff; border-radius: 12px; padding: 20px; border: 1px solid #cbd5e1; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+      <h3 style="margin: 0 0 14px 0; color: #0f172a; font-size: 18px;">Pilih Tahap Pemindaian (Checkpoint)</h3>
+
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px;">
+        <button type="button" id="btn-tahap-checkin_sa" onclick="pilihTahapScan('checkin_sa')" class="btn-tahap-scan" style="padding: 12px; border-radius: 8px; border: 2px solid #007a5e; background: #007a5e; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer;">
+          1. SA: Check-In Kedatangan
+        </button>
+        <button type="button" id="btn-tahap-mulai_mekanik" onclick="pilihTahapScan('mulai_mekanik')" class="btn-tahap-scan" style="padding: 12px; border-radius: 8px; border: 2px solid #cbd5e1; background: #f8fafc; color: #1e293b; font-weight: 700; font-size: 13px; cursor: pointer;">
+          2. Mekanik: Mulai Kerja
+        </button>
+        <button type="button" id="btn-tahap-selesai_mekanik" onclick="pilihTahapScan('selesai_mekanik')" class="btn-tahap-scan" style="padding: 12px; border-radius: 8px; border: 2px solid #cbd5e1; background: #f8fafc; color: #1e293b; font-weight: 700; font-size: 13px; cursor: pointer;">
+          3. Mekanik: Selesai Kerja
+        </button>
+        <button type="button" id="btn-tahap-checkout_security" onclick="pilihTahapScan('checkout_security')" class="btn-tahap-scan" style="padding: 12px; border-radius: 8px; border: 2px solid #cbd5e1; background: #f8fafc; color: #1e293b; font-weight: 700; font-size: 13px; cursor: pointer;">
+          4. Security: Check-Out Keluar
+        </button>
+      </div>
+
+      <div id="box-saran-mekanik" style="display: none; background: #fffbeb; border: 1px solid #fde68a; padding: 14px; border-radius: 8px; margin-bottom: 14px;">
+        <label style="display: block; font-size: 13px; font-weight: 700; color: #92400e; margin-bottom: 6px;">🔧 Catatan / Saran Perbaikan Mekanik (Opsional):</label>
+        <textarea id="input-saran-perbaikan" rows="3" placeholder="Contoh: Kampas rem depan sisa 30%, disarankan ganti pada servis berikutnya..." style="width: 100%; padding: 10px; border: 1px solid #fcd34d; border-radius: 6px; font-size: 13px;"></textarea>
+      </div>
+
+      <div style="background: #f1f5f9; border-radius: 10px; padding: 14px; text-align: center; margin-bottom: 14px;">
+        <div id="reader-qr-operasional" style="width: 100%; max-width: 360px; margin: 0 auto; border-radius: 8px; overflow: hidden;"></div>
+        <div style="margin-top: 10px; display: flex; justify-content: center; gap: 10px;">
+          <button type="button" id="btn-mulai-kamera" onclick="mulaiKameraQR()" style="background: #0f172a; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer;">📷 Buka Kamera Scan QR</button>
+          <button type="button" id="btn-stop-kamera" onclick="hentikanKameraQR()" style="display: none; background: #ef4444; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer;">⏹ Matikan Kamera</button>
+        </div>
+      </div>
+
+      <div style="border-top: 1px solid #e2e8f0; padding-top: 14px;">
+        <label style="font-size: 12px; color: #64748b; display: block; margin-bottom: 6px;">Atau masukkan ID Booking / Nomor Polisi secara manual:</label>
+        <div style="display: flex; gap: 8px;">
+          <input type="text" id="input-manual-scan" placeholder="Contoh: BK-1797410455519 atau B 4 FFA" style="flex: 1; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; text-transform: uppercase;">
+          <button type="button" onclick="kirimDataScanOperasional(document.getElementById('input-manual-scan').value)" style="background: #007a5e; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; font-weight: 700; font-size: 13px; cursor: pointer;">Proses</button>
+        </div>
+      </div>
+
+      <div id="hasil-scan-notifikasi" style="display: none; margin-top: 14px; padding: 14px; border-radius: 8px; font-size: 13px;"></div>
+    </div>
+  </div>
+
+  <!-- 4. MODUL LAPORAN KPI & LEAD TIME -->
+  <div id="admin-view-kpi" style="display: none; max-width: 1200px; margin: 10px auto;">
+    <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+      <button type="button" onclick="kembaliKeHubAdmin()" style="background: #334155; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer;">← Kembali ke Menu Utama</button>
+      <button type="button" onclick="muatUlangDataKPI()" style="background: #007a5e; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer;">🔄 Refresh Data KPI</button>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px;">
+      <div style="background: #fff; padding: 18px; border-radius: 10px; border: 1px solid #cbd5e1;">
+        <div style="font-size: 12px; color: #64748b; font-weight: 600;">TOTAL BOOKING TERJADWAL</div>
+        <div id="kpi-total-booking" style="font-size: 26px; font-weight: 800; color: #0f172a; margin-top: 4px;">0 Unit</div>
+      </div>
+      <div style="background: #fff; padding: 18px; border-radius: 10px; border: 1px solid #bbf7d0;">
+        <div style="font-size: 12px; color: #166534; font-weight: 600;">KPI PEMENUHAN (SHOW-UP RATE)</div>
+        <div id="kpi-show-up" style="font-size: 26px; font-weight: 800; color: #007a5e; margin-top: 4px;">0% (0 Hadir)</div>
+      </div>
+      <div style="background: #fff; padding: 18px; border-radius: 10px; border: 1px solid #fde68a;">
+        <div style="font-size: 12px; color: #92400e; font-weight: 600;">RATA-RATA LEAD TIME BENGKEL</div>
+        <div id="kpi-avg-leadtime" style="font-size: 26px; font-weight: 800; color: #b45309; margin-top: 4px;">0 Menit</div>
+      </div>
+    </div>
+
+    <div style="background: #fff; border-radius: 10px; border: 1px solid #cbd5e1; overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse; font-size: 12px; text-align: left;">
+        <thead style="background: #0f172a; color: #fff;">
+          <tr>
+            <th style="padding: 10px;">Tgl &amp; Nopol</th>
+            <th style="padding: 10px;">Nama &amp; Tipe</th>
+            <th style="padding: 10px;">Status</th>
+            <th style="padding: 10px;">Check-In SA</th>
+            <th style="padding: 10px;">Mulai Mekanik</th>
+            <th style="padding: 10px;">Selesai Mekanik</th>
+            <th style="padding: 10px;">Check-Out</th>
+            <th style="padding: 10px;">Total Lead Time</th>
+            <th style="padding: 10px;">Saran Perbaikan Mekanik</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-kpi-admin"></tbody>
       </table>
     </div>
   </div>
@@ -1844,6 +1975,7 @@
         document.getElementById("admin-pass-input").value = "";
         document.getElementById("dashboard-admin-full").style.display = "block";
         renderTabelAdmin();
+        kembaliKeHubAdmin();
       } else {
         errEl.textContent = json.message || "Username atau Password salah!";
         errEl.style.display = "block";
@@ -2179,6 +2311,210 @@
     link.href = canvas.toDataURL("image/png");
     link.click();
   });
+}
+  // =========================================================================
+// LOGIKA PORTAL ADMIN 3-MODUL, KAMERA SCAN QR, & LAPORAN KPI
+// =========================================================================
+let tahapScanAktif = "checkin_sa";
+let html5QrScannerObj = null;
+let sedangProsesScan = false;
+
+function kembaliKeHubAdmin() {
+  hentikanKameraQR();
+  document.getElementById("admin-hub-menu").style.display = "block";
+  document.getElementById("admin-view-booking").style.display = "none";
+  document.getElementById("admin-view-operasional").style.display = "none";
+  document.getElementById("admin-view-kpi").style.display = "none";
+}
+
+function bukaModulAdmin(modul) {
+  hentikanKameraQR();
+  document.getElementById("admin-hub-menu").style.display = "none";
+  document.getElementById("admin-view-booking").style.display = (modul === "booking") ? "block" : "none";
+  document.getElementById("admin-view-operasional").style.display = (modul === "operasional") ? "block" : "none";
+  document.getElementById("admin-view-kpi").style.display = (modul === "kpi") ? "block" : "none";
+
+  if (modul === "kpi") {
+    renderLaporanKPI();
+  }
+}
+
+function pilihTahapScan(tahap) {
+  tahapScanAktif = tahap;
+  document.querySelectorAll(".btn-tahap-scan").forEach(btn => {
+    btn.style.background = "#f8fafc";
+    btn.style.color = "#1e293b";
+    btn.style.borderColor = "#cbd5e1";
+  });
+  const btnAktif = document.getElementById("btn-tahap-" + tahap);
+  if (btnAktif) {
+    btnAktif.style.background = "#007a5e";
+    btnAktif.style.color = "#ffffff";
+    btnAktif.style.borderColor = "#007a5e";
+  }
+
+  const boxSaran = document.getElementById("box-saran-mekanik");
+  boxSaran.style.display = (tahap === "selesai_mekanik") ? "block" : "none";
+  document.getElementById("hasil-scan-notifikasi").style.display = "none";
+}
+
+function mulaiKameraQR() {
+  if (typeof Html5Qrcode === "undefined") {
+    alert("Library kamera belum siap, silakan muat ulang halaman.");
+    return;
+  }
+  document.getElementById("btn-mulai-kamera").style.display = "none";
+  document.getElementById("btn-stop-kamera").style.display = "inline-block";
+
+  html5QrScannerObj = new Html5Qrcode("reader-qr-operasional");
+  html5QrScannerObj.start(
+    { facingMode: "environment" },
+    { fps: 10, qrbox: { width: 220, height: 220 } },
+    (decodedText) => {
+      if (!sedangProsesScan) {
+        hentikanKameraQR();
+        kirimDataScanOperasional(decodedText);
+      }
+    },
+    (errorMessage) => {}
+  ).catch(err => {
+    alert("Gagal membuka kamera: Pastikan izin kamera di browser diizinkan.");
+    hentikanKameraQR();
+  });
+}
+
+function hentikanKameraQR() {
+  document.getElementById("btn-mulai-kamera").style.display = "inline-block";
+  document.getElementById("btn-stop-kamera").style.display = "none";
+  if (html5QrScannerObj) {
+    html5QrScannerObj.stop().then(() => {
+      html5QrScannerObj.clear();
+      html5QrScannerObj = null;
+    }).catch(() => {});
+  }
+}
+
+async function kirimDataScanOperasional(kodeInput) {
+  const kode = String(kodeInput || "").trim().toUpperCase();
+  const notifEl = document.getElementById("hasil-scan-notifikasi");
+  if (!kode) {
+    alert("Silakan scan QR Code atau masukkan ID Booking / Nomor Polisi.");
+    return;
+  }
+
+  if (tahapScanAktif === "selesai_mekanik") {
+    const yakin = confirm("⚠️ Apakah Anda yakin ingin menyelesaikan pekerjaan untuk kode/nopol: " + kode + "?");
+    if (!yakin) return;
+  }
+
+  sedangProsesScan = true;
+  notifEl.style.display = "block";
+  notifEl.style.background = "#f1f5f9";
+  notifEl.style.color = "#0f172a";
+  notifEl.innerHTML = "⏳ Memproses data <b>" + kode + "</b>...";
+
+  const saranText = (tahapScanAktif === "selesai_mekanik")
+    ? document.getElementById("input-saran-perbaikan").value.trim()
+    : "";
+
+  try {
+    const res = await fetch(SCRIPT_URL_BOOKING, {
+      method: "POST",
+      body: JSON.stringify({
+        action: "scan_operasional",
+        tahap: tahapScanAktif,
+        kode: kode,
+        saran: saranText
+      })
+    });
+    const json = await res.json();
+
+    if (json.status === "success") {
+      notifEl.style.background = "#ecfdf5";
+      notifEl.style.border = "1px solid #007a5e";
+      notifEl.style.color = "#065f46";
+      notifEl.innerHTML = `
+        <b>✅ ${json.message}</b><br>
+        Customer: <b>${json.detail.nama}</b> (${json.detail.nopol} - ${json.detail.type})<br>
+        Waktu Tercatat: <b>${json.detail.jam} WIB</b> (Papan Monitoring otomatis diperbarui)
+      `;
+      document.getElementById("input-manual-scan").value = "";
+      document.getElementById("input-saran-perbaikan").value = "";
+
+      const idx = rawAdminLeads.findIndex(item => item.id === json.detail.id);
+      if (idx !== -1) {
+        rawAdminLeads[idx].statusOp = json.detail.statusOp;
+        if (tahapScanAktif === "checkin_sa") rawAdminLeads[idx].jamCheckIn = json.detail.jam;
+        if (tahapScanAktif === "mulai_mekanik") rawAdminLeads[idx].jamMulaiMekanik = json.detail.jam;
+        if (tahapScanAktif === "selesai_mekanik") {
+          rawAdminLeads[idx].jamSelesaiMekanik = json.detail.jam;
+          if (saranText) rawAdminLeads[idx].saranPerbaikan = saranText;
+        }
+        if (tahapScanAktif === "checkout_security") rawAdminLeads[idx].jamCheckOut = json.detail.jam;
+      }
+    } else {
+      notifEl.style.background = "#fef2f2";
+      notifEl.style.border = "1px solid #ef4444";
+      notifEl.style.color = "#991b1b";
+      notifEl.innerHTML = "❌ <b>Gagal:</b> " + (json.message || "Terjadi kesalahan.");
+    }
+  } catch (err) {
+    notifEl.style.background = "#fef2f2";
+    notifEl.style.color = "#991b1b";
+    notifEl.innerHTML = "❌ Gagal terhubung ke server. Periksa koneksi internet.";
+  } finally {
+    sedangProsesScan = false;
+  }
+}
+
+function renderLaporanKPI() {
+  const totalBooking = rawAdminLeads.length;
+  let jumlahHadir = 0;
+  let totalMenit = 0;
+  let jumlahSelesaiLeadTime = 0;
+
+  const tbody = document.getElementById("tbody-kpi-admin");
+  tbody.innerHTML = "";
+
+  rawAdminLeads.forEach(item => {
+    const status = item.statusOp || "Booked";
+    if (status !== "Booked" && status !== "") {
+      jumlahHadir++;
+    }
+    if (item.leadTimeMenit && item.leadTimeMenit !== "-" && item.leadTimeMenit.includes("Menit")) {
+      const angkaMenit = parseInt(item.leadTimeMenit);
+      if (!isNaN(angkaMenit)) {
+        totalMenit += angkaMenit;
+        jumlahSelesaiLeadTime++;
+      }
+    }
+
+    const tr = document.createElement("tr");
+    tr.style.borderBottom = "1px solid #e2e8f0";
+    tr.innerHTML = `
+      <td style="padding: 10px;"><b>${item.tanggal}</b><br><span style="color:#007a5e;font-weight:700;">${item.nopol}</span></td>
+      <td style="padding: 10px;">${item.nama}<br><span style="color:#64748b;">${item.type}</span></td>
+      <td style="padding: 10px;"><span style="background:#f1f5f9;padding:4px 8px;border-radius:6px;font-weight:700;">${status}</span></td>
+      <td style="padding: 10px;">${item.jamCheckIn || "-"}</td>
+      <td style="padding: 10px;">${item.jamMulaiMekanik || "-"}</td>
+      <td style="padding: 10px;">${item.jamSelesaiMekanik || "-"}</td>
+      <td style="padding: 10px;">${item.jamCheckOut || "-"}</td>
+      <td style="padding: 10px; font-weight:700; color:#b45309;">${item.leadTimeMenit || "-"}</td>
+      <td style="padding: 10px; color:#334155;">${item.saranPerbaikan || "-"}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  const persenHadir = totalBooking > 0 ? Math.round((jumlahHadir / totalBooking) * 100) : 0;
+  const rataLeadTime = jumlahSelesaiLeadTime > 0 ? Math.round(totalMenit / jumlahSelesaiLeadTime) : 0;
+
+  document.getElementById("kpi-total-booking").textContent = totalBooking + " Unit";
+  document.getElementById("kpi-show-up").textContent = persenHadir + "% (" + jumlahHadir + " Hadir)";
+  document.getElementById("kpi-avg-leadtime").textContent = rataLeadTime + " Menit";
+}
+
+function muatUlangDataKPI() {
+  alert("Untuk memperbarui data terbaru dari Google Sheets, silakan keluar dan masuk kembali ke Portal Admin.");
 }
 </script>
 </body>
