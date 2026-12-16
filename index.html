@@ -2320,7 +2320,7 @@ let html5QrScannerObj = null;
 let sedangProsesScan = false;
 
 function kembaliKeHubAdmin() {
-  hentikanKameraQR();
+  try { hentikanKameraQR(); } catch (e) {}
   document.getElementById("admin-hub-menu").style.display = "block";
   document.getElementById("admin-view-booking").style.display = "none";
   document.getElementById("admin-view-operasional").style.display = "none";
@@ -2384,16 +2384,19 @@ function mulaiKameraQR() {
 }
 
 function hentikanKameraQR() {
-  document.getElementById("btn-mulai-kamera").style.display = "inline-block";
-  document.getElementById("btn-stop-kamera").style.display = "none";
-  if (html5QrScannerObj) {
-    html5QrScannerObj.stop().then(() => {
-      html5QrScannerObj.clear();
-      html5QrScannerObj = null;
-    }).catch(() => {});
-  }
+  try {
+    const btnMulai = document.getElementById("btn-mulai-kamera");
+    const btnStop = document.getElementById("btn-stop-kamera");
+    if (btnMulai) btnMulai.style.display = "inline-block";
+    if (btnStop) btnStop.style.display = "none";
+    if (html5QrScannerObj) {
+      html5QrScannerObj.stop().then(() => {
+        html5QrScannerObj.clear();
+        html5QrScannerObj = null;
+      }).catch(() => { html5QrScannerObj = null; });
+    }
+  } catch (e) {}
 }
-
 async function kirimDataScanOperasional(kodeInput) {
   const kode = String(kodeInput || "").trim().toUpperCase();
   const notifEl = document.getElementById("hasil-scan-notifikasi");
