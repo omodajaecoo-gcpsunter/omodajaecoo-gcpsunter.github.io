@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WELCOME TO OMODA - JAECOO SUNTER | Sales & After Sales</title>
+    <script>
+    document.write('<scr' + 'ipt src="https://' + 'cdnjs.cloudflare.com' + '/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"><\/scr' + 'ipt>');
+    document.write('<scr' + 'ipt src="https://' + 'cdn.jsdelivr.net' + '/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"><\/scr' + 'ipt>');
+  </script>
   <style>
     :root {
       --primary: #11181c;
@@ -1017,18 +1021,45 @@
   <div style="background:#ffffff; border-radius:16px; max-width:440px; width:100%; padding:32px 24px; text-align:center; box-shadow:0 20px 40px rgba(0,0,0,0.25);">
     <div style="font-size:44px; margin-bottom:10px;">🎉</div>
     <h2 style="color:#0f172a; margin:0 0 8px; font-size:22px;">Booking Service Berhasil!</h2>
-    <p style="color:#0f5132; font-weight:700; font-size:16px; margin:0 0 14px;">
-      Bapak/Ibu <span id="popNama">-</span> (<span id="popNopol">-</span> - <span id="popType">-</span>)
-    </p>
-    <div style="background:#ecfdf5; border:1px solid #0f5132; border-radius:12px; padding:14px; margin-bottom:16px;">
-      <div style="font-size:13px; color:#0f5132; margin-bottom:4px;">Anda Mendapatkan Jadwal:</div>
-      <div style="font-size:22px; font-weight:800; color:#0f5132;">Nomor Antrean <span id="popNomor">-</span></div>
-      <div style="font-size:16px; font-weight:700; color:#1e293b; margin-top:4px;">Pukul <span id="popJam">-</span></div>
-      <div style="font-size:12px; color:#64748b; margin-top:4px;">Tanggal: <span id="popTanggal">-</span></div>
+        <!-- AREA TIKET YANG AKAN DI-DOWNLOAD KE GALERI HP -->
+    <div id="areaTiketCetak" style="background: #ffffff; padding: 16px; border-radius: 12px; border: 2px dashed #0f172a; text-align: center; margin: 12px 0; font-family: sans-serif;">
+      <div style="font-size: 11px; font-weight: 700; color: #64748b; letter-spacing: 1px;">E-TICKET BOOKING SERVICE</div>
+      <div style="font-size: 14px; font-weight: 800; color: #0f172a; margin-bottom: 10px;">OMODA &amp; JAECOO SUNTER (GCP)</div>
+
+      <div style="background: #ecfdf5; border: 1px solid #0f5132; border-radius: 10px; padding: 10px; margin-bottom: 10px;">
+        <div style="font-size: 12px; color: #0f5132;">Nomor Antrean Anda</div>
+        <div style="font-size: 24px; font-weight: 800; color: #0f5132;">#<span id="popNomor">-</span></div>
+        <div style="font-size: 13px; font-weight: 700; color: #1e293b; margin-top: 2px;"><span id="popTanggal">-</span> | <span id="popJam">-</span></div>
+      </div>
+
+      <table style="width: 100%; text-align: left; font-size: 12px; color: #1e293b; border-collapse: collapse; margin-bottom: 8px;">
+        <tr>
+          <td style="padding: 3px 0; color: #64748b;">Nama</td>
+          <td style="padding: 3px 0; font-weight: 700; text-align: right;" id="popNama">-</td>
+        </tr>
+        <tr>
+          <td style="padding: 3px 0; color: #64748b;">No. Polisi</td>
+          <td style="padding: 3px 0; font-weight: 700; text-align: right;" id="popNopol">-</td>
+        </tr>
+        <tr>
+          <td style="padding: 3px 0; color: #64748b;">Tipe Mobil</td>
+          <td style="padding: 3px 0; font-weight: 700; text-align: right;" id="popType">-</td>
+        </tr>
+        <tr>
+          <td style="padding: 3px 0; color: #64748b;">Kategori Servis</td>
+          <td style="padding: 3px 0; font-weight: 700; text-align: right;" id="popKategori">-</td>
+        </tr>
+      </table>
+
+      <div style="border-top: 1px solid #cbd5e1; padding-top: 8px;">
+        <svg id="tiketBarcode"></svg>
+        <div style="font-size: 10px; color: #64748b; margin-top: 2px;">Tunjukkan barcode ini kepada Service Advisor saat tiba</div>
+      </div>
     </div>
-    <p style="color:#475569; font-size:13px; line-height:1.5; margin:0 0 20px;">
-      Terima kasih telah mempercayakan perawatan kendaraan Anda di Dealer Resmi <strong>OMODA &amp; JAECOO Sunter (GCP)</strong>.
-    </p>
+
+    <button type="button" onclick="downloadGambarTiket()" style="background: #007a5e; color: #ffffff; border: none; border-radius: 8px; padding: 13px 20px; width: 100%; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 10px;">
+      📥 Simpan Tiket ke Galeri HP
+    </button>
     <button type="button" onclick="tutupPopupLihatFullWeb()" style="background:#0f172a; color:#ffffff; border:none; border-radius:8px; padding:13px 20px; width:100%; font-size:15px; font-weight:600; cursor:pointer;">
       Lihat Jadwal Antrean Full Web
     </button>
@@ -1553,6 +1584,17 @@
     document.getElementById("popNama").textContent = bookingState.nama;
     document.getElementById("popNopol").textContent = bookingState.nopol;
     document.getElementById("popType").textContent = bookingState.type;
+      document.getElementById("popKategori").textContent = bookingState.kategori || "-";
+  if (bookingState.bookingId && typeof JsBarcode !== "undefined") {
+    JsBarcode("#tiketBarcode", bookingState.bookingId, {
+      format: "CODE128",
+      width: 1.5,
+      height: 45,
+      displayValue: true,
+      fontSize: 12,
+      margin: 0
+    });
+  }
     document.getElementById("popNomor").textContent = bookingState.selectedNo;
     document.getElementById("popJam").textContent = bookingState.selectedJam + " WIB";
     document.getElementById("popTanggal").textContent = bookingState.tanggal;
@@ -2126,6 +2168,20 @@
       }
     });
   });
+  function downloadGambarTiket() {
+  const areaTiket = document.getElementById("areaTiketCetak");
+  const nopolBersih = document.getElementById("popNopol").innerText.replace(/\s+/g, '');
+
+  html2canvas(areaTiket, {
+    scale: 3,
+    backgroundColor: "#ffffff"
+  }).then(canvas => {
+    const link = document.createElement("a");
+    link.download = "Tiket-Booking-JAECOO-" + nopolBersih + ".png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  });
+}
 </script>
 </body>
 </html>
