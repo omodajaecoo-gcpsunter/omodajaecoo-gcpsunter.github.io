@@ -6,7 +6,8 @@
   <title>WELCOME TO OMODA - JAECOO SUNTER | Sales & After Sales</title>
     <script>
     document.write('<scr' + 'ipt src="https://' + 'cdnjs.cloudflare.com' + '/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"><\/scr' + 'ipt>');
-    document.write('<scr' + 'ipt src="https://' + 'cdn.jsdelivr.net' + '/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"><\/scr' + 'ipt>');
+       var d = "cdnjs." + "cloudflare." + "com";
+    document.write('<scr' + 'ipt src="https://' + d + '/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/scr' + 'ipt>');
   </script>
   <style>
     :root {
@@ -1052,7 +1053,8 @@
       </table>
 
       <div style="border-top: 1px solid #cbd5e1; padding-top: 8px;">
-        <svg id="tiketBarcode"></svg>
+                <div id="tiketBarcode" style="display: flex; justify-content: center; margin: 4px auto;"></div>
+        <div id="tiketBookingIdText" style="font-size: 11px; font-weight: 700; color: #0f172a; margin-top: 4px;">-</div>
         <div style="font-size: 10px; color: #64748b; margin-top: 2px;">Tunjukkan barcode ini kepada Service Advisor saat tiba</div>
       </div>
     </div>
@@ -1585,15 +1587,18 @@
     document.getElementById("popNopol").textContent = bookingState.nopol;
     document.getElementById("popType").textContent = bookingState.type;
       document.getElementById("popKategori").textContent = bookingState.kategori || "-";
-  if (bookingState.bookingId && typeof JsBarcode !== "undefined") {
-    JsBarcode("#tiketBarcode", bookingState.bookingId, {
-      format: "CODE128",
-      width: 1.5,
-      height: 45,
-      displayValue: true,
-      fontSize: 12,
-      margin: 0
+  if (bookingState.bookingId && typeof QRCode !== "undefined") {
+    const wadahQR = document.getElementById("tiketBarcode");
+    wadahQR.innerHTML = "";
+    new QRCode(wadahQR, {
+      text: bookingState.bookingId,
+      width: 110,
+      height: 110,
+      colorDark: "#0f172a",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
     });
+    document.getElementById("tiketBookingIdText").textContent = bookingState.bookingId;
   }
     document.getElementById("popNomor").textContent = bookingState.selectedNo;
     document.getElementById("popJam").textContent = bookingState.selectedJam + " WIB";
