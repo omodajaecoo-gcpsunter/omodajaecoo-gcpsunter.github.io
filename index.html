@@ -2215,24 +2215,24 @@
             const todayWIB = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
             let ditemukan = null;
 
-            for (const item of listData) {
+                        for (const item of listData) {
               const plat = (item.nopol || "").trim();
               const platBersih = plat.replace(/\s+/g, "").toUpperCase();
               const tglItem = String(item.tanggal || "").trim();
+              const statusAsli = String(item.statusOp || item.status || "Booked").trim();
+              const statusUpper = statusAsli.toUpperCase();
 
-              if (platBersih && platBersih === keyword && (!tglItem || tglItem === todayWIB)) {
-                const statusAsli = item.statusOp || item.status || "Booked";
+              if (platBersih && platBersih === keyword && (!tglItem || tglItem === todayWIB) && statusUpper !== "BOOKED") {
                 ditemukan = {
                   nama: item.nama ? String(item.nama).trim() : "-",
                   plat: plat,
-                  statusRaw: String(statusAsli).trim(),
-                  statusUpper: String(statusAsli).trim().toUpperCase(),
+                  statusRaw: statusAsli,
+                  statusUpper: statusUpper,
                   type: (item.type || item.mobil) ? String(item.type || item.mobil).trim() : "-"
                 };
                 break;
               }
             }
-
             if (!ditemukan) {
               boardEl.style.display = "none";
               pesanEl.textContent = `Nomor Polisi "${inputEl.value.toUpperCase()}" tidak ditemukan pada antrean workshop hari ini.`;
