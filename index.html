@@ -2244,7 +2244,7 @@
               document.getElementById("slot-out").innerHTML = "";
 
               const st = ditemukan.statusUpper;
-              if (st.includes("MULAI") || st.includes("PROGRES")) {
+              if (st.includes("PROSES") || st.includes("MULAI") || st.includes("PROGRES")) {
                 document.getElementById("slot-progress").innerHTML = IKON_MOBIL_JAECOO;
               } else if (st.includes("SELESAI") || st.includes("FINISH")) {
                 document.getElementById("slot-finish").innerHTML = IKON_MOBIL_JAECOO;
@@ -2269,17 +2269,27 @@
       pesanEl.style.display = "block";
     });
 }
-  document.addEventListener("DOMContentLoaded", () => {
-    const inp = document.getElementById("input-cari-nopol");
-    if (inp) {
-      inp.addEventListener("keypress", (e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          cariStatusKendaraan();
+       document.addEventListener("DOMContentLoaded", () => {
+        const inp = document.getElementById("input-cari-nopol");
+        if (inp) {
+          inp.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              cariStatusKendaraan();
+            }
+          });
         }
-      });
-    }
 
+        document.querySelectorAll("button, a, span").forEach(el => {
+          if ((el.textContent || "").includes("Refresh Status")) {
+            el.style.cursor = "pointer";
+            el.onclick = (e) => {
+              e.preventDefault();
+              cariStatusKendaraan();
+            };
+          }
+        });
+      });
     document.querySelectorAll("button").forEach(btn => {
       const txt = (btn.textContent || "").trim();
       if (txt.includes("2. Service Monitoring")) {
