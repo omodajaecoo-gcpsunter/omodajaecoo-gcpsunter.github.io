@@ -2201,7 +2201,7 @@
   const ID_GAS = "AKfycbwCh3ppglxHB2U-AgV8rBzfEbV2j2SveJjEgk7ph5afAmJi-eb_U_MzLM2l2czhp5vW";
   const MONITORING_URL = `https://${DOMAIN_GAS}/macros/s/${ID_GAS}/exec`;
 
-  fetch(SCRIPT_URL_BOOKING)
+ fetch(GOOGLE_SCRIPT_URL + "?action=getMonitoring&t=" + Date.now())
     .then(res => res.json())
            .then(resJson => {
           btnEl.disabled = false;
