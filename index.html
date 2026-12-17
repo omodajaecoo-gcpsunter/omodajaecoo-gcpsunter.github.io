@@ -2203,56 +2203,60 @@
 
   fetch(MONITORING_URL)
     .then(res => res.json())
-    .then(dataList => {
-      btnEl.disabled = false;
-      btnEl.textContent = "Cek Status Mobil";
+           .then(resJson => {
+          btnEl.disabled = false;
+          btnEl.textContent = "Cek Status Mobil";
 
-      try {
-        let ditemukan = null;
+          try {
+            const listData = Array.isArray(resJson) ? resJson : (resJson.data || []);
+            const todayWIB = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
+            let ditemukan = null;
 
-        for (const item of dataList) {
-          const plat = (item.nopol || "").trim();
-          const platBersih = plat.replace(/\s+/g, "").toUpperCase();
+            for (const item of listData) {
+              const plat = (item.nopol || "").trim();
+              const platBersih = plat.replace(/\s+/g, "").toUpperCase();
+              const tglItem = String(item.tanggal || "").trim();
 
-          if (platBersih && platBersih === keyword) {
-            ditemukan = {
-              nama: item.nama ? String(item.nama).trim() : "-",
-              plat: plat,
-              timer: item.timer !== "" && item.timer != null ? String(item.timer).trim() : "-",
-              status: item.status ? String(item.status).trim().toUpperCase() : "WAITING",
-              type: item.mobil ? String(item.mobil).trim() : "-"
-            };
-            break;
-          }
-        }
+              if (platBersih && platBersih === keyword && (!tglItem || tglItem === todayWIB)) {
+                const statusAsli = item.statusOp || item.status || "Booked";
+                ditemukan = {
+                  nama: item.nama ? String(item.nama).trim() : "-",
+                  plat: plat,
+                  statusRaw: String(statusAsli).trim(),
+                  statusUpper: String(statusAsli).trim().toUpperCase(),
+                  type: (item.type || item.mobil) ? String(item.type || item.mobil).trim() : "-"
+                };
+                break;
+              }
+            }
 
-        if (!ditemukan) {
-          boardEl.style.display = "none";
-          pesanEl.textContent = `Nomor Polisi "${inputEl.value.toUpperCase()}" tidak ditemukan pada antrean workshop hari ini.`;
-          pesanEl.style.display = "block";
-        } else {
-          document.getElementById("board-nama-cust").textContent = ditemukan.nama;
-          document.getElementById("board-plat-nomor").textContent = ditemukan.plat;
-          document.getElementById("board-tipe-mobil").textContent = ditemukan.type;
-          document.getElementById("slot-waiting").innerHTML = "";
-          document.getElementById("slot-progress").innerHTML = "";
-          document.getElementById("slot-finish").innerHTML = "";
-          document.getElementById("slot-out").innerHTML = "";
+            if (!ditemukan) {
+              boardEl.style.display = "none";
+              pesanEl.textContent = `Nomor Polisi "${inputEl.value.toUpperCase()}" tidak ditemukan pada antrean workshop hari ini.`;
+              pesanEl.style.display = "block";
+            } else {
+              document.getElementById("board-nama-cust").textContent = ditemukan.nama;
+              document.getElementById("board-plat-nomor").textContent = ditemukan.plat;
+              document.getElementById("board-tipe-mobil").textContent = ditemukan.type;
+              document.getElementById("slot-waiting").innerHTML = "";
+              document.getElementById("slot-progress").innerHTML = "";
+              document.getElementById("slot-finish").innerHTML = "";
+              document.getElementById("slot-out").innerHTML = "";
 
-          const st = ditemukan.status;
-          if (st.includes("PROGRES")) {
-            document.getElementById("slot-progress").innerHTML = IKON_MOBIL_JAECOO;
-          } else if (st.includes("FINISH") || st.includes("SELESAI")) {
-            document.getElementById("slot-finish").innerHTML = IKON_MOBIL_JAECOO;
-          } else if (st.includes("OUT") || st.includes("KELUAR") || st.includes("COMPLETED")) {
-            document.getElementById("slot-out").innerHTML = IKON_MOBIL_JAECOO;
-          } else {
-            document.getElementById("slot-waiting").innerHTML = IKON_MOBIL_JAECOO;
-          }
+              const st = ditemukan.statusUpper;
+              if (st.includes("MULAI") || st.includes("PROGRES")) {
+                document.getElementById("slot-progress").innerHTML = IKON_MOBIL_JAECOO;
+              } else if (st.includes("SELESAI") || st.includes("FINISH")) {
+                document.getElementById("slot-finish").innerHTML = IKON_MOBIL_JAECOO;
+              } else if (st.includes("CHECK-OUT") || st.includes("OUT") || st.includes("KELUAR")) {
+                document.getElementById("slot-out").innerHTML = IKON_MOBIL_JAECOO;
+              } else {
+                document.getElementById("slot-waiting").innerHTML = IKON_MOBIL_JAECOO;
+              }
 
-          document.getElementById("board-status-teks").innerHTML = `Status saat ini: <strong style="color:#09192f;">${ditemukan.status}</strong>`;
-          boardEl.style.display = "block";
-        }
+              document.getElementById("board-status-teks").innerHTML = `Status saat ini: <strong style="color:#09192f;">${ditemukan.statusRaw}</strong>`;
+              boardEl.style.display = "block";
+            }
       } catch (e) {
         pesanEl.textContent = "Terjadi kesalahan membaca data papan monitoring.";
         pesanEl.style.display = "block";
