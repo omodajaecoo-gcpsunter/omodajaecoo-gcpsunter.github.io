@@ -2567,8 +2567,31 @@ function renderLaporanKPI() {
   document.getElementById("kpi-avg-leadtime").textContent = rataLeadTime + " Menit";
 }
 
-function muatUlangDataKPI() {
-  alert("Untuk memperbarui data terbaru dari Google Sheets, silakan keluar dan masuk kembali ke Portal Admin.");
+async function muatUlangDataKPI() {
+  const btnRefresh = document.querySelector('button[onclick="muatUlangDataKPI()"]');
+  const teksAsli = btnRefresh ? btnRefresh.innerHTML : "🔄 Refresh Data KPI";
+  if (btnRefresh) {
+    btnRefresh.disabled = true;
+    btnRefresh.textContent = "⏳ Memuat data...";
+  }
+
+  try {
+    const res = await fetch(GOOGLE_SCRIPT_URL + "?action=getMonitoring&t=" + Date.now());
+    const json = await res.json();
+    if (json && json.status === "ok" && Array.isArray(json.data)) {
+      rawAdminLeads = json.data;
+      renderLaporanKPI();
+    } else {
+      alert("Gagal memuat data terbaru dari Google Sheets.");
+    }
+  } catch (e) {
+    alert("Gagal terhubung ke Google Sheets. Periksa koneksi internet Anda.");
+  } finally {
+    if (btnRefresh) {
+      btnRefresh.disabled = false;
+      btnRefresh.innerHTML = teksAsli;
+    }
+  }
 }
 </script>
 </body>
