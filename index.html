@@ -1881,9 +1881,12 @@
     <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
       <button type="button" onclick="kembaliKeHubAdmin()" style="background: #334155; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer;">← Kembali ke Menu Utama</button>
       <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-  <select id="filter-bulan-kpi" onchange="renderLaporanKPI()" style="padding: 9px 14px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 13px; font-weight: 600; color: #0f172a; background: #ffffff; cursor: pointer;">
-    <option value="ALL">📅 Semua Bulan</option>
-  </select>
+         <select id="filter-bulan-kpi" onchange="document.getElementById('filter-tanggal-kpi').value='ALL'; renderLaporanKPI()" style="padding: 9px 14px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 13px; font-weight: 600; color: #0f172a; background: #ffffff; cursor: pointer;">
+          <option value="ALL">📅 Semua Bulan</option>
+        </select>
+        <select id="filter-tanggal-kpi" onchange="renderLaporanKPI()" style="padding: 9px 14px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 13px; font-weight: 600; color: #0f172a; background: #ffffff; cursor: pointer;">
+          <option value="ALL">📆 Semua Tanggal</option>
+        </select>
   <button type="button" onclick="muatUlangDataKPI()" style="background: #007a5e; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer;">🔄 Refresh Data KPI</button>
 </div>
     </div>
@@ -2488,85 +2491,113 @@ async function kirimDataScanOperasional(kodeInput) {
   }
 }
 
-function renderLaporanKPI() {
-    const selectBulan = document.getElementById("filter-bulan-kpi");
-  const bulanTerpilihSaatIni = selectBulan ? selectBulan.value : "ALL";
+    function renderLaporanKPI() {
+      const selectBulan = document.getElementById("filter-bulan-kpi");
+      const selectTanggal = document.getElementById("filter-tanggal-kpi");
+      const bulanTerpilihSaatIni = selectBulan ? selectBulan.value : "ALL";
+      const tanggalTerpilihSaatIni = selectTanggal ? selectTanggal.value : "ALL";
 
-  // Ambil daftar bulan unik (YYYY-MM) dari data yang tersedia
-  const daftarBulanUnik = [...new Set(
-    rawAdminLeads
-      .map(item => String(item.tanggal || "").trim().slice(0, 7))
-      .filter(ym => /^\d{4}-\d{2}$/.test(ym))
-  )].sort().reverse();
+      // 1. Isi dropdown bulan secara otomatis
+      const daftarBulanUnik = [...new Set(
+        rawAdminLeads
+          .map(item => String(item.tanggal || "").trim().slice(0, 7))
+          .filter(ym => /^\d{4}-\d{2}$/.test(ym))
+      )].sort().reverse();
 
-  // Isi opsi dropdown bulan secara otomatis
-  if (selectBulan) {
-    const namaBulanID = {
-      "01": "Januari", "02": "Februari", "03": "Maret", "04": "April",
-      "05": "Mei", "06": "Juni", "07": "Juli", "08": "Agustus",
-      "09": "September", "10": "Oktober", "11": "November", "12": "Desember"
-    };
-    let opsiHTML = '<option value="ALL">📅 Semua Bulan</option>';
-    daftarBulanUnik.forEach(ym => {
-      const [tahun, bln] = ym.split("-");
-      const label = `${namaBulanID[bln] || bln} ${tahun}`;
-      const selected = (ym === bulanTerpilihSaatIni) ? "selected" : "";
-      opsiHTML += `<option value="${ym}" ${selected}>${label}</option>`;
-    });
-    selectBulan.innerHTML = opsiHTML;
-  }
+      const namaBulanID = {
+        "01": "Januari", "02": "Februari", "03": "Maret", "04": "April",
+        "05": "Mei", "06": "Juni", "07": "Juli", "08": "Agustus",
+        "09": "September", "10": "Oktober", "11": "November", "12": "Desember"
+      };
 
-  // Saring data sesuai bulan yang dipilih
-  const filterAktif = selectBulan ? selectBulan.value : "ALL";
-  const dataKPI = rawAdminLeads.filter(item => {
-    if (filterAktif === "ALL") return true;
-    return String(item.tanggal || "").trim().startsWith(filterAktif);
-  });
-  const totalBooking = dataKPI.length;
-  let jumlahHadir = 0;
-  let totalMenit = 0;
-  let jumlahSelesaiLeadTime = 0;
-
-  const tbody = document.getElementById("tbody-kpi-admin");
-  tbody.innerHTML = "";
-
-  dataKPI.forEach(item => {
-    const status = item.statusOp || "Booked";
-    if (status !== "Booked" && status !== "") {
-      jumlahHadir++;
-    }
-    if (item.leadTimeMenit && item.leadTimeMenit !== "-" && item.leadTimeMenit.includes("Menit")) {
-      const angkaMenit = parseInt(item.leadTimeMenit);
-      if (!isNaN(angkaMenit)) {
-        totalMenit += angkaMenit;
-        jumlahSelesaiLeadTime++;
+      if (selectBulan) {
+        let opsiBulanHTML = '<option value="ALL">📅 Semua Bulan</option>';
+        daftarBulanUnik.forEach(ym => {
+          const [tahun, bln] = ym.split("-");
+          const label = `${namaBulanID[bln] || bln} ${tahun}`;
+          const selected = (ym === bulanTerpilihSaatIni) ? "selected" : "";
+          opsiBulanHTML += `<option value="${ym}" ${selected}>${label}</option>`;
+        });
+        selectBulan.innerHTML = opsiBulanHTML;
       }
+
+      // 2. Filter data berdasarkan bulan terlebih dahulu
+      const dataByBulan = rawAdminLeads.filter(item => {
+        const tgl = String(item.tanggal || "").trim();
+        return bulanTerpilihSaatIni === "ALL" || tgl.startsWith(bulanTerpilihSaatIni);
+      });
+
+      // 3. Isi dropdown tanggal (per hari) sesuai bulan yang aktif
+      const daftarTanggalUnik = [...new Set(
+        dataByBulan
+          .map(item => String(item.tanggal || "").trim())
+          .filter(tgl => /^\d{4}-\d{2}-\d{2}$/.test(tgl))
+      )].sort().reverse();
+
+      if (selectTanggal) {
+        let opsiTglHTML = '<option value="ALL">📆 Semua Tanggal</option>';
+        daftarTanggalUnik.forEach(tgl => {
+          const [tahun, bln, hari] = tgl.split("-");
+          const labelTgl = `${hari} ${namaBulanID[bln] || bln} ${tahun}`;
+          const selected = (tgl === tanggalTerpilihSaatIni) ? "selected" : "";
+          opsiTglHTML += `<option value="${tgl}" ${selected}>${labelTgl}</option>`;
+        });
+        selectTanggal.innerHTML = opsiTglHTML;
+      }
+
+      // 4. Filter akhir berdasarkan tanggal yang dipilih
+      const tanggalAktif = selectTanggal ? selectTanggal.value : "ALL";
+      const dataTerfilter = dataByBulan.filter(item => {
+        const tgl = String(item.tanggal || "").trim();
+        return tanggalAktif === "ALL" || tgl === tanggalAktif;
+      });
+
+      // 5. Render tabel & hitung KPI
+      const tbody = document.getElementById("tbody-kpi-admin");
+      if (!tbody) return;
+      tbody.innerHTML = "";
+
+      let totalBooking = dataTerfilter.length;
+      let jumlahHadir = 0;
+      let totalMenit = 0;
+      let jumlahSelesaiLeadTime = 0;
+
+      dataTerfilter.forEach(item => {
+        const status = item.statusOp || "Booked";
+        if (status !== "Booked" && status !== "") {
+          jumlahHadir++;
+        }
+        if (item.leadTimeMenit && item.leadTimeMenit !== "-" && String(item.leadTimeMenit).includes("Menit")) {
+          const angkaMenit = parseInt(item.leadTimeMenit);
+          if (!isNaN(angkaMenit)) {
+            totalMenit += angkaMenit;
+            jumlahSelesaiLeadTime++;
+          }
+        }
+
+        const tr = document.createElement("tr");
+        tr.style.borderBottom = "1px solid #e2e8f0";
+        tr.innerHTML = `
+          <td style="padding: 10px;"><b>${item.tanggal}</b><br><span style="color:#007a5e;font-weight:700;">${item.nopol}</span></td>
+          <td style="padding: 10px;">${item.nama}<br><span style="color:#64748b;">${item.type}</span></td>
+          <td style="padding: 10px;"><span style="background:#f1f5f9;padding:4px 8px;border-radius:6px;font-weight:700;">${status}</span></td>
+          <td style="padding: 10px;">${item.jamCheckIn || "-"}</td>
+          <td style="padding: 10px;">${item.jamMulaiMekanik || "-"}</td>
+          <td style="padding: 10px;">${item.jamSelesaiMekanik || "-"}</td>
+          <td style="padding: 10px;">${item.jamCheckOut || "-"}</td>
+          <td style="padding: 10px; font-weight:700; color:#b45309;">${item.leadTimeMenit || "-"}</td>
+          <td style="padding: 10px; color:#334155;">${item.saranPerbaikan || "-"}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const persenHadir = totalBooking > 0 ? Math.round((jumlahHadir / totalBooking) * 100) : 0;
+      const rataLeadTime = jumlahSelesaiLeadTime > 0 ? Math.round(totalMenit / jumlahSelesaiLeadTime) : 0;
+
+      document.getElementById("kpi-total-booking").textContent = totalBooking + " Unit";
+      document.getElementById("kpi-show-up").textContent = persenHadir + "% (" + jumlahHadir + " Hadir)";
+      document.getElementById("kpi-avg-leadtime").textContent = rataLeadTime + " Menit";
     }
-
-    const tr = document.createElement("tr");
-    tr.style.borderBottom = "1px solid #e2e8f0";
-    tr.innerHTML = `
-      <td style="padding: 10px;"><b>${item.tanggal}</b><br><span style="color:#007a5e;font-weight:700;">${item.nopol}</span></td>
-      <td style="padding: 10px;">${item.nama}<br><span style="color:#64748b;">${item.type}</span></td>
-      <td style="padding: 10px;"><span style="background:#f1f5f9;padding:4px 8px;border-radius:6px;font-weight:700;">${status}</span></td>
-      <td style="padding: 10px;">${item.jamCheckIn || "-"}</td>
-      <td style="padding: 10px;">${item.jamMulaiMekanik || "-"}</td>
-      <td style="padding: 10px;">${item.jamSelesaiMekanik || "-"}</td>
-      <td style="padding: 10px;">${item.jamCheckOut || "-"}</td>
-      <td style="padding: 10px; font-weight:700; color:#b45309;">${item.leadTimeMenit || "-"}</td>
-      <td style="padding: 10px; color:#334155;">${item.saranPerbaikan || "-"}</td>
-    `;
-    tbody.appendChild(tr);
-  });
-
-  const persenHadir = totalBooking > 0 ? Math.round((jumlahHadir / totalBooking) * 100) : 0;
-  const rataLeadTime = jumlahSelesaiLeadTime > 0 ? Math.round(totalMenit / jumlahSelesaiLeadTime) : 0;
-
-  document.getElementById("kpi-total-booking").textContent = totalBooking + " Unit";
-  document.getElementById("kpi-show-up").textContent = persenHadir + "% (" + jumlahHadir + " Hadir)";
-  document.getElementById("kpi-avg-leadtime").textContent = rataLeadTime + " Menit";
-}
-
 async function muatUlangDataKPI() {
   const btnRefresh = document.querySelector('button[onclick="muatUlangDataKPI()"]');
   const teksAsli = btnRefresh ? btnRefresh.innerHTML : "🔄 Refresh Data KPI";
