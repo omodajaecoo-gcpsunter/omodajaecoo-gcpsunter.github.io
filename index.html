@@ -1874,6 +1874,18 @@
 
       <div id="hasil-scan-notifikasi" style="display: none; margin-top: 14px; padding: 14px; border-radius: 8px; font-size: 13px;"></div>
     </div>
+          <div id="checkpoint-log-hari-ini" style="background: #ffffff; border-radius: 14px; border: 1px solid #e2e8f0; padding: 20px; margin-top: 18px; box-shadow: 0 4px 12px rgba(15,23,42,0.04);">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid #f1f5f9; padding-bottom: 12px; margin-bottom: 14px;">
+          <div>
+            <div style="font-size: 15px; font-weight: 800; color: #0f172a;">📋 Log Aktivitas Checkpoint Hari Ini</div>
+            <div id="checkpoint-log-subjudul" style="font-size: 12px; color: #64748b; margin-top: 2px;">Menampilkan kendaraan yang sudah Check-In / diproses hari ini</div>
+          </div>
+          <button type="button" id="btn-refresh-log-cp" onclick="muatLogCheckpointHariIni()" style="background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; padding: 7px 13px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;">🔄 Refresh Log</button>
+        </div>
+        <div id="list-log-checkpoint-hari-ini" style="display: flex; flex-direction: column; gap: 10px;">
+          <div style="text-align: center; color: #64748b; font-size: 13px; padding: 14px;">Memuat aktivitas hari ini...</div>
+        </div>
+      </div>
   </div>
 
   <!-- 4. MODUL LAPORAN KPI & LEAD TIME -->
@@ -2624,6 +2636,112 @@ async function muatUlangDataKPI() {
     }
   }
 }
+  async function muatLogCheckpointHariIni() {
+  const wadah = document.getElementById("list-log-checkpoint-hari-ini");
+  const subjudul = document.getElementById("checkpoint-log-subjudul");
+  const btnRefresh = document.getElementById("btn-refresh-log-cp");
+  if (!wadah) return;
+
+  if (btnRefresh) {
+    btnRefresh.disabled = true;
+    btnRefresh.textContent = "⏳ Memuat...";
+  }
+
+  try {
+    const todayWIB = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
+    if (subjudul) {
+      const tglLabel = new Date().toLocaleDateString("id-ID", { timeZone: "Asia/Jakarta", weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      subjudul.textContent = `Daftar kendaraan aktif hari ini (${tglLabel})`;
+    }
+
+    const res = await fetch(GOOGLE_SCRIPT_URL + "?action=getMonitoring&t=" + Date.now());
+    const json = await res.json();
+    const semuaData = (json && json.status === "ok" && Array.isArray(json.data)) ? json.data : [];
+
+    const dataHariIni = semuaData.filter(item => {
+      const tgl = String(item.tanggal || "").trim();
+      const st = String(item.statusOp || "Booked").trim().toUpperCase();
+      return tgl === todayWIB && st !== "BOOKED" && st !== "";
+    });
+
+    if (dataHariIni.length === 0) {
+      wadah.innerHTML = `<div style="text-align: center; color: #64748b; font-size: 13px; padding: 18px; background: #f8fafc; border-radius: 10px; border: 1px dashed #cbd5e1;">Belum ada kendaraan yang Check-In / diproses hari ini.</div>`;
+      return;
+    }
+
+    let html = "";
+    dataHariIni.forEach(item => {
+      const status = String(item.statusOp || "Check-In").trim();
+      const stUp = status.toUpperCase();
+
+      let badgeBg = "#e0f2fe";
+      let badgeColor = "#0369a1";
+      if (stUp.includes("CHECK-OUT") || stUp.includes("OUT") || stUp.includes("KELUAR")) {
+        badgeBg = "#dcfce7";
+        badgeColor = "#15803d";
+      } else if (stUp.includes("SELESAI") || stUp.includes("FINISH")) {
+        badgeBg = "#d1fae5";
+        badgeColor = "#047857";
+      } else if (stUp.includes("PROSES") || stUp.includes("MULAI")) {
+        badgeBg = "#fef3c7";
+        badgeColor = "#b45309";
+      }
+
+      const infoLeadTime = (item.leadTimeMenit && item.leadTimeMenit !== "-") ? ` • Total: ${item.leadTimeMenit}` : "";
+      const infoSaran = (item.saranPerbaikan && item.saranPerbaikan !== "-") ? `<div style="margin-top: 6px; font-size: 12px; color: #475569; background: #ffffff; padding: 6px 10px; border-radius: 6px; border: 1px solid #e2e8f0;">📝 Saran Mekanik: <b>${item.saranPerbaikan}</b></div>` : "";
+
+      html += `
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
+            <div>
+              <span style="font-weight: 800; font-size: 14px; color: #0f172a;">${item.nopol || "-"}</span>
+              <span style="color: #64748b; font-size: 12px;"> • ${item.type || "-"} • Cust: <b>${item.nama || "-"}</b></span>
+            </div>
+            <span style="background: ${badgeBg}; color: ${badgeColor}; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px;">${status}${infoLeadTime}</span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; color: #334155;">
+            <span style="background: #ffffff; border: 1px solid #e2e8f0; padding: 4px 8px; border-radius: 6px;">1. Check-In: <b>${item.jamCheckIn || "-"}</b></span>
+            <span style="background: #ffffff; border: 1px solid #e2e8f0; padding: 4px 8px; border-radius: 6px;">2. Mulai: <b>${item.jamMulaiMekanik || "-"}</b></span>
+            <span style="background: #ffffff; border: 1px solid #e2e8f0; padding: 4px 8px; border-radius: 6px;">3. Selesai: <b>${item.jamSelesaiMekanik || "-"}</b></span>
+            <span style="background: #ffffff; border: 1px solid #e2e8f0; padding: 4px 8px; border-radius: 6px;">4. Check-Out: <b>${item.jamCheckOut || "-"}</b></span>
+          </div>
+          ${infoSaran}
+        </div>
+      `;
+    });
+
+    wadah.innerHTML = html;
+  } catch (e) {
+    wadah.innerHTML = `<div style="text-align: center; color: #b91c1c; font-size: 12px; padding: 12px;">Gagal memuat log aktivitas hari ini.</div>`;
+  } finally {
+    if (btnRefresh) {
+      btnRefresh.disabled = false;
+      btnRefresh.textContent = "🔄 Refresh Log";
+    }
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const obsContainer = document.getElementById("checkpoint-log-hari-ini");
+  if (obsContainer && obsContainer.parentElement) {
+    const observer = new MutationObserver(() => {
+      if (obsContainer.parentElement.style.display !== "none") {
+        muatLogCheckpointHariIni();
+      }
+    });
+    observer.observe(obsContainer.parentElement, { attributes: true, attributeFilter: ["style"] });
+  }
+
+  const notifScan = document.getElementById("hasil-scan-notifikasi");
+  if (notifScan) {
+    const notifObserver = new MutationObserver(() => {
+      if (notifScan.style.display !== "none") {
+        setTimeout(muatLogCheckpointHariIni, 1200);
+      }
+    });
+    notifObserver.observe(notifScan, { childList: true, subtree: true, attributes: true, attributeFilter: ["style"] });
+  }
+});
 </script>
 </body>
 </html>
