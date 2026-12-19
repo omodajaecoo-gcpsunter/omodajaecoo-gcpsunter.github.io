@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JAECOO Portal - Sales & After Sales</title>
+  <title>WELCOME TO OMODA - JAECOO SUNTER | Sales & After Sales</title>
+    <script>
+    document.write('<scr' + 'ipt src="https://' + 'cdnjs.cloudflare.com' + '/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"><\/scr' + 'ipt>');
+       var d = "cdnjs." + "cloudflare." + "com";
+    document.write('<scr' + 'ipt src="https://' + d + '/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/scr' + 'ipt>');
+          var cdnUnpkg = "unpkg." + "com";
+    document.write('<scr' + 'ipt src="https://' + cdnUnpkg + '/html5-qrcode@2.3.8/html5-qrcode.min.js"><\/scr' + 'ipt>');
+  </script>
   <style>
     :root {
       --primary: #11181c;
@@ -21,11 +28,13 @@
     .header { background: var(--primary); color: #fff; padding: 28px 32px; border-radius: 12px 12px 0 0; text-align: center; }
     .header h1 { letter-spacing: 3px; font-size: 26px; font-weight: 700; margin-bottom: 6px; }
     .header p { color: #b0bec5; font-size: 14px; }
-    .car-showcase { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; background: #fff; padding: 20px 28px; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
+    .car-showcase { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; background: #fff; padding: 20px 28px; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
     .car-card { background: #f8fafb; border: 1px solid var(--border); border-radius: 8px; padding: 12px; text-align: center; }
     .car-card img { width: 100%; height: 120px; object-fit: contain; margin-bottom: 8px; }
     .car-card h3 { font-size: 15px; font-weight: 700; color: var(--primary); }
     .car-card span { font-size: 12px; color: var(--text-muted); }
+    a.car-card { text-decoration: none; color: inherit; display: block; transition: transform 0.2s, box-shadow 0.2s; }
+    a.car-card:hover { transform: translateY(-3px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); border-color: var(--accent); }
     .main-nav { display: grid; grid-template-columns: 1fr 1fr; background: #e9eef2; padding: 16px 28px; gap: 16px; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
     .main-btn { padding: 16px; font-size: 16px; font-weight: 700; letter-spacing: 1px; border: 2px solid var(--primary); background: #fff; color: var(--primary); border-radius: 8px; cursor: pointer; transition: all 0.2s ease; }
     .main-btn:hover { background: #f0f4f7; }
@@ -61,49 +70,45 @@
 </head>
 <body>
   <div class="container">
-    <div class="header">
-      <h1>JAECOO</h1>
-      <p>Layanan Terpadu Penjualan Unit &amp; Purna Jual Resmi</p>
-    </div>
-    <div class="car-showcase">
-      <div class="car-card">
+            <div class="header" style="padding: 0; overflow: hidden; background-color: #020813;">
+    <img src="omjnew.jpg" alt="OMJ OMODA JAECOO EXPERIENCE" style="width: 100%; height: auto; display: block;">
+  </div>
+        <div class="car-showcase">
+      <a href="#" onclick="window.open('https://jaecoo.id'+'/model/jaecoo-j7','_blank');return false;" class="car-card">
         <img src="J7.png" alt="JAECOO J7">
         <h3>JAECOO J7</h3>
         <span>AWD &amp; Super Hybrid System</span>
-      </div>
-      <div class="car-card">
+      </a>
+      <a href="#" onclick="window.open('https://jaecoo.id'+'/model/jaecoo-j5-ev','_blank');return false;" class="car-card">
         <img src="J5.png" alt="JAECOO J5 EV">
         <h3>JAECOO J5 EV</h3>
         <span>Pure Electric SUV</span>
-      </div>
-      <div class="car-card">
+      </a>
+      <a href="#" onclick="window.open('https://jaecoo.id'+'/model/jaecoo-j8-shs-p-ardis','_blank');return false;" class="car-card">
         <img src="J8.png" alt="JAECOO J8">
         <h3>JAECOO J8</h3>
         <span>Flagship Luxury SUV</span>
-      </div>
-    <div class="car-card">
-      <img src="O4.png" alt="OMODA O4 EV">
-      <h3>OMODA O4 EV</h3>
-      <span>Cyber Mecha Design &amp; SIAS</span>
-    </div>
+      </a>
     </div>
 
     <div class="main-nav">
-      <button type="button" id="btn-sales" class="main-btn active" onclick="switchCategory('sales')">SALES (PENJUALAN)</button>
-      <button type="button" id="btn-aftersales" class="main-btn" onclick="switchCategory('aftersales')">AFTER SALES (PURNA JUAL)</button>
+          <button type="button" id="btn-sales" class="main-btn active" onclick="switchCategory('sales')">SALES</button>
+    <button type="button" id="btn-aftersales" class="main-btn" onclick="switchCategory('aftersales')">AFTER SALES</button>
     </div>
 
     <div id="tabs-sales" class="sub-nav">
       <button type="button" class="sub-tab-btn active" onclick="openForm('testdrive', this)">1. Test Drive</button>
-      <button type="button" class="sub-tab-btn" onclick="openForm('pembelian', this)">2. Pembelian Unit</button>
+      <button type="button" class="sub-tab-btn" onclick="openForm('pembelian', this)">2. Pemesanan Unit</button>
+      <button type="button" class="sub-tab-btn" onclick="openForm('bpkb', this)">3. Tanya BPKB / TNKB</button>
     </div>
 
-    <div id="tabs-aftersales" class="sub-nav hidden">
+          <div id="tabs-aftersales" class="sub-nav hidden">
       <button type="button" class="sub-tab-btn active" onclick="openForm('booking', this)">1. Booking Service</button>
-      <button type="button" class="sub-tab-btn" onclick="openForm('sparepart', this)">2. Lihat Spare Part</button>
-      <button type="button" class="sub-tab-btn" onclick="openForm('complaint', this)">3. Complaint</button>
+     <button type="button" class="sub-tab-btn" onclick="openForm('walkin', this)">2. Service Monitoring</button>
+      <button type="button" class="sub-tab-btn" onclick="openForm('sparepart', this)">3. Lihat Accessories</button>
+      <button type="button" class="sub-tab-btn" onclick="openForm('complaint', this)">4. Complaint</button>
+     <button type="button" class="sub-tab-btn" onclick="openForm('review', this)">5. Review After Service</button>
     </div>
-
     <div class="content-box">
       <form id="form-testdrive" onsubmit="sendToWhatsApp(event, 'TEST DRIVE')">
         <div class="form-section-title">Informasi Pelanggan</div>
@@ -122,10 +127,10 @@
           <div class="form-group">
             <label>Model Mobil *</label>
             <select name="Model_Mobil" required>
-              <option value="JAECOO J7">JAECOO J7</option>
               <option value="JAECOO J5 EV">JAECOO J5 EV</option>
+              <option value="JAECOO J7">JAECOO J7</option>
               <option value="JAECOO J8">JAECOO J8</option>
-	      <option value="OMODA O4 EV">OMODA O4 EV</option>
+              <option value="OMODA O4">OMODA O4</option>
             </select>
           </div>
           <div class="form-group">
@@ -164,7 +169,7 @@
               <option value="JAECOO J7 AWD">JAECOO J7 AWD</option>
               <option value="JAECOO J7 SHS">JAECOO J7 SHS</option>
               <option value="JAECOO J8 SHS-P ARDIS">JAECOO J8 SHS-P ARDIS</option>
-	      <option value="OMODA O4 EV SIAS 600 km">OMODA O4 EV SIAS 600 km</option>
+              <option value="OMODA O4">OMODA O4</option>
             </select>
           </div>
           <div class="form-group">
@@ -181,6 +186,52 @@
           </div>
         </div>
         <button type="submit" class="submit-btn">Minta Penawaran &amp; Promo Terbaru</button>
+      </form>
+      <form id="form-bpkb" class="hidden" onsubmit="sendToWhatsApp(event, 'TANYA BPKB / TNKB')">
+        <div class="form-section-title">Cek Status BPKB / TNKB Kendaraan</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nama Lengkap Pemilik / Pemesan *</label>
+            <input type="text" name="Nama" placeholder="Nama Depan dan Belakang" required>
+          </div>
+          <div class="form-group">
+            <label>Nomor WhatsApp Aktif *</label>
+            <input type="tel" name="No_WA" placeholder="Contoh: 081234567890" required>
+          </div>
+          <div class="form-group">
+            <label>Model Kendaraan *</label>
+            <select name="Model_Mobil" required>
+              <option value="JAECOO J5 EV">JAECOO J5 EV</option>
+              <option value="JAECOO J7">JAECOO J7</option>       
+              <option value="JAECOO J8">JAECOO J8</option>
+              <<option value="OMODA O4">OMODA O4</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Nomor Rangka (VIN) *</label>
+            <input type="text" name="Nomor_VIN" placeholder="Masukkan 17 digit Nomor Rangka / VIN" required>
+          </div>
+          <div class="form-group">
+            <label>Dokumen yang Ditanyakan *</label>
+            <select name="Jenis_Dokumen" required>
+              <option value="BPKB & TNKB (Plat Nomor)">BPKB &amp; TNKB (Plat Nomor)</option>
+              <option value="BPKB Saja">BPKB Saja</option>
+              <option value="TNKB (Plat Nomor) Saja">TNKB (Plat Nomor) Saja</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Rencana Pengambilan Dokumen *</label>
+            <select name="Opsi_Pengambilan" required>
+              <option value="Diambil Langsung ke Dealer">Diambil Langsung ke Dealer</option>
+              <option value="Dikirim ke Alamat">Dikirim ke Alamat</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-top: 12px;">
+          <label>Catatan / Alamat Pengiriman (Jika Minta Dikirim)</label>
+          <textarea name="Catatan" rows="2" placeholder="Tuliskan alamat pengiriman atau catatan tambahan jika ada..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Tanyakan Status BPKB / TNKB via WA</button>
       </form>
 
       <form id="form-booking" class="hidden" onsubmit="sendToWhatsApp(event, 'BOOKING SERVICE')">
@@ -200,10 +251,10 @@
           <div class="form-group">
             <label>Model Kendaraan *</label>
             <select name="Model_Mobil" required>
-              <option value="JAECOO J7">JAECOO J7</option>
               <option value="JAECOO J5 EV">JAECOO J5 EV</option>
+              <option value="JAECOO J7">JAECOO J7</option>             
               <option value="JAECOO J8">JAECOO J8</option>
-	      <option value="OMODA O4 EV">OMODA O4 EV</option>
+              <option value="OMODA O4">OMODA O4</option>
             </select>
           </div>
           <div class="form-group">
@@ -215,10 +266,20 @@
         <div class="form-grid">
           <div class="form-group full">
             <label>Kategori Pekerjaan *</label>
-            <select name="Jenis_Servis" required>
-              <option value="Servis Berkala (1.000 / 10.000 / dst)">Servis Berkala (1.000 km / 10.000 km / kelipatannya)</option>
+                        <select name="Jenis_Servis" required>
+              <option value="Servis Berkala 5.000 km">Servis Berkala 5.000 km</option>
+              <option value="Servis Berkala 15.000 km">Servis Berkala 15.000 km</option>
+              <option value="Servis Berkala 30.000 km">Servis Berkala 30.000 km</option>
+              <option value="Servis Berkala 45.000 km">Servis Berkala 45.000 km</option>
+              <option value="Servis Berkala 60.000 km">Servis Berkala 60.000 km</option>
+              <option value="Servis Berkala 75.000 km">Servis Berkala 75.000 km</option>
+              <option value="Servis Berkala 90.000 km">Servis Berkala 90.000 km</option>
+              <option value="Servis Berkala 105.000 km">Servis Berkala 105.000 km</option>
               <option value="General Repair (Perbaikan Umum)">General Repair (Perbaikan Umum)</option>
-              <option value="Pengecekan Garansi / Recall">Pengecekan Garansi / Campaign</option>
+              <option value="Pengecekan Garansi / Campaign">Pengecekan Garansi / Campaign</option>
+              <option value="Pemasangan Body KIT">Pemasangan Body KIT</option>
+              <option value="Body & Paint / Perbaikan Bodi">Body & Paint / Perbaikan Bodi</option>
+
             </select>
           </div>
         </div>
@@ -228,51 +289,170 @@
             <label>Tanggal Kedatangan *</label>
             <input type="date" name="Tanggal_Servis" required>
           </div>
-          <div class="form-group">
-            <label>Jam Kedatangan *</label>
-            <select name="Jam_Servis" required>
-              <option value="08:30 WIB">08:30 WIB</option>
-              <option value="10:00 WIB">10:00 WIB</option>
-              <option value="13:00 WIB">13:00 WIB</option>
-              <option value="14:30 WIB">14:30 WIB</option>
-            </select>
-          </div>
+        
         </div>
         <button type="submit" class="submit-btn">Konfirmasi Booking Service</button>
       </form>
+      <div id="panel-monitoring-servis" class="hidden" style="max-width: 820px; margin: 0 auto 20px auto;">
+  <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; margin-bottom: 18px;">
+    <h3 style="margin: 0 0 6px; color: #0f172a; font-size: 18px;">🔍 Pantau Progres Servis Kendaraan</h3>
+    <p style="margin: 0 0 14px; color: #475569; font-size: 13.5px;">Masukkan Nomor Polisi kendaraan Anda untuk melihat posisi pengerjaan di bengkel JAECOO Sunter secara real-time.</p>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <input type="text" id="input-cari-nopol" placeholder="Contoh: B 2230 UNP" style="flex: 1; min-width: 200px; padding: 11px 14px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 15px; font-weight: 700; text-transform: uppercase;">
+      <button type="button" id="btn-cari-nopol" onclick="cariStatusKendaraan()" style="padding: 11px 22px; background: #0f5132; color: #fff; border: none; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer;">Cek Status Mobil</button>
+    </div>
+    <div id="pesan-monitoring" style="margin-top: 10px; font-size: 13px; color: #dc2626; display: none;"></div>
+  </div>
 
-      <div id="form-sparepart" class="hidden">
-        <div class="form-section-title">Katalog &amp; Cek Ketersediaan Spare Part JAECOO</div>
+  <div id="hasil-monitoring-board" style="display: none; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 25px rgba(9, 25, 47, 0.18); border: 1px solid #1e293b;">
+    <div style="background: #09192f; color: #ffffff; padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 2px solid #334155;">
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <span style="font-weight: 900; font-size: 22px; letter-spacing: 3px; font-family: sans-serif;">JAECOO</span>
+        <div style="border-left: 2px solid #64748b; padding-left: 12px; font-size: 12px; line-height: 1.3; font-weight: 700; letter-spacing: 0.5px;">
+          SUNTER WORKSHOP<br>MONITORING BOARD
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <div id="board-jam-realtime" style="font-size: 22px; font-weight: 800; letter-spacing: 1px;">--:--</div>
+        <div id="board-tanggal-realtime" style="border-left: 2px solid #64748b; padding-left: 12px; font-size: 13px; font-weight: 600;">-</div>
+      </div>
+    </div>
+
+    <div style="background: #f1f5f9; padding: 12px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #cbd5e1;">
+      <div>
+        <div style="font-size: 11px; color: #64748b; font-weight: 700; text-transform: uppercase;">Nama Customer</div>
+        <div id="board-nama-cust" style="font-size: 16px; font-weight: 800; color: #0f172a;">-</div>
+      </div>
+      <div>
+        <div style="font-size: 11px; color: #64748b; font-weight: 700; text-transform: uppercase;">Plat Nomor & Tipe</div>
+        <div style="font-size: 16px; font-weight: 800; color: #0f172a;">
+          <span id="board-plat-nomor">-</span>
+          <span id="board-tipe-mobil" style="background: #09192f; color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 5px; margin-left: 6px;">-</span>
+        </div>
+      </div>
+    </div>
+    <div style="background: #09192f; color: #fff; text-align: center; font-size: 12px; font-weight: 700; padding: 6px; letter-spacing: 1px;">
+      STATUS KENDARAAN
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); text-align: center;">
+      <div style="border-right: 1px solid #cbd5e1;">
+        <div style="background: #e07a5f; color: #0f172a; font-weight: 800; font-size: 11.5px; padding: 7px 4px;">WAITING</div>
+        <div id="slot-waiting" style="background: #f4d5cd; min-height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px;"></div>
+      </div>
+      <div style="border-right: 1px solid #cbd5e1;">
+        <div style="background: #f2cc8f; color: #0f172a; font-weight: 800; font-size: 11.5px; padding: 7px 4px;">IN PROGRESS</div>
+        <div id="slot-progress" style="background: #faebd7; min-height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px;"></div>
+      </div>
+      <div style="border-right: 1px solid #cbd5e1;">
+        <div style="background: #b7d7a8; color: #0f172a; font-weight: 800; font-size: 11.5px; padding: 7px 4px;">FINISH</div>
+        <div id="slot-finish" style="background: #e2f0d9; min-height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px;"></div>
+      </div>
+      <div>
+        <div style="background: #a4c2f4; color: #0f172a; font-weight: 800; font-size: 11.5px; padding: 7px 4px;">OUT</div>
+        <div id="slot-out" style="background: #d9e2f3; min-height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px;"></div>
+      </div>
+    </div>
+
+    <div style="background: #ffffff; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #475569; border-top: 1px solid #e2e8f0;">
+      <span id="board-status-teks">Status saat ini: <strong>-</strong></span>
+      <button type="button" onclick="cariStatusKendaraan()" style="background: none; border: none; color: #0284c7; font-weight: 700; cursor: pointer; text-decoration: underline;">↻ Refresh Status</button>
+    </div>
+  </div>
+</div>
+      <form id="form-walkin" class="hidden" onsubmit="sendToWhatsApp(event, 'WALK-IN SERVICE')">
+           <div class="form-section-title">Walk-In Service Bengkel (Kuota Maksimal 5 Unit / Hari)</div>
         <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
-          Cari suku cadang fast-moving atau tanyakan ketersediaan part langsung ke bagian Partman kami.
+          Khusus pelanggan yang datang langsung ke bengkel JAECOO Sunter tanpa booking sebelumnya.
         </p>
-        <input type="text" id="searchPart" class="search-box" onkeyup="filterParts()" placeholder="Ketik nama spare part atau nomor part (misal: Oil Filter)...">
-        <div class="part-grid" id="partList">
-          <div class="part-card">
-            <h4>Oil Filter JAECOO J7</h4>
-            <div class="part-code">Part No: J7-1012010</div>
-            <div class="part-price">Estimasi: Hubungi Admin</div>
-            <a href="https://wa.me" target="_blank" class="part-btn">Tanya Stok via WA</a>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nama Lengkap Customer *</label>
+            <input type="text" name="Nama" placeholder="Nama lengkap Anda" required>
           </div>
-          <div class="part-card">
-            <h4>Air Filter / Filter Udara</h4>
-            <div class="part-code">Part No: J7-1109111</div>
-            <div class="part-price">Estimasi: Hubungi Admin</div>
-            <a href="https://wa.me" target="_blank" class="part-btn">Tanya Stok via WA</a>
+          <div class="form-group">
+            <label>Nomor WhatsApp Aktif *</label>
+            <input type="tel" name="No_WA" placeholder="Contoh: 081234567890" required>
           </div>
-          <div class="part-card">
-            <h4>Brake Pad Front (Kampas Rem)</h4>
-            <div class="part-code">Part No: J7-3501080</div>
-            <div class="part-price">Estimasi: Hubungi Admin</div>
-            <a href="https://wa.me" target="_blank" class="part-btn">Tanya Stok via WA</a>
+          <div class="form-group">
+            <label>Model Kendaraan *</label>
+            <select name="Model_Mobil" required>
+              <option value="JAECOO J5 EV">JAECOO J5 EV</option>
+              <option value="JAECOO J7">JAECOO J7</option>  
+              <option value="JAECOO J8">JAECOO J8</option>
+              <option value="OMODA O4">OMODA O4</option>
+            </select>
           </div>
-          <div class="part-card">
-            <h4>Wiper Blade Set</h4>
-            <div class="part-code">Part No: J7-5205015</div>
-            <div class="part-price">Estimasi: Hubungi Admin</div>
-            <a href="https://wa.me" target="_blank" class="part-btn">Tanya Stok via WA</a>
+          <div class="form-group">
+            <label>Nomor Polisi Kendaraan *</label>
+            <input type="text" name="No_Polisi" placeholder="Contoh: B 1234 XYZ" required>
+          </div>
+          <div class="form-group">
+            <label>Kategori Pekerjaan *</label>
+            <select name="Jenis_Servis" required>
+              <option value="Servis Berkala 5.000 km">Servis Berkala 5.000 km</option>
+              <option value="Servis Berkala 15.000 km">Servis Berkala 15.000 km</option>
+              <option value="Servis Berkala 30.000 km">Servis Berkala 30.000 km</option>
+              <option value="Servis Berkala 45.000 km">Servis Berkala 45.000 km</option>
+              <option value="Servis Berkala 60.000 km">Servis Berkala 60.000 km</option>
+              <option value="Servis Berkala 75.000 km">Servis Berkala 75.000 km</option>
+              <option value="Servis Berkala 90.000 km">Servis Berkala 90.000 km</option>
+              <option value="Servis Berkala 105.000 km">Servis Berkala 105.000 km</option>
+              <option value="General Repair (Perbaikan Umum)">General Repair (Perbaikan Umum)</option>
+              <option value="Pengecekan Garansi / Campaign">Pengecekan Garansi / Campaign</option>
+              <option value="Pemasangan Body KIT">Pemasangan Body KIT</option>
+              <option value="Body & Paint / Perbaikan Bodi">Body & Paint / Perbaikan Bodi</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tanggal Kedatangan *</label>
+            <input type="date" name="Tanggal_Servis" required>
           </div>
         </div>
+        <div class="form-group" style="margin-top: 12px;">
+          <label>Keluhan / Catatan Tambahan</label>
+          <textarea name="Catatan" rows="2" placeholder="Tuliskan keluhan kendaraan jika ada..."></textarea>
+        </div>
+        <        <button type="submit" class="submit-btn">Walk-In Service &amp; Hubungi SA</button>
+      </form>
+
+             <div id="form-sparepart" class="hidden">
+        <div class="form-section-title">Katalog Genuine Accessories JAECOO</div>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
+          Pilih aksesoris resmi JAECOO untuk tampilan lebih sporty dan perlindungan maksimal.
+        </p>
+        <input type="text" id="searchPart" class="search-box" onkeyup="filterParts()" placeholder="Cari nama aksesoris (misal: Karpet, Talang Air, Cargo Tray)...">
+        <div class="part-grid" id="partList">
+          <div class="part-card">
+            <img src="acc-subwoofer.png" alt="Subwoofer" onerror="this.onerror=null;this.src='https://placehold.co'+'/300x160/f0f4f7/5c6b77?text=Foto+Segera+Hadir';" style="width:100%; height:140px; object-fit:contain; border-radius:6px; margin-bottom:10px; background:#fff;">
+            <h4>Subwoofer</h4> 
+            <div class="part-code">Model: JAECOO J7 / J5 EV / J8</div>
+            <div class="part-price">Estimasi: Hubungi Admin</div>
+            <a href="#" onclick="window.open('https://wa.me'+'/6283154840168?text=Halo%20Admin%20Jaecoo,%20saya%20tertarik%20pesan%20Accessories%20Subwoofer','_blank');return false;" class="part-btn">Pesan via WA</a>
+          </div>
+          <div class="part-card">
+            <img src="acc-talangair.png" alt="Door Visor" onerror="this.onerror=null;this.src='https://placehold.co'+'/300x160/f0f4f7/5c6b77?text=Foto+Segera+Hadir';" style="width:100%; height:140px; object-fit:contain; border-radius:6px; margin-bottom:10px; background:#fff;">
+            <h4>Door Visor / Talang Air Original</h4>
+            <div class="part-code">Model: JAECOO J7 / J8</div>
+            <div class="part-price">Estimasi: Hubungi Admin</div>
+            <a href="#" onclick="window.open('https://wa.me'+'/6283154840168?text=Halo%20Admin%20Jaecoo,%20saya%20tertarik%20pesan%20Accessories%20Door%20Visor','_blank');return false;" class="part-btn">Pesan via WA</a>
+          </div>
+          <div class="part-card">
+            <img src="acc-mudguard.png" alt="Mud Guard" onerror="this.onerror=null;this.src='https://placehold.co'+'/300x160/f0f4f7/5c6b77?text=Foto+Segera+Hadir';" style="width:100%; height:140px; object-fit:contain; border-radius:6px; margin-bottom:10px; background:#fff;">
+            <h4>Mud Guard / Kepet Lumpur Set</h4>
+            <div class="part-code">Model: JAECOO J7 / J5 EV</div>
+            <div class="part-price">Estimasi: Hubungi Admin</div>
+            <a href="#" onclick="window.open('https://wa.me'+'/6283154840168?text=Halo%20Admin%20Jaecoo,%20saya%20tertarik%20pesan%20Accessories%20Mud%20Guard','_blank');return false;" class="part-btn">Pesan via WA</a>
+          </div>
+          <div class="part-card">
+            <img src="acc-cargo.png" alt="Cargo Tray" onerror="this.onerror=null;this.src='https://placehold.co'+'/300x160/f0f4f7/5c6b77?text=Foto+Segera+Hadir';" style="width:100%; height:140px; object-fit:contain; border-radius:6px; margin-bottom:10px; background:#fff;">
+            <h4>Rear Trunk Cargo Tray / Matras Bagasi</h4>
+            <div class="part-code">Model: JAECOO J7 / J5 EV / J8</div>
+            <div class="part-price">Estimasi: Hubungi Admin</div>
+            <a href="#" onclick="window.open('https://wa.me'+'/6283154840168?text=Halo%20Admin%20Jaecoo,%20saya%20tertarik%20pesan%20Accessories%20Cargo%20Tray','_blank');return false;" class="part-btn">Pesan via WA</a>
+          </div>
+        </div>
+      </div>
+      </div>
       </div>
 
       <form id="form-complaint" class="hidden" onsubmit="sendToWhatsApp(event, 'COMPLAINT PELANGGAN')">
@@ -282,10 +462,10 @@
             <label>Nama Lengkap *</label>
             <input type="text" name="Nama" placeholder="Nama Anda" required>
           </div>
-          <div class="form-group">
-            <label>Nomor WhatsApp *</label>
-            <input type="tel" name="No_WA" placeholder="+62 8XX-XXXX-XXXX" required>
-          </div>
+                  <div class="form-group">
+          <label>No. VIN (Nomor Rangka) *</label>
+          <input type="text" name="No_VIN" placeholder="Contoh: MGGBXGM14TJ001416" maxlength="17" style="text-transform: uppercase;" required>
+        </div>
           <div class="form-group">
             <label>Model Mobil &amp; No. Polisi *</label>
             <input type="text" name="Unit_Nopol" placeholder="Contoh: JAECOO J7 - B 1234 XYZ" required>
@@ -305,15 +485,196 @@
         </div>
         <button type="submit" class="submit-btn" style="background-color: #b83227;">Kirim Laporan Keluhan</button>
       </form>
+            <!-- 5. FORM PENILAIAN PELANGGAN (SURVEY KEPUASAN) -->
+    <div id="form-review" class="hidden">
+      
+      <!-- TAHAP 1: VERIFIKASI DATA SERVIS -->
+      <div id="review-step-verify">
+        <div class="form-section-title">Penilaian Kepuasan Pelanggan Servis JAECOO Sunter</div>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
+          Khusus pelanggan yang telah melakukan servis di bengkel resmi JAECOO Sunter. Masukkan nama dan nomor polisi kendaraan Anda untuk memulai pengisian survei kepuasan.
+        </p>
+        <form onsubmit="verifikasiCustomerSurvey(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Nama Lengkap Customer *</label>
+              <input type="text" id="rev-nama" placeholder="Nama Anda sesuai data servis" required>
+            </div>
+            <div class="form-group">
+              <label>Nomor Polisi Kendaraan *</label>
+              <input type="text" id="rev-nopol" placeholder="Contoh: B 1234 XYZ" required style="text-transform: uppercase;">
+            </div>
+          </div>
+          <button type="submit" id="btn-verify-survey" class="submit-btn" style="background: #1d4ed8;">Verifikasi &amp; Mulai Penilaian</button>
+        </form>
+      </div>
+
+           <!-- TAHAP 2: DASHBOARD 5 PERTANYAAN FULL HALAMAN -->
+      <div id="review-step-questions" style="display: none; position: fixed; inset: 0; z-index: 9998; background: #f1f5f9; overflow-y: auto; padding: 20px 16px 40px 16px;">
+        <div style="max-width: 640px; margin: 0 auto; background: #ffffff; padding: 20px; border-radius: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.08);">
+          
+          <div style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 12px 16px; border-radius: 8px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+            <div>
+              <span style="font-size: 11px; color: #166534; font-weight: 700; display: block;">✓ DATA SERVIS TERVERIFIKASI</span>
+              <span id="survey-customer-info" style="font-size: 14px; font-weight: 700; color: #0f172a;"></span>
+            </div>
+            <button type="button" onclick="resetTampilanSurvey()" style="background: #e2e8f0; color: #334155; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">✕ Batal</button>
+          </div>
+
+          <h3 style="margin: 0 0 14px 0; font-size: 17px; color: #0f172a;">Survei Kepuasan Pelayanan Servis</h3>
+
+        <form id="form-survey-questions" onsubmit="kirimHasilSurvey(event)">
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            
+            <div style="background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid #e2e8f0;">
+              <p style="margin: 0 0 10px 0; font-weight: 600; font-size: 14px; color: #1e293b;">1. Seberapa puas Anda dengan kemudahan proses penjadwalan dan pendaftaran servis mobil Anda? *</p>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px;">
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq1" value="Sangat Puas" required> Sangat Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq1" value="Puas"> Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq1" value="Kurang Puas"> Kurang Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq1" value="Tidak Puas"> Tidak Puas</label>
+              </div>
+            </div>
+
+            <div style="background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid #e2e8f0;">
+              <p style="margin: 0 0 10px 0; font-weight: 600; font-size: 14px; color: #1e293b;">2. Seberapa puas Anda dengan keramahan serta kejelasan penjelasan dari Service Advisor dan staf kami? *</p>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px;">
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq2" value="Sangat Puas" required> Sangat Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq2" value="Puas"> Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq2" value="Kurang Puas"> Kurang Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq2" value="Tidak Puas"> Tidak Puas</label>
+              </div>
+            </div>
+
+            <div style="background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid #e2e8f0;">
+              <p style="margin: 0 0 10px 0; font-weight: 600; font-size: 14px; color: #1e293b;">3. Seberapa puas Anda dengan hasil penanganan keluhan dan perbaikan mobil Anda hari ini? *</p>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px;">
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq3" value="Sangat Puas" required> Sangat Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq3" value="Puas"> Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq3" value="Kurang Puas"> Kurang Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq3" value="Tidak Puas"> Tidak Puas</label>
+              </div>
+            </div>
+
+            <div style="background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid #e2e8f0;">
+              <p style="margin: 0 0 10px 0; font-weight: 600; font-size: 14px; color: #1e293b;">4. Seberapa puas Anda dengan keseluruhan pengalaman servis mobil di bengkel kami hari ini? *</p>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px;">
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq4" value="Sangat Puas" required> Sangat Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq4" value="Puas"> Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq4" value="Kurang Puas"> Kurang Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq4" value="Tidak Puas"> Tidak Puas</label>
+              </div>
+            </div>
+
+            <div style="background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid #e2e8f0;">
+              <p style="margin: 0 0 10px 0; font-weight: 600; font-size: 14px; color: #1e293b;">5. Seberapa puas Anda dengan kesesuaian antara biaya servis dan kualitas pelayanan yang Anda terima? *</p>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px;">
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq5" value="Sangat Puas" required> Sangat Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq5" value="Puas"> Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq5" value="Kurang Puas"> Kurang Puas</label>
+                <label style="font-weight: normal; cursor: pointer;"><input type="radio" name="sq5" value="Tidak Puas"> Tidak Puas</label>
+              </div>
+            </div>
+
+          </div>
+
+          <button type="submit" id="btn-submit-survey" class="submit-btn" style="margin-top: 20px;">Kirim Penilaian Sekarang</button>
+        </form>
+        </div>
+      </div>
+           <!-- TAHAP 3: UCAPAN TERIMA KASIH FULL LAYAR -->
+      <div id="review-step-thanks" style="display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(11, 17, 26, 0.92); padding: 24px; justify-content: center; align-items: center;">
+        <div style="background: #ffffff; max-width: 440px; width: 100%; padding: 36px 24px; border-radius: 16px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.4);">
+          <div style="font-size: 54px; margin-bottom: 12px;">🎉</div>
+          <h3 style="margin: 0 0 8px 0; color: #0f172a; font-size: 22px; font-weight: 700;">Terima Kasih Atas Penilaian Anda!</h3>
+          <p id="thanks-customer-name" style="margin: 0 0 14px 0; font-weight: 700; color: #1d4ed8; font-size: 15px;"></p>
+          <p style="margin: 0 auto 24px auto; color: #475569; font-size: 14px; line-height: 1.6;">
+            Masukan dan apresiasi Anda sangat berarti bagi <strong>Dealer Resmi OMODA &amp; JAECOO Sunter (GCP)</strong> untuk terus menjaga kualitas pelayanan purna jual terbaik bagi kendaraan Anda.
+          </p>
+          <button type="button" onclick="resetTampilanSurvey()" style="background: #0f172a; color: #ffffff; border: none; padding: 12px 32px; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 600; width: 100%;">Selesai</button>
+        </div>
+      </div>
     </div>
   </div>
+  <!-- BAGIAN FOOTER ALAMAT JAECOO SUNTER -->
+  <footer style="background-color: #0b111a; color: #cbd5e1; padding: 32px 24px; margin: 24px auto 0 auto; max-width: 900px; border-radius: 12px; font-family: inherit; line-height: 1.6;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;">
+      
+      <!-- Kolom 1: Profil Dealer -->
+      <div>
+         <div style="margin-bottom: 4px;">
+          <img src="logoGCP.png" alt="Logo GCP" style="height: 95px; width: auto; display: block; border-radius: 6px;">
+        </div>
+        <p style="margin: 0; font-size: 14px; color: #94a3b8;">
+          Dealer resmi OMODA &amp; JAECOO cabang Sunter. Melayani penjualan kendaraan baru dan layanan purna jual.
+        </p>
+      </div>
 
+      <!-- Kolom 2: Divisi Layanan -->
+      <div>
+        <h4 style="color: #ffffff; font-size: 13px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; margin: 0 0 12px 0;">
+          DIVISI
+        </h4>
+
+        <!-- Divisi 1: Sales -->
+        <div style="margin-bottom: 10px;">
+          <button type="button" onclick="var el=document.getElementById('footer-sales-list'); var isOpen=el.style.display==='flex'; el.style.display=isOpen?'none':'flex'; document.getElementById('footer-aftersales-list').style.display='none'; this.querySelector('span').textContent=isOpen?'▸':'▾'; document.getElementById('arrow-aftersales').textContent='▸'; switchCategory('sales');" style="background: none; border: none; color: #ffffff; font-size: 14px; font-weight: 600; padding: 0; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+            <span id="arrow-sales" style="color: #38bdf8;">▸</span> Sales (Penjualan)
+          </button>
+          <ul id="footer-sales-list" style="display: none; list-style: none; padding: 8px 0 4px 16px; margin: 0; font-size: 13.5px; flex-direction: column; gap: 6px; border-left: 1px solid #334155; margin-left: 5px; margin-top: 6px;">
+            <li><a href="#tabs-sales" onclick="switchCategory('sales'); openForm('testdrive', document.querySelectorAll('#tabs-sales button')[0])" style="color: #cbd5e1; text-decoration: none;">1. Test Drive</a></li>
+            <li><a href="#tabs-sales" onclick="switchCategory('sales'); openForm('pembelian', document.querySelectorAll('#tabs-sales button')[1])" style="color: #cbd5e1; text-decoration: none;">2. Pemesanan Unit</a></li>
+            <li><a href="#tabs-sales" onclick="switchCategory('sales'); openForm('bpkb', document.querySelectorAll('#tabs-sales button')[2])" style="color: #cbd5e1; text-decoration: none;">3. Tanya BPKB / TNKB</a></li>
+          </ul>
+        </div>
+
+        <!-- Divisi 2: After Sales -->
+        <div>
+          <button type="button" onclick="var el=document.getElementById('footer-aftersales-list'); var isOpen=el.style.display==='flex'; el.style.display=isOpen?'none':'flex'; document.getElementById('footer-sales-list').style.display='none'; this.querySelector('span').textContent=isOpen?'▸':'▾'; document.getElementById('arrow-sales').textContent='▸'; switchCategory('aftersales');" style="background: none; border: none; color: #ffffff; font-size: 14px; font-weight: 600; padding: 0; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+            <span id="arrow-aftersales" style="color: #38bdf8;">▸</span> After Sales (Purna Jual)
+          </button>
+          <ul id="footer-aftersales-list" style="display: none; list-style: none; padding: 8px 0 4px 16px; margin: 0; font-size: 13.5px; flex-direction: column; gap: 6px; border-left: 1px solid #334155; margin-left: 5px; margin-top: 6px;">
+            <li><a href="#tabs-aftersales" onclick="switchCategory('aftersales'); openForm('booking', document.querySelectorAll('#tabs-aftersales button')[0])" style="color: #cbd5e1; text-decoration: none;">1. Booking Service</a></li>
+            <li><a href="#tabs-aftersales" onclick="switchCategory('aftersales'); openForm('walkin', document.querySelectorAll('#tabs-aftersales button')[1])" style="color: #cbd5e1; text-decoration: none;">2. Walk-In Service</a></li>
+            <li><a href="#tabs-aftersales" onclick="switchCategory('aftersales'); openForm('sparepart', document.querySelectorAll('#tabs-aftersales button')[2])" style="color: #cbd5e1; text-decoration: none;">3. Lihat Accessories</a></li>
+            <li><a href="#tabs-aftersales" onclick="switchCategory('aftersales'); openForm('complaint', document.querySelectorAll('#tabs-aftersales button')[3])" style="color: #cbd5e1; text-decoration: none;">4. Complaint</a></li>
+            <li><a href="#tabs-aftersales" onclick="switchCategory('aftersales'); openForm('review', document.querySelectorAll('#tabs-aftersales button')[4])" style="color: #cbd5e1; text-decoration: none;">5. Google Review</a></li>
+          </ul>
+                  <div style="margin-top: 14px; padding-top: 10px; border-top: 1px dashed #334155;">
+          <button type="button" onclick="bukaLoginAdmin()" style="background: #1e293b; color: #cbd5e1; border: 1px solid #475569; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+            🔒 Login Admin
+          </button>
+        </div>
+        </div>
+      </div>
+
+      <!-- Kolom 3: Hubungi Kami -->
+      <div>
+        <h4 style="color: #ffffff; font-size: 13px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; margin: 0 0 12px 0;">
+          HUBUNGI KAMI
+        </h4>
+        <p style="margin: 0 0 10px 0; font-size: 14px; color: #cbd5e1;">
+          Jl. Danau Sunter Barat No.41 Blok A-3, RW.10, Sunter Agung, Kec. Tj. Priok, Jkt Utara, Daerah Khusus Ibukota Jakarta 14350
+        </p>
+        <p style="margin: 0 0 8px 0; font-size: 14px; color: #cbd5e1;">
+             Telp / WA: <a href="https://wa.me/6285117691115" target="_blank" style="color: #38bdf8; text-decoration: none;">0851-1769-1115</a>
+        </p>
+           <p style="margin: 0 0 8px 0; font-size: 14px; color: #cbd5e1;">
+                    Web: <a href="/" style="color: #38bdf8; text-decoration: none;">omodajaecoo-gcpsunter.github.io</a>
+        </p>
+        <p style="margin: 0; font-size: 14px; color: #94a3b8;">
+          Setiap Hari: 08.30 – 19.00 WIB
+        </p>
+      </div>
+
+    </div>
+  </footer>
 <script>
   const WA_SALES = "6285117691115";
   const WA_AFTERSALES = "6283154840168";
-  const GOOGLE_SCRIPT_URL = "https://" + "://google.com";
+  const GOOGLE_SCRIPT_URL = ["https://script.google.com/macros/s", "AKfycbyT9Yb--6wO608uG1kwKbRbHG50dmV2PCCZBq7dKdCpYqYuE1-fZk2cd64LANoqdneQwA", "exec"].join("/");
 
-  function switchCategory(category) {
+    function switchCategory(category) {
     document.getElementById('btn-sales').classList.toggle('active', category === 'sales');
     document.getElementById('btn-aftersales').classList.toggle('active', category === 'aftersales');
     document.getElementById('tabs-sales').classList.toggle('hidden', category !== 'sales');
@@ -327,10 +688,12 @@
   }
 
   function openForm(formId, btnElement) {
-    ['testdrive', 'pembelian', 'booking', 'sparepart', 'complaint'].forEach(function(id) {
-      document.getElementById('form-' + id).classList.add('hidden');
+         ['testdrive', 'pembelian', 'bpkb', 'booking', 'walkin', 'sparepart', 'complaint', 'review'].forEach(function(id) {
+      var el = document.getElementById('form-' + id);
+      if (el) el.classList.add('hidden');
     });
-    document.getElementById('form-' + formId).classList.remove('hidden');
+    var target = document.getElementById('form-' + formId);
+    if (target) target.classList.remove('hidden');
 
     var parentTabs = btnElement.parentElement.querySelectorAll('.sub-tab-btn');
     parentTabs.forEach(function(btn) { btn.classList.remove('active'); });
@@ -351,10 +714,10 @@
     var submitBtn = form.querySelector('.submit-btn');
     var originalBtnText = submitBtn.innerText;
 
-    submitBtn.innerText = "Menyimpan data...";
+    submitBtn.innerText = "Mengecek kuota & menyimpan...";
     submitBtn.disabled = true;
 
-    var targetWA = (jenisLayanan === 'TEST DRIVE' || jenisLayanan === 'PEMBELIAN UNIT') ? WA_SALES : WA_AFTERSALES;
+    var targetWA = (jenisLayanan === 'TEST DRIVE' || jenisLayanan === 'PEMBELIAN UNIT' || jenisLayanan === 'TANYA BPKB / TNKB') ? WA_SALES : WA_AFTERSALES;
     var dataObjek = { jenisLayanan: jenisLayanan };
     var detailGabungan = [];
     var pesan = "Halo Admin JAECOO, saya mengisi form *" + jenisLayanan + "* melalui website:%0A%0A";
@@ -367,21 +730,1900 @@
         detailGabungan.push(label + ": " + value);
       }
     });
-
+      if (jenisLayanan === 'TANYA BPKB / TNKB') {
+        pesan = "Halo Admin Sales JAECOO Sunter, saya ingin menanyakan status dokumen kendaraan saya:%0A%0A" +
+                "*Nama:* " + encodeURIComponent(dataObjek.Nama) + "%0A" +
+                "*No. WhatsApp:* " + encodeURIComponent(dataObjek.No_WA) + "%0A" +
+                "*Model Mobil:* " + encodeURIComponent(dataObjek.Model_Mobil) + "%0A" +
+                "*Nomor Rangka (VIN):* " + encodeURIComponent(dataObjek.Nomor_VIN) + "%0A" +
+                "*Dokumen Ditanyakan:* " + encodeURIComponent(dataObjek.Jenis_Dokumen) + "%0A" +
+                "*Rencana Pengambilan:* " + encodeURIComponent(dataObjek.Opsi_Pengambilan) + "%0A" +
+                "*Catatan:* " + encodeURIComponent(dataObjek.Catatan || "-") + "%0A%0A" +
+                "Mohon informasinya apakah BPKB / TNKB dengan nomor VIN tersebut sudah jadi dan sudah bisa diambil atau dikirim? Terima kasih.";
+      }
     dataObjek.Detail = detailGabungan.join(" | ");
 
-    fetch(GOOGLE_SCRIPT_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(dataObjek)
-    }).finally(function() {
-      submitBtn.innerText = originalBtnText;
-      submitBtn.disabled = false;
-      form.reset();
-      window.open("https://wa.me\x2F" + targetWA + "?text=" + pesan, "_blank");
+    function simpanDanBukaWA() {
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(dataObjek)
+      }).finally(function() {
+        submitBtn.innerText = originalBtnText;
+        submitBtn.disabled = false;
+        form.reset();
+        window.location.href = "https://wa.me" + "/" + targetWA + "?text=" + pesan;
+      });
+    }
+
+    if (jenisLayanan === "BOOKING SERVICE" && dataObjek.Tanggal_Servis) {
+      fetch(GOOGLE_SCRIPT_URL + "?cekTanggal=" + encodeURIComponent(dataObjek.Tanggal_Servis))
+        .then(function(res) { return res.json(); })
+        .then(function(hasil) {
+          if (hasil.penuh) {
+            submitBtn.innerText = originalBtnText;
+            submitBtn.disabled = false;
+            alert("Mohon maaf, kuota Booking Service pada tanggal " + dataObjek.Tanggal_Servis + " sudah penuh (maksimal 10 kendaraan/hari). Silakan pilih tanggal kedatangan lain.");
+          } else {
+            simpanDanBukaWA();
+          }
+        })
+        .catch(function() {
+          simpanDanBukaWA();
+        });
+    } else if (jenisLayanan === "WALK-IN SERVICE" && dataObjek.Tanggal_Servis) {
+      fetch(GOOGLE_SCRIPT_URL + "?cekWalkInTanggal=" + encodeURIComponent(dataObjek.Tanggal_Servis))
+        .then(function(res) { return res.json(); })
+        .then(function(hasil) {
+          if (hasil.penuh) {
+            submitBtn.innerText = originalBtnText;
+            submitBtn.disabled = false;
+            alert("Mohon maaf, kuota Walk-In Service pada tanggal " + dataObjek.Tanggal_Servis + " sudah penuh (maksimal 5 unit/hari). Silakan pilih tanggal lain atau gunakan menu Booking Service.");
+          } else {
+            simpanDanBukaWA();
+          }
+        })
+        .catch(function() {
+          simpanDanBukaWA();
+        });
+    } else {
+      simpanDanBukaWA();
+    }
+  }
+
+    // 1. VERIFIKASI NAMA & NOMOR POLISI SEBELUM MASUK KE DASHBOARD PERTANYAAN
+    function verifikasiCustomerSurvey(event) {
+      event.preventDefault();
+      var nama = document.getElementById('rev-nama').value.trim();
+      var nopol = document.getElementById('rev-nopol').value.trim().toUpperCase();
+      var btn = document.getElementById('btn-verify-survey');
+      var originalText = btn.innerText;
+
+      btn.innerText = "Memverifikasi data servis...";
+      btn.disabled = true;
+
+      fetch(GOOGLE_SCRIPT_URL + "?cekNopol=" + encodeURIComponent(nopol))
+        .then(function(res) { return res.json(); })
+        .then(function(hasil) {
+          btn.innerText = originalText;
+          btn.disabled = false;
+
+                  if (hasil.terdaftar) {
+            document.getElementById('review-step-verify').style.display = 'none';
+            var qBox = document.getElementById('review-step-questions');
+            qBox.style.display = 'block';
+            qBox.scrollTop = 0;
+            document.getElementById('survey-customer-info').innerText = nama + " — " + nopol;
+          } else {
+            alert("Maaf, Nomor Polisi " + nopol + " belum terdaftar dalam riwayat Booking Service atau Walk-In Service bengkel JAECOO Sunter.");
+          }
+        })
+        .catch(function() {
+          btn.innerText = originalText;
+          btn.disabled = false;
+          alert("Terjadi gangguan koneksi saat memverifikasi data. Silakan coba kembali.");
+        });
+    }
+
+    // 2. KIRIM 5 JAWABAN KUESIONER KE GOOGLE SHEETS & TAMPILKAN UCAPAN TERIMA KASIH
+    function kirimHasilSurvey(event) {
+      event.preventDefault();
+      var nama = document.getElementById('rev-nama').value.trim();
+      var nopol = document.getElementById('rev-nopol').value.trim().toUpperCase();
+      var q1 = document.querySelector('input[name="sq1"]:checked').value;
+      var q2 = document.querySelector('input[name="sq2"]:checked').value;
+      var q3 = document.querySelector('input[name="sq3"]:checked').value;
+      var q4 = document.querySelector('input[name="sq4"]:checked').value;
+      var q5 = document.querySelector('input[name="sq5"]:checked').value;
+
+      var btn = document.getElementById('btn-submit-survey');
+      var originalText = btn.innerText;
+      btn.innerText = "Menyimpan penilaian...";
+      btn.disabled = true;
+
+      var payload = {
+        action: "submit_survey",
+        nama: nama,
+        nopol: nopol,
+        q1: q1,
+        q2: q2,
+        q3: q3,
+        q4: q4,
+        q5: q5
+      };
+
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify(payload)
+      })
+           .then(function() {
+        btn.innerText = originalText;
+        btn.disabled = false;
+        document.getElementById('review-step-questions').style.display = 'none';
+        document.getElementById('review-step-thanks').style.display = 'flex';
+        document.getElementById('thanks-customer-name').innerText = "Bapak/Ibu " + nama + " (" + nopol + ")";
+      })
+      .catch(function() {
+        btn.innerText = originalText;
+        btn.disabled = false;
+        alert("Gagal menyimpan penilaian. Silakan periksa koneksi internet Anda dan coba lagi.");
+      });
+    }
+
+    // 3. RESET TAMPILAN SETELAH KLIK SELESAI & KEMBALI KE MENU AWAL
+    function resetTampilanSurvey() {
+      document.getElementById('rev-nama').value = '';
+      document.getElementById('rev-nopol').value = '';
+      document.getElementById('form-survey-questions').reset();
+      document.getElementById('review-step-thanks').style.display = 'none';
+      document.getElementById('review-step-questions').style.display = 'none';
+      document.getElementById('review-step-verify').style.display = 'block';
+      switchCategory('sales');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+  <style>
+  .omj-full-overlay { display: none; position: fixed; inset: 0; background: #f4f7f6; z-index: 99999; overflow-y: auto; padding: 24px 16px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  .omj-overlay-card { max-width: 820px; margin: 0 auto; background: #ffffff; border-radius: 12px; padding: 28px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; }
+  .omj-slot-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; }
+  .omj-slot-table th { background: #0f5132; color: #fff; padding: 12px 10px; text-align: left; }
+  .omj-slot-table td { padding: 10px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+  .omj-slot-row-pair { border-bottom: 2px solid #94a3b8 !important; }
+  .btn-no-slot { width: 38px; height: 38px; border-radius: 50%; border: 2px solid #0f5132; background: #ffffff; color: #0f5132; font-weight: bold; cursor: pointer; transition: all 0.2s; }
+  .btn-no-slot:hover:not(:disabled) { background: #0f5132; color: #ffffff; }
+  .btn-no-slot.selected { background: #0f5132; color: #ffffff; box-shadow: 0 0 0 4px rgba(15, 81, 50, 0.25); }
+  .btn-no-slot:disabled { background: #cbd5e1; border-color: #94a3b8; color: #475569; cursor: not-allowed; }
+  .jam-badge { font-weight: 700; color: #0f5132; background: #e6f4ea; padding: 6px 12px; border-radius: 6px; display: inline-block; }
+  .omj-btn-primary { background: #0f5132; color: #fff; border: none; padding: 14px 24px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; width: 100%; }
+  .omj-btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
+  .omj-btn-warning { background: #f59e0b; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+  .omj-btn-secondary { background: #1e293b; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+   /* === TAMPILAN FULL MELEBAR DI PC & HP === */
+  #omjInlineLeadBoard {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    grid-column: 1 / -1 !important;
+  }
+  .omj-slot-table th, .omj-slot-table td {
+    white-space: nowrap;
+  }
+  .omj-slot-table td:nth-child(4) {
+    white-space: normal;
+  }
+  @media (max-width: 640px) {
+    html, body {
+      padding: 0 !important;
+      margin: 0 !important;
+      overflow-x: hidden !important;
+    }
+    body > div, section, main, form, [class*="container"], [class*="wrapper"], [class*="card"], [class*="content"], [class*="section"] {
+      padding-left: 3px !important;
+      padding-right: 3px !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      max-width: 100vw !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    .omj-full-overlay { padding: 6px 2px; }
+    .omj-overlay-card { padding: 12px 6px; border-radius: 6px; }
+    #omjInlineLeadBoard {
+      padding: 12px 4px !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      width: 100% !important;
+      border-radius: 8px !important;
+    }
+    .omj-slot-table {
+      font-size: 10.5px;
+      width: 100% !important;
+      table-layout: auto;
+    }
+    .omj-slot-table th { padding: 6px 2px; font-size: 10px; }
+    .omj-slot-table td { padding: 6px 2px; line-height: 1.25; }
+    .btn-no-slot { width: 24px; height: 24px; font-size: 10.5px; }
+    .jam-badge { padding: 3px 4px; font-size: 10px; }
+  }
+</style>
+
+<div id="omjSlotDashboard" class="omj-full-overlay">
+  <div class="omj-overlay-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <h2 style="margin:0; color:#0f5132;">Pilih Nomor Antrean Booking Service</h2>
+        <p style="margin:4px 0 0; color:#64748b; font-size:14px;">Tanggal Kedatangan: <strong id="displayTanggalBooking">-</strong></p>
+      </div>
+      <button type="button" onclick="tutupDashboardSlot()" style="background:#e2e8f0; border:none; padding:8px 14px; border-radius:6px; cursor:pointer;">✕ Kembali Edit Data</button>
+    </div>
+    <div id="loadingSlotsMsg" style="padding:20px; text-align:center; color:#0f5132; font-weight:600;">Memuat ketersediaan jadwal dari server...</div>
+    <div style="overflow-x:auto;">
+      <table class="omj-slot-table" id="tabelSlotAntrean" style="display:none;">
+        <thead>
+          <tr>
+            <th style="width:70px; text-align:center;">NO</th>
+            <th>NOPOL</th>
+            <th>TYPE</th>
+            <th>KATEGORI</th>
+            <th style="width:110px; text-align:center;">JAM</th>
+          </tr>
+        </thead>
+        <tbody id="tbodySlotAntrean"></tbody>
+      </table>
+    </div>
+    <button type="button" id="btnConfirmSlot" class="omj-btn-primary" disabled onclick="simpanBookingFinal()">Pilih Nomor Antrean Terlebih Dahulu</button>
+  </div>
+</div>
+
+<div id="omjThankYouPage" class="omj-full-overlay">
+  <div class="omj-overlay-card" style="padding: 28px 20px;">
+    <div style="text-align:center; margin-bottom:20px;">
+      <div style="width:60px; height:60px; background:#dcfce7; color:#15803d; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:30px; margin:0 auto 12px;">✓</div>
+      <h2 style="color:#0f5132; margin:0 0 6px;">Terima Kasih Telah Melakukan Booking Service!</h2>
+      <p style="color:#334155; font-size:15px; margin:0; line-height:1.5;">
+        Bapak/Ibu <strong id="tyNama">-</strong> mendapatkan <strong>Nomor Urut Antrean <span id="tyNomor" style="color:#0f5132; font-size:18px;">-</span></strong> (Jam <strong id="tyJam">-</strong>) pada tanggal <strong id="tyTanggal">-</strong>.
+      </p>
+    </div>
+
+    <div style="background:#e6f4ea; border:1px solid #0f5132; border-radius:8px; padding:12px 16px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <span style="color:#0f5132; font-weight:600; font-size:14px;">Status Kuota Booking Tanggal <span id="tyTanggalBadge">-</span>:</span>
+      <span style="background:#0f5132; color:#fff; padding:4px 12px; border-radius:20px; font-weight:700; font-size:14px;">
+        Slot Booking Kosong Sisa: <span id="tySisaSlot">-</span> dari 10
+      </span>
+    </div>
+
+    <div style="overflow-x:auto; margin-bottom:20px;">
+      <table class="omj-slot-table" style="margin:0;">
+        <thead>
+          <tr>
+            <th style="width:70px; text-align:center;">NO</th>
+            <th>NOPOL</th>
+            <th>TYPE</th>
+            <th>KATEGORI</th>
+            <th style="width:110px; text-align:center;">JAM</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyReadOnlyAntrean"></tbody>
+      </table>
+    </div>
+
+    <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+      <button type="button" id="btnUbahAntrean" class="omj-btn-warning" onclick="prosesUbahNomor()">Ubah Nomor Antrean (Sisa 1x)</button>
+      <button type="button" class="omj-btn-secondary" onclick="selesaiKembaliAwal()">Selesai / Kembali ke Menu Awal</button>
+    </div>
+  </div>
+</div>
+<div id="omjBookingPopupModal" style="display:none; position:fixed; inset:0; background:rgba(15, 23, 42, 0.78); z-index:100000; align-items:center; justify-content:center; padding:16px; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+  <div style="background:#ffffff; border-radius:16px; max-width:440px; width:100%; padding:32px 24px; text-align:center; box-shadow:0 20px 40px rgba(0,0,0,0.25);">
+    <div style="font-size:44px; margin-bottom:10px;">🎉</div>
+    <h2 style="color:#0f172a; margin:0 0 8px; font-size:22px;">Booking Service Berhasil!</h2>
+        <!-- AREA TIKET YANG AKAN DI-DOWNLOAD KE GALERI HP -->
+    <div id="areaTiketCetak" style="background: #ffffff; padding: 16px; border-radius: 12px; border: 2px dashed #0f172a; text-align: center; margin: 12px 0; font-family: sans-serif;">
+      <div style="font-size: 11px; font-weight: 700; color: #64748b; letter-spacing: 1px;">E-TICKET BOOKING SERVICE</div>
+      <div style="font-size: 14px; font-weight: 800; color: #0f172a; margin-bottom: 10px;">OMODA &amp; JAECOO SUNTER (GCP)</div>
+
+      <div style="background: #ecfdf5; border: 1px solid #0f5132; border-radius: 10px; padding: 10px; margin-bottom: 10px;">
+        <div style="font-size: 12px; color: #0f5132;">Nomor Antrean Anda</div>
+        <div style="font-size: 24px; font-weight: 800; color: #0f5132;">#<span id="popNomor">-</span></div>
+        <div style="font-size: 13px; font-weight: 700; color: #1e293b; margin-top: 2px;"><span id="popTanggal">-</span> | <span id="popJam">-</span></div>
+      </div>
+
+      <table style="width: 100%; text-align: left; font-size: 12px; color: #1e293b; border-collapse: collapse; margin-bottom: 8px;">
+        <tr>
+          <td style="padding: 3px 0; color: #64748b;">Nama</td>
+          <td style="padding: 3px 0; font-weight: 700; text-align: right;" id="popNama">-</td>
+        </tr>
+        <tr>
+          <td style="padding: 3px 0; color: #64748b;">No. Polisi</td>
+          <td style="padding: 3px 0; font-weight: 700; text-align: right;" id="popNopol">-</td>
+        </tr>
+        <tr>
+          <td style="padding: 3px 0; color: #64748b;">Tipe Mobil</td>
+          <td style="padding: 3px 0; font-weight: 700; text-align: right;" id="popType">-</td>
+        </tr>
+        <tr>
+          <td style="padding: 3px 0; color: #64748b;">Kategori Servis</td>
+          <td style="padding: 3px 0; font-weight: 700; text-align: right;" id="popKategori">-</td>
+        </tr>
+      </table>
+
+      <div style="border-top: 1px solid #cbd5e1; padding-top: 8px;">
+                <div id="tiketBarcode" style="display: flex; justify-content: center; margin: 4px auto;"></div>
+        <div id="tiketBookingIdText" style="font-size: 11px; font-weight: 700; color: #0f172a; margin-top: 4px;">-</div>
+        <div style="font-size: 10px; color: #64748b; margin-top: 2px;">Tunjukkan barcode ini kepada Service Advisor saat tiba</div>
+      </div>
+    </div>
+
+    <button type="button" onclick="downloadGambarTiket()" style="background: #007a5e; color: #ffffff; border: none; border-radius: 8px; padding: 13px 20px; width: 100%; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 10px;">
+      📥 Simpan Tiket ke Galeri HP
+    </button>
+    <button type="button" onclick="tutupPopupLihatFullWeb()" style="background:#0f172a; color:#ffffff; border:none; border-radius:8px; padding:13px 20px; width:100%; font-size:15px; font-weight:600; cursor:pointer;">
+      Lihat Jadwal Antrean Full Web
+    </button>
+  </div>
+</div>
+<script>
+  const SCRIPT_URL_BOOKING = (typeof GOOGLE_SCRIPT_URL !== "undefined") ? GOOGLE_SCRIPT_URL : "";
+  const JADWAL_MAP = { 1: "08:30", 2: "08:30", 3: "09:30", 4: "09:30", 5: "10:30", 6: "10:30", 7: "11:30", 8: "11:30", 9: "13:30", 10: "13:30" };
+
+  let bookingState = { bookingId: null, nama: "", noHp: "", nopol: "", type: "", kategori: "", tanggal: "", selectedNo: null, selectedJam: "", changeCount: 0, bookedData: new Array() };
+
+  function getTodayWIB() {
+    const now = new Date();
+    const offset = 7 * 60 * 60 * 1000;
+    return new Date(now.getTime() + offset).toISOString().split("T")[0];
+  }
+
+  document.addEventListener("DOMContentLoaded", function() {
+    const inputTanggal = document.querySelector('input[name="Tanggal_Servis"]');
+    if (!inputTanggal) return;
+    const bookingForm = inputTanggal.closest("form");
+    if (!bookingForm) return;
+
+    const jamSelect = bookingForm.querySelector('[name="Jam_Servis"]');
+    if (jamSelect) {
+      jamSelect.removeAttribute("required");
+      const jamGroup = jamSelect.closest(".form-group");
+      if (jamGroup) jamGroup.style.display = "none";
+    }
+
+    const leadBoard = document.createElement("div");
+    leadBoard.id = "omjInlineLeadBoard";
+    leadBoard.style.cssText = "background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:20px; margin-bottom:16px;";
+
+    const todayStr = getTodayWIB();
+    inputTanggal.value = todayStr;
+
+    leadBoard.innerHTML =
+      '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">' +
+        '<div>' +
+          '<h3 style="margin:0; color:#0f5132; font-size:18px;">Jadwal &amp; Antrean Booking Service</h3>' +
+          '<p style="margin:2px 0 0; color:#64748b; font-size:13px;">Cek ketersediaan slot sebelum melakukan booking</p>' +
+        '</div>' +
+        '<div style="display:flex; align-items:center; gap:8px;">' +
+          '<label for="inlineLeadDate" style="font-size:13px; font-weight:600; color:#334155;">Tanggal:</label>' +
+          '<input type="date" id="inlineLeadDate" value="' + todayStr + '" style="padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; font-weight:600; color:#0f5132;">' +
+        '</div>' +
+      '</div>' +
+      '<div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">' +
+        '<div style="background:#fef3c7; border:1px solid #f59e0b; border-radius:10px; padding:12px 16px; text-align:center;">' +
+          '<div style="font-size:12px; font-weight:600; color:#92400e; text-transform:uppercase;">Sudah Booking</div>' +
+          '<div style="font-size:24px; font-weight:800; color:#b45309; margin-top:2px;"><span id="inlineCountBooked">0</span> <span style="font-size:13px; font-weight:600;">Slot</span></div>' +
+        '</div>' +
+        '<div style="background:#dcfce7; border:1px solid #16a34a; border-radius:10px; padding:12px 16px; text-align:center;">' +
+          '<div style="font-size:12px; font-weight:600; color:#166534; text-transform:uppercase;">Masih Sisa</div>' +
+          '<div style="font-size:24px; font-weight:800; color:#15803d; margin-top:2px;"><span id="inlineCountRemain">10</span> <span style="font-size:13px; font-weight:600;">Slot</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<button type="button" id="btnMulaiIsiBooking" style="background:#0f5132; color:#ffffff; border:none; border-radius:8px; padding:14px 20px; width:100%; font-size:15px; font-weight:700; cursor:pointer; margin-bottom:16px; box-shadow:0 4px 12px rgba(15,81,50,0.2);">' +
+              '👉🏻 Click For Booking' +
+      '</button>' +
+      '<div id="inlineLeadLoading" style="text-align:center; padding:10px; font-size:13px; color:#0f5132; font-weight:600;">Memuat jadwal antrean...</div>' +
+      '<div style="overflow-x:auto;">' +
+        '<table class="omj-slot-table" style="margin:0;">' +
+          '<thead>' +
+            '<tr>' +
+              '<th style="width:65px; text-align:center;">NO</th>' +
+              '<th>NOPOL</th>' +
+              '<th>TYPE</th>' +
+              '<th>KATEGORI</th>' +
+              '<th style="width:100px; text-align:center;">JAM</th>' +
+            '</tr>' +
+          '</thead>' +
+          '<tbody id="tbodyInlineLead"></tbody>' +
+        '</table>' +
+      '</div>';
+
+     let bookingTabSection = inputTanggal.closest(".tab-content, .tab-pane, .form-section") || bookingForm;
+    if (bookingTabSection.classList.contains("form-grid") || bookingTabSection.classList.contains("form-group")) {
+      bookingTabSection = bookingTabSection.parentElement;
+    }
+
+    let modeIsiForm = false;
+
+    const btnBackToLead = document.createElement("button");
+    btnBackToLead.type = "button";
+    btnBackToLead.textContent = "← Kembali ke Daftar Antrean Booking";
+    btnBackToLead.style.cssText = "background:#e2e8f0; color:#1e293b; border:none; border-radius:6px; padding:10px 14px; font-size:13px; font-weight:600; cursor:pointer; margin-bottom:14px; display:none; width:100%;";
+
+    bookingTabSection.insertBefore(leadBoard, bookingTabSection.firstChild);
+    bookingTabSection.insertBefore(btnBackToLead, leadBoard.nextSibling);
+
+    function aturTampilanTabBooking() {
+      const semuaTombol = Array.from(document.querySelectorAll("button, .tab-btn, .sub-tab-btn"));
+      const tombolBooking = semuaTombol.find(function(b) {
+        return b.textContent && b.textContent.indexOf("1. Booking Service") !== -1;
+      });
+
+      const bookingSedangAktif = tombolBooking &&
+        (tombolBooking.classList.contains("active") || window.getComputedStyle(tombolBooking).backgroundColor === "rgb(15, 81, 50)" || window.getComputedStyle(tombolBooking).color === "rgb(255, 255, 255)");
+      const afterSalesTerlihat = tombolBooking && tombolBooking.offsetParent !== null;
+
+      const elemenAsli = Array.from(bookingTabSection.children).filter(function(el) {
+        return el !== leadBoard && el !== btnBackToLead;
+      });
+
+      if (!bookingSedangAktif || !afterSalesTerlihat) {
+        modeIsiForm = false;
+        leadBoard.style.display = "none";
+        btnBackToLead.style.display = "none";
+      } else {
+        if (!modeIsiForm) {
+          leadBoard.style.display = "block";
+          btnBackToLead.style.display = "none";
+          elemenAsli.forEach(function(el) { el.style.display = "none"; });
+        } else {
+          leadBoard.style.display = "none";
+          btnBackToLead.style.display = "block";
+          elemenAsli.forEach(function(el) { el.style.display = ""; });
+        }
+      }
+    }
+
+    btnBackToLead.onclick = function() {
+      modeIsiForm = false;
+      aturTampilanTabBooking();
+      muatInlineLeadBoard(document.getElementById("inlineLeadDate").value);
+    };
+
+    document.getElementById("btnMulaiIsiBooking").onclick = function() {
+      const dipilihTgl = document.getElementById("inlineLeadDate").value || todayStr;
+      inputTanggal.value = dipilihTgl;
+      modeIsiForm = true;
+      aturTampilanTabBooking();
+      bookingTabSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    document.addEventListener("click", function(e) {
+      if (e.target && e.target.closest("button")) {
+        setTimeout(aturTampilanTabBooking, 30);
+      }
+    });
+    aturTampilanTabBooking();
+
+    const inlineDateEl = document.getElementById("inlineLeadDate");
+    inlineDateEl.addEventListener("change", function() {
+      inputTanggal.value = this.value;
+      muatInlineLeadBoard(this.value);
+    });
+
+    muatInlineLeadBoard(todayStr);
+
+    bookingForm.addEventListener("submit", function(e) {
+    if (window.getComputedStyle(bookingTabSection).display === "none") return;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    if (bookingState.isLibur) {
+      alert("Silakan pilih tanggal lain, karena bengkel libur (" + (bookingState.ketLibur || "Hari Minggu / Libur Nasional") + ").");
+      return;
+    }
+      const elNama = bookingTabSection.querySelector('[name="Nama"]') || bookingForm.querySelector('[name="Nama"]') || bookingForm.querySelector('input[type="text"]');
+      const elHp = bookingTabSection.querySelector('[name="No_HP"]') || bookingTabSection.querySelector('[name="No_WA"]') || bookingForm.querySelector('[name="No_HP"]') || bookingForm.querySelector('[name="No_WA"]') || bookingForm.querySelector('input[type="tel"]');
+      const elType = bookingTabSection.querySelector('[name="Model_Mobil"]') || bookingForm.querySelector('[name="Model_Mobil"]');
+      const elNopol = bookingTabSection.querySelector('[name="No_Polisi"]') || bookingForm.querySelector('[name="No_Polisi"]');
+      const elKat = bookingTabSection.querySelector('[name="Jenis_Servis"]') || bookingForm.querySelector('[name="Jenis_Servis"]');
+
+      bookingState.nama = elNama ? elNama.value : "Pelanggan";
+      bookingState.noHp = elHp ? elHp.value : "-";
+      bookingState.type = elType ? elType.value : "";
+      bookingState.nopol = elNopol ? elNopol.value.toUpperCase() : "";
+      bookingState.kategori = elKat ? elKat.value : "";
+      bookingState.tanggal = inputTanggal.value;
+      bookingState.selectedNo = null;
+
+      bukaDashboardSlot();
+    }, true);
+  });
+
+  async function muatInlineLeadBoard(tanggal) {
+    const loadingEl = document.getElementById("inlineLeadLoading");
+    const tbody = document.getElementById("tbodyInlineLead");
+    if (!tbody) return;
+
+    loadingEl.style.display = "block";
+    renderTabelInlineLead(new Array());
+
+    try {
+          const res = await fetch(SCRIPT_URL_BOOKING + "?action=getSlots&tanggal=" + encodeURIComponent(tanggal) + "&t=" + Date.now());
+      const data = await res.json();
+      
+      const isLibur = Array.isArray(data) ? false : Boolean(data.libur);
+      const ketLibur = Array.isArray(data) ? "" : (data.keterangan || "");
+      const listSlots = Array.isArray(data) ? data : (data.slots || []);
+
+      bookingState.isLibur = isLibur;
+      bookingState.ketLibur = ketLibur;
+      bookingState.bookedData = listSlots;
+      renderTabelInlineLead(listSlots, isLibur, ketLibur);
+    } catch (err) {
+      bookingState.isLibur = false;
+      bookingState.ketLibur = "";
+      renderTabelInlineLead(new Array(), false, "");
+    }
+    loadingEl.style.display = "none";
+  }
+
+  function renderTabelInlineLead(dataList, isLibur, ketLibur) {
+    const tbody = document.getElementById("tbodyInlineLead");
+    if (!tbody) return;
+    tbody.innerHTML = "";
+
+    const selectedDate = document.getElementById("inlineLeadDate")?.value || "";
+    const now = new Date();
+    const todayLocal = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+    const isHariHAtauLewat = selectedDate !== "" && selectedDate <= todayLocal;
+
+    const terisiCount = dataList.length;
+    const sisaCount = (isLibur || isHariHAtauLewat) ? 0 : Math.max(0, 10 - terisiCount);
+    const elBooked = document.getElementById("inlineCountBooked");
+    const elRemain = document.getElementById("inlineCountRemain");
+    if (elBooked) elBooked.textContent = terisiCount;
+    if (elRemain) elRemain.textContent = sisaCount;
+
+    const btnMulai = document.getElementById("btnMulaiIsiBooking");
+    if (btnMulai) {
+      if (isLibur) {
+      btnMulai.disabled = true;
+      btnMulai.textContent = "Silakan Pilih Tanggal Lain - Bengkel Libur (" + ketLibur + ")";
+      btnMulai.style.background = "#94a3b8";
+      btnMulai.onclick = null;
+         } else if (isHariHAtauLewat) {
+        btnMulai.disabled = false;
+        btnMulai.textContent = "Booking Hari H Ditutup — Klik untuk ke Walk-In Service 👉";
+        btnMulai.style.background = "#d97706";
+        btnMulai.style.cursor = "pointer";
+        btnMulai.onclick = function(e) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+
+          const formWalkin = document.getElementById("form-walkin");
+          if (formWalkin) {
+            leadBoard.style.display = "none";
+
+            let btnKembali = document.getElementById("btn-kembali-jadwal-booking");
+            if (!btnKembali) {
+              btnKembali = document.createElement("button");
+              btnKembali.id = "btn-kembali-jadwal-booking";
+              btnKembali.type = "button";
+              btnKembali.textContent = "← Kembali ke Jadwal & Pilih Tanggal Booking Lain";
+              btnKembali.style.cssText = "margin-bottom: 14px; padding: 10px 14px; background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; width: 100%; text-align: left;";
+              btnKembali.onclick = function() {
+                formWalkin.classList.add("hidden");
+                formWalkin.style.display = "none";
+                btnKembali.style.display = "none";
+                leadBoard.style.display = "block";
+              };
+              formWalkin.insertBefore(btnKembali, formWalkin.firstChild);
+            }
+            btnKembali.style.display = "block";
+
+            const tglWalkin = formWalkin.querySelector('input[name="Tanggal_Servis"]');
+            if (tglWalkin) tglWalkin.value = selectedDate || todayLocal;
+
+            formWalkin.classList.remove("hidden");
+            formWalkin.style.setProperty("display", "block", "important");
+            bookingTabSection.appendChild(formWalkin);
+            bookingTabSection.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        };
+      } else if (sisaCount === 0) {
+        const formWalkin = document.getElementById("form-walkin");
+        if (formWalkin) {
+          formWalkin.classList.add("hidden");
+          formWalkin.style.display = "none";
+        }
+        btnMulai.disabled = true;
+        btnMulai.textContent = "Kuota Booking Tanggal Ini Sudah Penuh (10/10)";
+        btnMulai.style.background = "#94a3b8";
+        btnMulai.onclick = null;
+      } else {
+        const formWalkin = document.getElementById("form-walkin");
+        if (formWalkin) {
+          formWalkin.classList.add("hidden");
+          formWalkin.style.display = "none";
+        }
+        btnMulai.disabled = false;
+        btnMulai.textContent = "👉 Click For Booking";
+        btnMulai.style.background = "#0f5132";
+        btnMulai.style.cursor = "pointer";
+        btnMulai.onclick = function() {
+          const dipilihTgl = document.getElementById("inlineLeadDate").value || todayStr;
+          inputTanggal.value = dipilihTgl;
+          modeIsiForm = true;
+          aturTampilanTabBooking();
+          bookingTabSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+      }
+    }
+    for (let no = 1; no <= 10; no++) {
+      const tr = document.createElement("tr");
+      if (no % 2 === 0 && no < 10) tr.classList.add("omj-slot-row-pair");
+
+      const terisi = dataList.find(function(item) { return Number(item.no) === no; });
+      const tdNo = document.createElement("td");
+      tdNo.style.textAlign = "center";
+      const badge = document.createElement("span");
+      badge.textContent = no;
+      badge.style.cssText = terisi
+         ? "display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#cbd5e1;color:#475569;font-weight:700;font-size:11px;"
+        : "display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#e6f4ea;border:1.5px solid #0f5132;color:#0f5132;font-weight:700;font-size:11px;";
+      tdNo.appendChild(badge);
+
+      const tdNopol = document.createElement("td");
+      const tdType = document.createElement("td");
+      const tdKat = document.createElement("td");
+
+      if (terisi) {
+        const maskedNopol = terisi.nopol.length > 4 ? terisi.nopol.slice(0, 3) + "***" + terisi.nopol.slice(-2) : terisi.nopol;
+        tdNopol.style.cssText = "color:#64748b;font-weight:600;";
+        tdNopol.textContent = maskedNopol + " (Terisi)";
+        tdType.style.color = "#64748b";
+        tdType.textContent = terisi.type;
+        tdKat.style.color = "#64748b";
+        tdKat.textContent = terisi.kategori;
+      } else {
+        tdNopol.style.cssText = "color:#16a34a;font-weight:600;";
+        tdNopol.textContent = "Tersedia";
+        tdType.textContent = "-";
+        tdKat.textContent = "-";
+      }
+      
+      tr.appendChild(tdNo);
+      tr.appendChild(tdNopol);
+      tr.appendChild(tdType);
+      tr.appendChild(tdKat);
+
+      if (no % 2 === 1) {
+        const tdJam = document.createElement("td");
+        tdJam.rowSpan = 2;
+        tdJam.style.textAlign = "center";
+        tdJam.style.background = "#f8fafc";
+        tdJam.style.borderLeft = "1px solid #e2e8f0";
+        const jamSpan = document.createElement("span");
+        jamSpan.className = "jam-badge";
+        jamSpan.textContent = JADWAL_MAP[no];
+        tdJam.appendChild(jamSpan);
+        tr.appendChild(tdJam);
+      }
+
+      tbody.appendChild(tr);
+    }
+  }
+
+   async function bukaDashboardSlot() {
+    document.getElementById("omjThankYouPage").style.display = "none";
+    document.getElementById("omjSlotDashboard").style.display = "block";
+    document.getElementById("displayTanggalBooking").textContent = bookingState.tanggal;
+
+    document.getElementById("loadingSlotsMsg").style.display = "block";
+    document.getElementById("loadingSlotsMsg").textContent = "Menyinkronkan jadwal terbaru...";
+    document.getElementById("tabelSlotAntrean").style.display = "table";
+
+    const btnConfirm = document.getElementById("btnConfirmSlot");
+    btnConfirm.disabled = true;
+    btnConfirm.textContent = "Pilih Nomor Antrean Terlebih Dahulu";
+
+    renderTabelSlot();
+
+    try {
+      const res = await fetch(SCRIPT_URL_BOOKING + "?action=getSlots&tanggal=" + encodeURIComponent(bookingState.tanggal) + "&t=" + Date.now());
+      const serverData = await res.json();
+      bookingState.bookedData = serverData.filter(function(item) {
+        return !bookingState.bookingId || item.id !== bookingState.bookingId;
+      });
+    } catch (err) {
+      bookingState.bookedData = bookingState.bookedData.filter(function(item) {
+        return !bookingState.bookingId || item.id !== bookingState.bookingId;
+      });
+    }
+
+    document.getElementById("loadingSlotsMsg").style.display = "none";
+
+    if (bookingState.bookedData.length >= 10) {
+      alert("Maaf, kuota booking service pada tanggal " + bookingState.tanggal + " sudah penuh (10/10). Silakan pilih tanggal yang lain.");
+      tutupDashboardSlot();
+      const inputTgl = document.querySelector('input[name="Tanggal_Servis"]');
+      if (inputTgl) inputTgl.focus();
+      return;
+    }
+
+    renderTabelSlot();
+  }
+  function renderTabelSlot() {
+    const tbody = document.getElementById("tbodySlotAntrean");
+    tbody.innerHTML = "";
+
+    for (let no = 1; no <= 10; no++) {
+      const tr = document.createElement("tr");
+      if (no % 2 === 0 && no < 10) tr.classList.add("omj-slot-row-pair");
+
+      const terisi = bookingState.bookedData.find(function(item) { return Number(item.no) === no; });
+      const isMyTempChoice = (bookingState.selectedNo === no);
+
+      const tdNo = document.createElement("td");
+      tdNo.style.textAlign = "center";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn-no-slot" + (isMyTempChoice ? " selected" : "");
+      btn.textContent = no;
+      if (terisi) {
+        btn.disabled = true;
+      } else {
+        btn.onclick = function() { pilihNomorSlot(no); };
+      }
+      tdNo.appendChild(btn);
+
+      const tdNopol = document.createElement("td");
+      const tdType = document.createElement("td");
+      const tdKat = document.createElement("td");
+
+      if (terisi) {
+        const maskedNopol = terisi.nopol.length > 4 ? terisi.nopol.slice(0, 3) + "***" + terisi.nopol.slice(-2) : terisi.nopol;
+        tdNopol.style.cssText = "color:#64748b;font-weight:600;";
+        tdNopol.textContent = maskedNopol + " (Terisi)";
+        tdType.style.color = "#64748b";
+        tdType.textContent = terisi.type;
+        tdKat.style.color = "#64748b";
+        tdKat.textContent = terisi.kategori;
+      } else if (isMyTempChoice) {
+        tdNopol.style.cssText = "color:#0f5132;font-weight:700;";
+        tdNopol.textContent = bookingState.nopol;
+        tdType.style.cssText = "color:#0f5132;font-weight:700;";
+        tdType.textContent = bookingState.type;
+        tdKat.style.cssText = "color:#0f5132;font-weight:700;";
+        tdKat.textContent = bookingState.kategori;
+      } else {
+        tdNopol.textContent = "-";
+        tdType.textContent = "-";
+        tdKat.textContent = "-";
+      }
+
+      tr.appendChild(tdNo);
+      tr.appendChild(tdNopol);
+      tr.appendChild(tdType);
+      tr.appendChild(tdKat);
+
+      if (no % 2 === 1) {
+        const tdJam = document.createElement("td");
+        tdJam.rowSpan = 2;
+        tdJam.style.textAlign = "center";
+        tdJam.style.background = "#f8fafc";
+        tdJam.style.borderLeft = "1px solid #e2e8f0";
+        const jamSpan = document.createElement("span");
+        jamSpan.className = "jam-badge";
+        jamSpan.textContent = JADWAL_MAP[no];
+        tdJam.appendChild(jamSpan);
+        tr.appendChild(tdJam);
+      }
+
+      tbody.appendChild(tr);
+    }
+  }
+
+  function pilihNomorSlot(no) {
+    bookingState.selectedNo = no;
+    bookingState.selectedJam = JADWAL_MAP[no];
+    renderTabelSlot();
+
+    const btn = document.getElementById("btnConfirmSlot");
+    btn.disabled = false;
+    btn.textContent = "Konfirmasi Nomor Antrean " + no + " (Jam " + bookingState.selectedJam + " WIB)";
+  }
+
+  async function simpanBookingFinal() {
+    if (!bookingState.selectedNo) return;
+    const btn = document.getElementById("btnConfirmSlot");
+    btn.disabled = true;
+    btn.textContent = "Menyimpan Jadwal Anda...";
+
+    const payload = {
+      action: bookingState.bookingId ? "updateSlot" : "createSlot",
+      Booking_ID: bookingState.bookingId,
+      Tanggal_Servis: bookingState.tanggal,
+      No_Antrean: bookingState.selectedNo,
+      Jam_Servis: bookingState.selectedJam + " WIB",
+      Nama: bookingState.nama,
+      No_HP: bookingState.noHp,
+      No_Polisi: bookingState.nopol,
+      Model_Mobil: bookingState.type,
+      Jenis_Servis: bookingState.kategori
+    };
+
+    try {
+      const res = await fetch(SCRIPT_URL_BOOKING, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const result = await res.json();
+
+      if (result.status === "success") {
+        bookingState.bookingId = result.Booking_ID;
+        tampilkanNotifikasiTerimaKasih();
+      } else {
+        alert(result.message || "Nomor ini baru saja terisi. Silakan pilih nomor lain.");
+        bookingState.selectedNo = null;
+        bukaDashboardSlot();
+      }
+    } catch (err) {
+      alert("Terjadi gangguan koneksi. Silakan coba klik Konfirmasi kembali.");
+      btn.disabled = false;
+      btn.textContent = "Konfirmasi Nomor Antrean " + bookingState.selectedNo + " (Jam " + bookingState.selectedJam + " WIB)";
+    }
+  }
+
+  function tampilkanNotifikasiTerimaKasih() {
+    document.getElementById("omjSlotDashboard").style.display = "none";
+    document.getElementById("omjThankYouPage").style.display = "block";
+
+    document.getElementById("popNama").textContent = bookingState.nama;
+    document.getElementById("popNopol").textContent = bookingState.nopol;
+    document.getElementById("popType").textContent = bookingState.type;
+      document.getElementById("popKategori").textContent = bookingState.kategori || "-";
+  if (bookingState.bookingId && typeof QRCode !== "undefined") {
+    const wadahQR = document.getElementById("tiketBarcode");
+    wadahQR.innerHTML = "";
+    new QRCode(wadahQR, {
+      text: bookingState.bookingId,
+      width: 110,
+      height: 110,
+      colorDark: "#0f172a",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+    document.getElementById("tiketBookingIdText").textContent = bookingState.bookingId;
+  }
+    document.getElementById("popNomor").textContent = bookingState.selectedNo;
+    document.getElementById("popJam").textContent = bookingState.selectedJam + " WIB";
+    document.getElementById("popTanggal").textContent = bookingState.tanggal;
+    document.getElementById("omjBookingPopupModal").style.display = "flex";
+
+    document.getElementById("tyNama").textContent = bookingState.nama;
+    document.getElementById("tyNomor").textContent = bookingState.selectedNo;
+    document.getElementById("tyJam").textContent = bookingState.selectedJam + " WIB";
+    document.getElementById("tyTanggal").textContent = bookingState.tanggal;
+    document.getElementById("tyTanggalBadge").textContent = bookingState.tanggal;
+
+    const totalTerisiLain = bookingState.bookedData.filter(function(item) {
+      return Number(item.no) !== Number(bookingState.selectedNo);
+    }).length;
+    const sisaKosong = Math.max(0, 10 - (totalTerisiLain + 1));
+    document.getElementById("tySisaSlot").textContent = sisaKosong;
+
+    const tbody = document.getElementById("tbodyReadOnlyAntrean");
+    tbody.innerHTML = "";
+
+    for (let no = 1; no <= 10; no++) {
+      const tr = document.createElement("tr");
+      if (no % 2 === 0 && no < 10) tr.classList.add("omj-slot-row-pair");
+
+      const isMyBooking = (Number(bookingState.selectedNo) === no);
+      const terisiLain = bookingState.bookedData.find(function(item) {
+        return Number(item.no) === no && !isMyBooking;
+      });
+
+      if (isMyBooking) {
+        tr.style.background = "#ecfdf5";
+      }
+
+      const tdNo = document.createElement("td");
+      tdNo.style.textAlign = "center";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn-no-slot" + (isMyBooking ? " selected" : "");
+      btn.textContent = no;
+      btn.disabled = true;
+      tdNo.appendChild(btn);
+
+      const tdNopol = document.createElement("td");
+      const tdType = document.createElement("td");
+      const tdKat = document.createElement("td");
+
+      if (isMyBooking) {
+        tdNopol.style.cssText = "color:#0f5132;font-weight:700;";
+        tdNopol.textContent = bookingState.nopol + " (Booking Anda)";
+        tdType.style.cssText = "color:#0f5132;font-weight:700;";
+        tdType.textContent = bookingState.type;
+        tdKat.style.cssText = "color:#0f5132;font-weight:700;";
+        tdKat.textContent = bookingState.kategori;
+      } else if (terisiLain) {
+        const maskedNopol = terisiLain.nopol.length > 4 ? terisiLain.nopol.slice(0, 3) + "***" + terisiLain.nopol.slice(-2) : terisiLain.nopol;
+        tdNopol.style.cssText = "color:#64748b;font-weight:600;";
+        tdNopol.textContent = maskedNopol + " (Terisi)";
+        tdType.style.color = "#64748b";
+        tdType.textContent = terisiLain.type;
+        tdKat.style.color = "#64748b";
+        tdKat.textContent = terisiLain.kategori;
+      } else {
+        tdNopol.textContent = "-";
+        tdType.textContent = "-";
+        tdKat.textContent = "-";
+      }
+
+      tr.appendChild(tdNo);
+      tr.appendChild(tdNopol);
+      tr.appendChild(tdType);
+      tr.appendChild(tdKat);
+
+      if (no % 2 === 1) {
+        const tdJam = document.createElement("td");
+        tdJam.rowSpan = 2;
+        tdJam.style.textAlign = "center";
+        tdJam.style.background = "#f8fafc";
+        tdJam.style.borderLeft = "1px solid #e2e8f0";
+        const jamSpan = document.createElement("span");
+        jamSpan.className = "jam-badge";
+        jamSpan.textContent = JADWAL_MAP[no];
+        tdJam.appendChild(jamSpan);
+        tr.appendChild(tdJam);
+      }
+
+      tbody.appendChild(tr);
+    }
+
+    const btnUbah = document.getElementById("btnUbahAntrean");
+    btnUbah.style.display = (bookingState.changeCount >= 1) ? "none" : "inline-block";
+  }
+
+  function tutupPopupLihatFullWeb() {
+    document.getElementById("omjBookingPopupModal").style.display = "none";
+  }
+
+  function prosesUbahNomor() {
+    if (bookingState.changeCount >= 1) return;
+    if (confirm("Yakin untuk merubah ? Kesempatannya tinggal 1 kali lagi.")) {
+      bookingState.bookedData = bookingState.bookedData.filter(function(item) {
+        return Number(item.no) !== Number(bookingState.selectedNo) && (!bookingState.bookingId || item.id !== bookingState.bookingId);
+      });
+      bookingState.changeCount += 1;
+      bookingState.selectedNo = null;
+      bookingState.selectedJam = "";
+      bukaDashboardSlot();
+    }
+  }
+
+  function tutupDashboardSlot() {
+    bookingState.selectedNo = null;
+    bookingState.selectedJam = "";
+    document.getElementById("omjSlotDashboard").style.display = "none";
+  }
+
+  function selesaiKembaliAwal() {
+    document.getElementById("omjBookingPopupModal").style.display = "none";
+    document.getElementById("omjThankYouPage").style.display = "none";
+    document.getElementById("omjSlotDashboard").style.display = "none";
+    bookingState = { bookingId: null, nama: "", noHp: "", nopol: "", type: "", kategori: "", tanggal: "", selectedNo: null, selectedJam: "", changeCount: 0, bookedData: new Array() };
+    window.location.href = window.location.pathname;
+  }
+</script>
+  <!-- MODAL LOGIN ADMIN -->
+<div id="modal-login-admin" style="display: none; position: fixed; inset: 0; z-index: 10000; background: rgba(15, 23, 42, 0.85); align-items: center; justify-content: center; padding: 16px;">
+  <div style="background: #ffffff; width: 100%; max-width: 380px; border-radius: 14px; padding: 24px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3); font-family: inherit;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+      <h3 style="margin: 0; font-size: 18px; color: #0f172a;">🔒 Login Admin Sunter</h3>
+      <button type="button" onclick="tutupLoginAdmin()" style="background: none; border: none; font-size: 20px; cursor: pointer; color: #64748b;">&times;</button>
+    </div>
+    <p style="font-size: 12px; color: #64748b; margin-top: 0; margin-bottom: 16px;">Masukkan Username dan Password untuk mengakses data booking lengkap.</p>
+    <div style="margin-bottom: 12px;">
+      <label style="display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">Username</label>
+      <input type="text" id="admin-user-input" placeholder="Username Admin" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box;">
+    </div>
+        <div style="margin-bottom: 16px;">
+      <label style="display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">Password</label>
+      <div style="position: relative; display: flex; align-items: center;">
+        <input type="password" id="admin-pass-input" placeholder="••••••••" style="width: 100%; padding: 10px 38px 10px 10px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box;">
+        <button type="button" id="btn-toggle-pass" onclick="togglePasswordAdmin()" title="Lihat / Sembunyikan Password" style="position: absolute; right: 8px; background: none; border: none; cursor: pointer; font-size: 16px; padding: 4px; color: #64748b;">👁️</button>
+      </div>
+    </div>
+    <div id="admin-login-error" style="display: none; color: #dc2626; font-size: 12px; margin-bottom: 12px; font-weight: 600;"></div>
+    <button type="button" id="btn-submit-admin" onclick="prosesLoginAdmin()" style="width: 100%; background: #0f5132; color: #ffffff; border: none; padding: 11px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px;">Masuk Dashboard</button>
+  </div>
+</div>
+
+<!-- DASHBOARD FULL-SCREEN ADMIN -->
+<div id="dashboard-admin-full" style="display: none; position: fixed; inset: 0; z-index: 10001; background: #f8fafc; overflow-y: auto; padding: 20px; font-family: inherit;">
+    <!-- 1. MENU UTAMA PORTAL ADMIN (HUB PILIHAN MODUL) -->
+  <div id="admin-hub-menu" style="max-width: 1100px; margin: 20px auto;">
+    <div style="background: #0f172a; color: #fff; padding: 20px 24px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px;">
+      <div>
+        <h2 style="margin: 0; font-size: 20px; letter-spacing: 0.5px;">PORTAL ADMIN — OMODA &amp; JAECOO SUNTER</h2>
+        <p style="margin: 4px 0 0 0; font-size: 13px; color: #94a3b8;">Pilih modul operasional bengkel atau laporan data pelanggan di bawah ini</p>
+      </div>
+      <button type="button" onclick="tutupDashboardAdmin()" style="background: #ef4444; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer;">Keluar Portal</button>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;">
+      <div onclick="bukaModulAdmin('booking')" style="background: #ffffff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 24px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.04);">
+        <div style="font-size: 32px; margin-bottom: 10px;">📋</div>
+        <h3 style="margin: 0 0 6px 0; color: #0f172a; font-size: 18px;">1. Data Booking Service</h3>
+        <p style="margin: 0; color: #64748b; font-size: 13px; line-height: 1.5;">Lihat jadwal booking pelanggan, filter tanggal, cari nopol, serta export laporan Excel &amp; PDF.</p>
+      </div>
+
+      <div onclick="bukaModulAdmin('operasional')" style="background: #ffffff; border: 2px solid #007a5e; border-radius: 12px; padding: 24px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,122,94,0.08);">
+        <div style="font-size: 32px; margin-bottom: 10px;">📷</div>
+        <h3 style="margin: 0 0 6px 0; color: #007a5e; font-size: 18px;">2. Operasional &amp; Scan QR</h3>
+        <p style="margin: 0; color: #64748b; font-size: 13px; line-height: 1.5;">Scan QR Check-In Security, Mulai &amp; Selesai Mekanik (+ Saran Perbaikan), serta Check-Out Security.</p>
+      </div>
+
+      <div onclick="bukaModulAdmin('kpi')" style="background: #ffffff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 24px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.04);">
+        <div style="font-size: 32px; margin-bottom: 10px;">📊</div>
+        <h3 style="margin: 0 0 6px 0; color: #0f172a; font-size: 18px;">3. Laporan KPI &amp; Lead Time</h3>
+        <p style="margin: 0; color: #64748b; font-size: 13px; line-height: 1.5;">Pantau persentase kehadiran booking (Show-Up Rate), durasi pengerjaan mekanik, dan saran servis.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. PEMBUKA PEMBUNGKUS TABEL BOOKING LAMA -->
+  <div id="admin-view-booking" style="display: none;">
+    <div style="max-width: 1200px; margin: 0 auto 12px auto;">
+      <button type="button" onclick="kembaliKeHubAdmin()" style="background: #334155; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer;">← Kembali ke Menu Utama Admin</button>
+    </div>
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div style="background: #0f172a; color: #ffffff; padding: 16px 20px; border-radius: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px;">
+      <div>
+        <h2 style="margin: 0; font-size: 18px;">📊 Dashboard Data Booking Service — JAECOO Sunter</h2>
+        <span style="font-size: 12px; color: #94a3b8;">Data lengkap tanpa sensor (Real-Time dari Google Sheets)</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <button type="button" onclick="downloadExcelAdmin()" style="background: #16a34a; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;">📥 Download Excel</button>
+        <button type="button" onclick="downloadPdfAdmin()" style="background: #dc2626; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;">📄 Download PDF</button>
+        <button type="button" onclick="tutupDashboardAdmin()" style="background: #475569; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;">✖ Tutup / Keluar</button>
+      </div>
+    </div>
+
+    <!-- FILTER & PENCARIAN -->
+    <div style="background: #ffffff; padding: 14px; border-radius: 10px; border: 1px solid #e2e8f0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px;">
+      <input type="text" id="admin-search-input" onkeyup="filterTabelAdmin()" placeholder="Cari Nama / Nopol / Tipe / Kategori..." style="flex: 1; min-width: 200px; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px;">
+      <input type="date" id="admin-filter-date" onchange="filterTabelAdmin()" style="padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px;">
+      <button type="button" onclick="resetFilterAdmin()" style="background: #e2e8f0; color: #334155; border: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;">Tampilkan Semua</button>
+      <span id="admin-total-badge" style="font-size: 12px; font-weight: 700; color: #0f5132; background: #dcfce7; padding: 6px 12px; border-radius: 20px;">Total: 0 Data</span>
+    </div>
+
+    <!-- TABEL DATA UTUH -->
+    <div id="area-print-admin" style="background: #ffffff; border-radius: 10px; border: 1px solid #e2e8f0; overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+        <thead>
+          <tr style="background: #1e293b; color: #ffffff;">
+            <th style="padding: 10px;">No</th>
+            <th style="padding: 10px;">Tgl Servis</th>
+            <th style="padding: 10px;">Antrean</th>
+            <th style="padding: 10px;">Jam</th>
+            <th style="padding: 10px;">Nama Customer</th>
+            <th style="padding: 10px;">No. HP / WA</th>
+            <th style="padding: 10px;">Nomor Polisi</th>
+            <th style="padding: 10px;">Tipe Mobil</th>
+            <th style="padding: 10px;">Kategori Pekerjaan</th>
+            <th style="padding: 10px;">ID Booking</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-admin-leads"></tbody>
+      </table>
+    </div>
+  </div>
+      </div> <!-- PENUTUP AMAN UNTUK admin-view-booking -->
+
+  <!-- 3. MODUL OPERASIONAL & SCAN QR (SA -> MEKANIK -> SECURITY) -->
+  <div id="admin-view-operasional" style="display: none; max-width: 800px; margin: 10px auto;">
+    <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+      <button type="button" onclick="kembaliKeHubAdmin()" style="background: #334155; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer;">← Kembali ke Menu Utama</button>
+      <span style="font-size: 12px; font-weight: 700; color: #007a5e; background: #ecfdf5; padding: 6px 12px; border-radius: 20px;">OPERASIONAL REAL-TIME</span>
+    </div>
+
+    <div style="background: #ffffff; border-radius: 12px; padding: 20px; border: 1px solid #cbd5e1; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+      <h3 style="margin: 0 0 14px 0; color: #0f172a; font-size: 18px;">Pilih Tahap Pemindaian (Checkpoint)</h3>
+
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px;">
+        <button type="button" id="btn-tahap-checkin_sa" onclick="pilihTahapScan('checkin_sa')" class="btn-tahap-scan" style="padding: 12px; border-radius: 8px; border: 2px solid #007a5e; background: #007a5e; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer;">
+          1. Security: Check-In Kedatangan
+        </button>
+        <button type="button" id="btn-tahap-mulai_mekanik" onclick="pilihTahapScan('mulai_mekanik')" class="btn-tahap-scan" style="padding: 12px; border-radius: 8px; border: 2px solid #cbd5e1; background: #f8fafc; color: #1e293b; font-weight: 700; font-size: 13px; cursor: pointer;">
+          2. Mekanik: Mulai Kerja
+        </button>
+        <button type="button" id="btn-tahap-selesai_mekanik" onclick="pilihTahapScan('selesai_mekanik')" class="btn-tahap-scan" style="padding: 12px; border-radius: 8px; border: 2px solid #cbd5e1; background: #f8fafc; color: #1e293b; font-weight: 700; font-size: 13px; cursor: pointer;">
+          3. Mekanik: Selesai Kerja
+        </button>
+        <button type="button" id="btn-tahap-checkout_security" onclick="pilihTahapScan('checkout_security')" class="btn-tahap-scan" style="padding: 12px; border-radius: 8px; border: 2px solid #cbd5e1; background: #f8fafc; color: #1e293b; font-weight: 700; font-size: 13px; cursor: pointer;">
+          4. Security: Check-Out Keluar
+        </button>
+      </div>
+
+      <div id="box-saran-mekanik" style="display: none; background: #fffbeb; border: 1px solid #fde68a; padding: 14px; border-radius: 8px; margin-bottom: 14px;">
+        <label style="display: block; font-size: 13px; font-weight: 700; color: #92400e; margin-bottom: 6px;">🔧 Catatan / Saran Perbaikan Mekanik (Opsional):</label>
+        <textarea id="input-saran-perbaikan" rows="3" placeholder="Contoh: Kampas rem depan sisa 30%, disarankan ganti pada servis berikutnya..." style="width: 100%; padding: 10px; border: 1px solid #fcd34d; border-radius: 6px; font-size: 13px;"></textarea>
+      </div>
+
+      <div style="background: #f1f5f9; border-radius: 10px; padding: 14px; text-align: center; margin-bottom: 14px;">
+        <div id="reader-qr-operasional" style="width: 100%; max-width: 360px; margin: 0 auto; border-radius: 8px; overflow: hidden;"></div>
+        <div style="margin-top: 10px; display: flex; justify-content: center; gap: 10px;">
+          <button type="button" id="btn-mulai-kamera" onclick="mulaiKameraQR()" style="background: #0f172a; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer;">📷 Buka Kamera Scan QR</button>
+          <button type="button" id="btn-stop-kamera" onclick="hentikanKameraQR()" style="display: none; background: #ef4444; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer;">⏹ Matikan Kamera</button>
+        </div>
+      </div>
+
+      <div style="border-top: 1px solid #e2e8f0; padding-top: 14px;">
+        <label style="font-size: 12px; color: #64748b; display: block; margin-bottom: 6px;">Atau masukkan ID Booking / Nomor Polisi secara manual:</label>
+        <div style="display: flex; gap: 8px;">
+          <input type="text" id="input-manual-scan" placeholder="Contoh: BK-1797410455519 atau B 4 FFA" style="flex: 1; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; text-transform: uppercase;">
+          <button type="button" onclick="kirimDataScanOperasional(document.getElementById('input-manual-scan').value)" style="background: #007a5e; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; font-weight: 700; font-size: 13px; cursor: pointer;">Proses</button>
+        </div>
+      </div>
+
+      <div id="hasil-scan-notifikasi" style="display: none; margin-top: 14px; padding: 14px; border-radius: 8px; font-size: 13px;"></div>
+    </div>
+  </div>
+
+  <!-- 4. MODUL LAPORAN KPI & LEAD TIME -->
+  <div id="admin-view-kpi" style="display: none; max-width: 1200px; margin: 10px auto;">
+    <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+      <button type="button" onclick="kembaliKeHubAdmin()" style="background: #334155; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer;">← Kembali ke Menu Utama</button>
+      <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+         <select id="filter-bulan-kpi" onchange="document.getElementById('filter-tanggal-kpi').value='ALL'; renderLaporanKPI()" style="padding: 9px 14px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 13px; font-weight: 600; color: #0f172a; background: #ffffff; cursor: pointer;">
+          <option value="ALL">📅 Semua Bulan</option>
+        </select>
+        <select id="filter-tanggal-kpi" onchange="renderLaporanKPI()" style="padding: 9px 14px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 13px; font-weight: 600; color: #0f172a; background: #ffffff; cursor: pointer;">
+          <option value="ALL">📆 Semua Tanggal</option>
+        </select>
+  <button type="button" onclick="muatUlangDataKPI()" style="background: #007a5e; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer;">🔄 Refresh Data KPI</button>
+</div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px;">
+      <div style="background: #fff; padding: 18px; border-radius: 10px; border: 1px solid #cbd5e1;">
+        <div style="font-size: 12px; color: #64748b; font-weight: 600;">TOTAL BOOKING TERJADWAL</div>
+        <div id="kpi-total-booking" style="font-size: 26px; font-weight: 800; color: #0f172a; margin-top: 4px;">0 Unit</div>
+      </div>
+      <div style="background: #fff; padding: 18px; border-radius: 10px; border: 1px solid #bbf7d0;">
+        <div style="font-size: 12px; color: #166534; font-weight: 600;">KPI PEMENUHAN (SHOW-UP RATE)</div>
+        <div id="kpi-show-up" style="font-size: 26px; font-weight: 800; color: #007a5e; margin-top: 4px;">0% (0 Hadir)</div>
+      </div>
+      <div style="background: #fff; padding: 18px; border-radius: 10px; border: 1px solid #fde68a;">
+        <div style="font-size: 12px; color: #92400e; font-weight: 600;">RATA-RATA LEAD TIME BENGKEL</div>
+        <div id="kpi-avg-leadtime" style="font-size: 26px; font-weight: 800; color: #b45309; margin-top: 4px;">0 Menit</div>
+      </div>
+    </div>
+
+    <div style="background: #fff; border-radius: 10px; border: 1px solid #cbd5e1; overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse; font-size: 12px; text-align: left;">
+        <thead style="background: #0f172a; color: #fff;">
+          <tr>
+            <th style="padding: 10px;">Tgl &amp; Nopol</th>
+            <th style="padding: 10px;">Nama &amp; Tipe</th>
+            <th style="padding: 10px;">Status</th>
+            <th style="padding: 10px;">Check-In Security</th>
+            <th style="padding: 10px;">Mulai Mekanik</th>
+            <th style="padding: 10px;">Selesai Mekanik</th>
+            <th style="padding: 10px;">Check-Out</th>
+            <th style="padding: 10px;">Total Lead Time</th>
+            <th style="padding: 10px;">Saran Perbaikan Mekanik</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-kpi-admin"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  let rawAdminLeads = [];
+  let filteredAdminLeads = [];
+
+  function bukaLoginAdmin() {
+    document.getElementById("modal-login-admin").style.display = "flex";
+    document.getElementById("admin-login-error").style.display = "none";
+    document.getElementById("admin-user-input").focus();
+  }
+
+  function tutupLoginAdmin() {
+    document.getElementById("modal-login-admin").style.display = "none";
+  }
+
+  function tutupDashboardAdmin() {
+    document.getElementById("dashboard-admin-full").style.display = "none";
+  }
+  function togglePasswordAdmin() {
+    const passInput = document.getElementById("admin-pass-input");
+    const btnEye = document.getElementById("btn-toggle-pass");
+    if (passInput.type === "password") {
+      passInput.type = "text";
+      btnEye.textContent = "🙈";
+    } else {
+      passInput.type = "password";
+      btnEye.textContent = "👁️";
+    }
+  }
+  async function prosesLoginAdmin() {
+    const user = document.getElementById("admin-user-input").value.trim();
+    const pass = document.getElementById("admin-pass-input").value.trim();
+    const errEl = document.getElementById("admin-login-error");
+    const btn = document.getElementById("btn-submit-admin");
+
+    if (!user || !pass) {
+      errEl.textContent = "Username dan Password wajib diisi!";
+      errEl.style.display = "block";
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Memverifikasi...";
+    errEl.style.display = "none";
+
+    try {
+      const url = SCRIPT_URL_BOOKING + "?action=getAdminLeads&user=" + encodeURIComponent(user) + "&pass=" + encodeURIComponent(pass) + "&t=" + Date.now();
+      const res = await fetch(url);
+      const json = await res.json();
+
+      if (json.status === "ok") {
+        rawAdminLeads = json.data || [];
+        filteredAdminLeads = [...rawAdminLeads];
+        tutupLoginAdmin();
+        document.getElementById("admin-pass-input").value = "";
+        document.getElementById("dashboard-admin-full").style.display = "block";
+        renderTabelAdmin();
+        kembaliKeHubAdmin();
+      } else {
+        errEl.textContent = json.message || "Username atau Password salah!";
+        errEl.style.display = "block";
+      }
+    } catch (e) {
+      errEl.textContent = "Gagal terhubung ke server. Periksa koneksi internet.";
+      errEl.style.display = "block";
+    }
+
+    btn.disabled = false;
+    btn.textContent = "Masuk Dashboard";
+  }
+
+   function filterTabelAdmin() {
+    const q = document.getElementById("admin-search-input").value.toLowerCase();
+    const tgl = document.getElementById("admin-filter-date").value;
+
+    filteredAdminLeads = rawAdminLeads.filter(item => {
+      const cocokTgl = !tgl || item.tanggal === tgl;
+      const cocokTeks = !q || 
+        (item.nama && item.nama.toLowerCase().includes(q)) ||
+        (item.nopol && item.nopol.toLowerCase().includes(q)) ||
+        (item.hp && item.hp.toLowerCase().includes(q)) ||
+        (item.type && item.type.toLowerCase().includes(q)) ||
+        (item.kategori && item.kategori.toLowerCase().includes(q));
+      return cocokTgl && cocokTeks;
+    });
+
+    if (tgl) {
+      filteredAdminLeads.sort((a, b) => Number(a.no) - Number(b.no));
+    }
+
+    renderTabelAdmin();
+  }
+
+  function resetFilterAdmin() {
+    document.getElementById("admin-search-input").value = "";
+    document.getElementById("admin-filter-date").value = "";
+    filteredAdminLeads = [...rawAdminLeads];
+    renderTabelAdmin();
+  }
+
+  function renderTabelAdmin() {
+    const tbody = document.getElementById("tbody-admin-leads");
+    document.getElementById("admin-total-badge").textContent = "Total: " + filteredAdminLeads.length + " Data";
+    tbody.innerHTML = "";
+
+    if (filteredAdminLeads.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="10" style="padding: 20px; text-align: center; color: #64748b;">Tidak ada data ditemukan.</td></tr>';
+      return;
+    }
+
+    filteredAdminLeads.forEach((row, idx) => {
+      const tr = document.createElement("tr");
+      tr.style.borderBottom = "1px solid #e2e8f0";
+      tr.innerHTML = `
+        <td style="padding: 9px 10px;">${idx + 1}</td>
+        <td style="padding: 9px 10px; font-weight: 600;">${row.tanggal}</td>
+        <td style="padding: 9px 10px;">#${row.no}</td>
+        <td style="padding: 9px 10px;">${row.jam}</td>
+        <td style="padding: 9px 10px; font-weight: 600; color: #0f172a;">${row.nama}</td>
+        <td style="padding: 9px 10px;">${row.hp}</td>
+        <td style="padding: 9px 10px; font-weight: 700; color: #0f5132;">${row.nopol}</td>
+        <td style="padding: 9px 10px;">${row.type}</td>
+        <td style="padding: 9px 10px;">${row.kategori}</td>
+        <td style="padding: 9px 10px; font-size: 11px; color: #64748b;">${row.id}</td>
+      `;
+      tbody.appendChild(tr);
     });
   }
+
+  function downloadExcelAdmin() {
+        let tableHtml = '<table border="1"><tr><th>No</th><th>Tanggal Servis</th><th>Antrean</th><th>Jam</th><th>Nama Customer</th><th>No HP / WA</th><th>Nomor Polisi</th><th>Tipe Mobil</th><th>Kategori Pekerjaan</th><th>ID Booking</th></tr>';
+    filteredAdminLeads.forEach((r, i) => {
+      tableHtml += `<tr><td>${i + 1}</td><td>${r.tanggal}</td><td>${r.no}</td><td>${r.jam}</td><td>${r.nama}</td><td>'${r.hp}</td><td>${r.nopol}</td><td>${r.type}</td><td>${r.kategori}</td><td>${r.id}</td></tr>`;
+    });
+    tableHtml += '</table>';
+
+    const blob = new Blob([tableHtml], { type: "application/vnd.ms-excel" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "Data_Booking_JAECOO_Sunter_" + new Date().toISOString().slice(0, 10) + ".xls";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function downloadPdfAdmin() {
+    const printContents = document.getElementById("area-print-admin").innerHTML;
+    const win = window.open("", "_blank");
+    win.document.write(`<html><head><title>Laporan Booking Service JAECOO Sunter</title><style>body { font-family: Arial, sans-serif; padding: 20px; } h2 { margin-bottom: 12px; color: #0f172a; } table { width: 100%; border-collapse: collapse; font-size: 11px; } th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; } th { background: #1e293b !important; color: #fff !important; -webkit-print-color-adjust: exact; }</style></head><body><h2>Laporan Data Booking Service — JAECOO Sunter</h2>${printContents}</body></html>`);
+    win.document.close();
+    win.focus();
+    setTimeout(() => { win.print(); }, 400);
+  }
+    // === PERBAIKAN TOMBOL ORANYE (WALK-IN HARI H) & TOMBOL HIJAU (BOOKING H+1) ===
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("#btnMulaiIsiBooking");
+    if (!btn || btn.disabled) return;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    const teksTombol = (btn.textContent || "").trim();
+    const pilihTglEl = document.getElementById("inlineLeadDate");
+    const dipilihTgl = pilihTglEl ? pilihTglEl.value : "";
+
+    // 1. TOMBOL ORANYE (HARI H -> MUNCULKAN FORM WALK-IN)
+    if (teksTombol.includes("Walk-In")) {
+      const formWalkin = document.getElementById("form-walkin");
+      const tabelJadwal = document.getElementById("tbodyInlineLead");
+      const papanJadwal = tabelJadwal ? tabelJadwal.closest("div").parentElement : btn.parentElement;
+
+      if (formWalkin && papanJadwal) {
+        papanJadwal.style.display = "none";
+
+        let btnKembali = document.getElementById("btn-kembali-jadwal-booking");
+        if (!btnKembali) {
+          btnKembali = document.createElement("button");
+          btnKembali.id = "btn-kembali-jadwal-booking";
+          btnKembali.type = "button";
+          btnKembali.textContent = "← Kembali ke Jadwal & Pilih Tanggal Booking Lain";
+          btnKembali.style.cssText = "margin-bottom: 14px; padding: 10px 14px; background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; width: 100%; text-align: left;";
+          btnKembali.onclick = function() {
+            formWalkin.classList.add("hidden");
+            formWalkin.style.display = "none";
+            btnKembali.style.display = "none";
+            papanJadwal.style.display = "block";
+          };
+          formWalkin.insertBefore(btnKembali, formWalkin.firstChild);
+        }
+        btnKembali.style.display = "block";
+
+        const tglWalkin = formWalkin.querySelector('input[name="Tanggal_Servis"]');
+        if (tglWalkin && dipilihTgl) tglWalkin.value = dipilihTgl;
+
+        formWalkin.classList.remove("hidden");
+        formWalkin.style.setProperty("display", "block", "important");
+        papanJadwal.parentElement.appendChild(formWalkin);
+        formWalkin.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      return;
+    }
+
+    // 2. TOMBOL HIJAU (H+1 -> FORM DATA DIRI -> PILIH SLOT ANTREAN)
+    if (teksTombol.includes("Click For Booking")) {
+   const tabelJadwal = document.getElementById("tbodyInlineLead");
+   const papanJadwal = tabelJadwal ? tabelJadwal.closest("div").parentElement : btn.parentElement;
+   const wadahUtama = papanJadwal ? papanJadwal.parentElement : null;
+
+   if (wadahUtama) {
+     papanJadwal.style.display = "none";
+
+     Array.from(wadahUtama.children).forEach(el => {
+       if (el !== papanJadwal && el.id !== "form-walkin" && el.id !== "panel-monitoring-servis") {
+         el.style.display = el.tagName === "BUTTON" ? "block" : "";
+         const tglInp = el.querySelector('input[name="Tanggal_Servis"], input[type="date"]');
+         if (tglInp && dipilihTgl) tglInp.value = dipilihTgl;
+       }
+     });
+
+     wadahUtama.scrollIntoView({ behavior: "smooth", block: "start" });
+   }
+ }
+  }, true);
+    // === FITUR SERVICE MONITORING (REAL-TIME GOOGLE SHEETS) ===
+  const MONITORING_SHEET_ID = "1bI8vGMLDeyZszygljTassMbrCB4mfSoGUXYZCIy9dpw";
+  const MONITORING_SHEET_NAME = "MONITORING BOARD";
+
+  const IKON_MOBIL_JAECOO = `
+    <div>
+      <svg width="74" height="34" viewBox="0 0 120 52" fill="none" xmlns="http://w3.org">
+        <path d="M14 34L22 17C24 13 28 11 33 11H76C82 11 87 14 91 19L103 25C108 27 111 31 111 36V39H14V34Z" fill="#2c3e50"/>
+        <path d="M28 15H54V24H23L28 15Z" fill="#94a3b8"/>
+        <path d="M58 15H76C80 15 83 17 86 21L88 24H58V15Z" fill="#94a3b8"/>
+        <circle cx="33" cy="39" r="9" fill="#0f172a" stroke="#cbd5e1" stroke-width="2.5"/>
+        <circle cx="33" cy="39" r="4" fill="#64748b"/>
+        <circle cx="91" cy="39" r="9" fill="#0f172a" stroke="#cbd5e1" stroke-width="2.5"/>
+        <circle cx="91" cy="39" r="4" fill="#64748b"/>
+        <rect x="104" y="28" width="6" height="4" rx="1" fill="#38bdf8"/>
+      </svg>
+      <div style="font-size: 10px; font-weight: 800; color: #09192f; margin-top: -2px;">POSISI SAAT INI</div>
+    </div>
+  `;
+
+  function updateJamBoard() {
+    const now = new Date();
+    const jamEl = document.getElementById("board-jam-realtime");
+    const tglEl = document.getElementById("board-tanggal-realtime");
+    if (jamEl) {
+      jamEl.textContent = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }).replace(".", ":");
+    }
+    if (tglEl) {
+      tglEl.textContent = now.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    }
+  }
+  setInterval(updateJamBoard, 1000);
+
+   function cariStatusKendaraan() {
+    const inputEl = document.getElementById("input-cari-nopol");
+    const pesanEl = document.getElementById("pesan-monitoring");
+    const boardEl = document.getElementById("hasil-monitoring-board");
+    const btnEl = document.getElementById("btn-cari-nopol");
+
+    const keyword = (inputEl.value || "").replace(/\s+/g, "").toUpperCase();
+    if (!keyword) {
+      pesanEl.textContent = "Silakan ketik Nomor Polisi kendaraan Anda terlebih dahulu.";
+      pesanEl.style.display = "block";
+      boardEl.style.display = "none";
+      return;
+    }
+
+  btnEl.disabled = true;
+  btnEl.textContent = "Mencari...";
+  pesanEl.style.display = "none";
+  updateJamBoard();
+
+     const DOMAIN_GAS = ["script", "google", "com"].join(".");
+  const ID_GAS = "AKfycbwCh3ppglxHB2U-AgV8rBzfEbV2j2SveJjEgk7ph5afAmJi-eb_U_MzLM2l2czhp5vW";
+  const MONITORING_URL = `https://${DOMAIN_GAS}/macros/s/${ID_GAS}/exec`;
+
+ fetch(GOOGLE_SCRIPT_URL + "?action=getMonitoring&t=" + Date.now())
+    .then(res => res.json())
+           .then(resJson => {
+          btnEl.disabled = false;
+          btnEl.textContent = "Cek Status Mobil";
+
+          try {
+            const listData = Array.isArray(resJson) ? resJson : (resJson.data || []);
+            const todayWIB = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
+            let ditemukan = null;
+
+                        for (const item of listData) {
+              const plat = (item.nopol || "").trim();
+              const platBersih = plat.replace(/\s+/g, "").toUpperCase();
+              const tglItem = String(item.tanggal || "").trim();
+              const statusAsli = String(item.statusOp || item.status || "Booked").trim();
+              const statusUpper = statusAsli.toUpperCase();
+
+              if (platBersih && platBersih === keyword && (!tglItem || tglItem === todayWIB) && statusUpper !== "BOOKED") {
+                ditemukan = {
+                  nama: item.nama ? String(item.nama).trim() : "-",
+                  plat: plat,
+                  statusRaw: statusAsli,
+                  statusUpper: statusUpper,
+                  type: (item.type || item.mobil) ? String(item.type || item.mobil).trim() : "-"
+                };
+                break;
+              }
+            }
+            if (!ditemukan) {
+              boardEl.style.display = "none";
+              pesanEl.textContent = `Nomor Polisi "${inputEl.value.toUpperCase()}" tidak ditemukan pada antrean workshop hari ini.`;
+              pesanEl.style.display = "block";
+            } else {
+              document.getElementById("board-nama-cust").textContent = ditemukan.nama;
+              document.getElementById("board-plat-nomor").textContent = ditemukan.plat;
+              document.getElementById("board-tipe-mobil").textContent = ditemukan.type;
+              document.getElementById("slot-waiting").innerHTML = "";
+              document.getElementById("slot-progress").innerHTML = "";
+              document.getElementById("slot-finish").innerHTML = "";
+              document.getElementById("slot-out").innerHTML = "";
+
+                const st = ditemukan.statusUpper;
+              if (st.includes("CHECK-OUT") || st.includes("OUT") || st.includes("KELUAR")) {
+                document.getElementById("slot-out").innerHTML = IKON_MOBIL_JAECOO;
+              } else if (st.includes("SELESAI") || st.includes("FINISH")) {
+                document.getElementById("slot-finish").innerHTML = IKON_MOBIL_JAECOO;
+              } else if (st.includes("PROSES") || st.includes("MULAI") || st.includes("PROGRES")) {
+                document.getElementById("slot-progress").innerHTML = IKON_MOBIL_JAECOO;
+              } else {
+                document.getElementById("slot-waiting").innerHTML = IKON_MOBIL_JAECOO;
+              }
+
+              document.getElementById("board-status-teks").innerHTML = `Status saat ini: <strong style="color:#09192f;">${ditemukan.statusRaw}</strong>`;
+              boardEl.style.display = "block";
+            }
+      } catch (e) {
+        pesanEl.textContent = "Terjadi kesalahan membaca data papan monitoring.";
+        pesanEl.style.display = "block";
+      }
+    })
+    .catch(() => {
+      btnEl.disabled = false;
+      btnEl.textContent = "Cek Status Mobil";
+      pesanEl.textContent = "Gagal terhubung ke Google Sheets. Periksa koneksi internet Anda.";
+      pesanEl.style.display = "block";
+    });
+}
+       document.addEventListener("DOMContentLoaded", () => {
+        const inp = document.getElementById("input-cari-nopol");
+        if (inp) {
+          inp.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              cariStatusKendaraan();
+            }
+          });
+        }
+
+        document.querySelectorAll("button, a, span").forEach(el => {
+          if ((el.textContent || "").includes("Refresh Status")) {
+            el.style.cursor = "pointer";
+            el.onclick = (e) => {
+              e.preventDefault();
+              cariStatusKendaraan();
+            };
+          }
+        });
+    
+    document.querySelectorAll("button").forEach(btn => {
+      const txt = (btn.textContent || "").trim();
+      if (txt.includes("2. Service Monitoring")) {
+        btn.addEventListener("click", () => {
+          const panelMon = document.getElementById("panel-monitoring-servis");
+          const formWalkin = document.getElementById("form-walkin");
+          if (formWalkin) {
+            formWalkin.classList.add("hidden");
+            formWalkin.style.display = "none";
+          }
+          if (panelMon) {
+            panelMon.classList.remove("hidden");
+            panelMon.style.display = "block";
+          }
+        });
+      } else if (/^[1345]\.\s/.test(txt)) {
+        btn.addEventListener("click", () => {
+          const panelMon = document.getElementById("panel-monitoring-servis");
+          if (panelMon) {
+            panelMon.classList.add("hidden");
+            panelMon.style.display = "none";
+          }
+        });
+      }
+    });
+  });
+  function downloadGambarTiket() {
+  const areaTiket = document.getElementById("areaTiketCetak");
+  const nopolBersih = document.getElementById("popNopol").innerText.replace(/\s+/g, '');
+
+  html2canvas(areaTiket, {
+    scale: 3,
+    backgroundColor: "#ffffff"
+  }).then(canvas => {
+    const link = document.createElement("a");
+    link.download = "Tiket-Booking-JAECOO-" + nopolBersih + ".png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  });
+}
+  // =========================================================================
+// LOGIKA PORTAL ADMIN 3-MODUL, KAMERA SCAN QR, & LAPORAN KPI
+// =========================================================================
+let tahapScanAktif = "checkin_sa";
+let html5QrScannerObj = null;
+let sedangProsesScan = false;
+
+function kembaliKeHubAdmin() {
+  try { hentikanKameraQR(); } catch (e) {}
+  document.getElementById("admin-hub-menu").style.display = "block";
+  document.getElementById("admin-view-booking").style.display = "none";
+  document.getElementById("admin-view-operasional").style.display = "none";
+  document.getElementById("admin-view-kpi").style.display = "none";
+}
+
+function bukaModulAdmin(modul) {
+  hentikanKameraQR();
+  document.getElementById("admin-hub-menu").style.display = "none";
+  document.getElementById("admin-view-booking").style.display = (modul === "booking") ? "block" : "none";
+  document.getElementById("admin-view-operasional").style.display = (modul === "operasional") ? "block" : "none";
+  document.getElementById("admin-view-kpi").style.display = (modul === "kpi") ? "block" : "none";
+
+  if (modul === "kpi") {
+    renderLaporanKPI();
+  }
+}
+
+function pilihTahapScan(tahap) {
+  tahapScanAktif = tahap;
+  document.querySelectorAll(".btn-tahap-scan").forEach(btn => {
+    btn.style.background = "#f8fafc";
+    btn.style.color = "#1e293b";
+    btn.style.borderColor = "#cbd5e1";
+  });
+  const btnAktif = document.getElementById("btn-tahap-" + tahap);
+  if (btnAktif) {
+    btnAktif.style.background = "#007a5e";
+    btnAktif.style.color = "#ffffff";
+    btnAktif.style.borderColor = "#007a5e";
+  }
+
+  const boxSaran = document.getElementById("box-saran-mekanik");
+  boxSaran.style.display = (tahap === "selesai_mekanik") ? "block" : "none";
+  document.getElementById("hasil-scan-notifikasi").style.display = "none";
+}
+
+function mulaiKameraQR() {
+  if (typeof Html5Qrcode === "undefined") {
+    alert("Library kamera belum siap, silakan muat ulang halaman.");
+    return;
+  }
+  document.getElementById("btn-mulai-kamera").style.display = "none";
+  document.getElementById("btn-stop-kamera").style.display = "inline-block";
+
+  html5QrScannerObj = new Html5Qrcode("reader-qr-operasional");
+  html5QrScannerObj.start(
+    { facingMode: "environment" },
+    { fps: 10, qrbox: { width: 220, height: 220 } },
+    (decodedText) => {
+      if (!sedangProsesScan) {
+        hentikanKameraQR();
+        kirimDataScanOperasional(decodedText);
+      }
+    },
+    (errorMessage) => {}
+  ).catch(err => {
+    alert("Gagal membuka kamera: Pastikan izin kamera di browser diizinkan.");
+    hentikanKameraQR();
+  });
+}
+
+function hentikanKameraQR() {
+  try {
+    const btnMulai = document.getElementById("btn-mulai-kamera");
+    const btnStop = document.getElementById("btn-stop-kamera");
+    if (btnMulai) btnMulai.style.display = "inline-block";
+    if (btnStop) btnStop.style.display = "none";
+    if (html5QrScannerObj) {
+      html5QrScannerObj.stop().then(() => {
+        html5QrScannerObj.clear();
+        html5QrScannerObj = null;
+      }).catch(() => { html5QrScannerObj = null; });
+    }
+  } catch (e) {}
+}
+async function kirimDataScanOperasional(kodeInput) {
+  const kode = String(kodeInput || "").trim().toUpperCase();
+  const notifEl = document.getElementById("hasil-scan-notifikasi");
+  if (!kode) {
+    alert("Silakan scan QR Code atau masukkan ID Booking / Nomor Polisi.");
+    return;
+  }
+
+  if (tahapScanAktif === "selesai_mekanik") {
+    const yakin = confirm("⚠️ Apakah Anda yakin ingin menyelesaikan pekerjaan untuk kode/nopol: " + kode + "?");
+    if (!yakin) return;
+  }
+
+  sedangProsesScan = true;
+  notifEl.style.display = "block";
+  notifEl.style.background = "#f1f5f9";
+  notifEl.style.color = "#0f172a";
+  notifEl.innerHTML = "⏳ Memproses data <b>" + kode + "</b>...";
+
+  const saranText = (tahapScanAktif === "selesai_mekanik")
+    ? document.getElementById("input-saran-perbaikan").value.trim()
+    : "";
+
+  try {
+    const res = await fetch(SCRIPT_URL_BOOKING, {
+      method: "POST",
+      body: JSON.stringify({
+        action: "scan_operasional",
+        tahap: tahapScanAktif,
+        kode: kode,
+        saran: saranText
+      })
+    });
+    const json = await res.json();
+
+    if (json.status === "success") {
+      notifEl.style.background = "#ecfdf5";
+      notifEl.style.border = "1px solid #007a5e";
+      notifEl.style.color = "#065f46";
+      notifEl.innerHTML = `
+        <b>✅ ${json.message}</b><br>
+        Customer: <b>${json.detail.nama}</b> (${json.detail.nopol} - ${json.detail.type})<br>
+        Waktu Tercatat: <b>${json.detail.jam} WIB</b> (Papan Monitoring otomatis diperbarui)
+      `;
+      document.getElementById("input-manual-scan").value = "";
+      document.getElementById("input-saran-perbaikan").value = "";
+
+      const idx = rawAdminLeads.findIndex(item => item.id === json.detail.id);
+      if (idx !== -1) {
+        rawAdminLeads[idx].statusOp = json.detail.statusOp;
+        if (tahapScanAktif === "checkin_sa") rawAdminLeads[idx].jamCheckIn = json.detail.jam;
+        if (tahapScanAktif === "mulai_mekanik") rawAdminLeads[idx].jamMulaiMekanik = json.detail.jam;
+        if (tahapScanAktif === "selesai_mekanik") {
+          rawAdminLeads[idx].jamSelesaiMekanik = json.detail.jam;
+          if (saranText) rawAdminLeads[idx].saranPerbaikan = saranText;
+        }
+        if (tahapScanAktif === "checkout_security") rawAdminLeads[idx].jamCheckOut = json.detail.jam;
+      }
+    } else {
+      notifEl.style.background = "#fef2f2";
+      notifEl.style.border = "1px solid #ef4444";
+      notifEl.style.color = "#991b1b";
+      notifEl.innerHTML = "❌ <b>Gagal:</b> " + (json.message || "Terjadi kesalahan.");
+    }
+  } catch (err) {
+    notifEl.style.background = "#fef2f2";
+    notifEl.style.color = "#991b1b";
+    notifEl.innerHTML = "❌ Gagal terhubung ke server. Periksa koneksi internet.";
+  } finally {
+    sedangProsesScan = false;
+  }
+}
+
+    function renderLaporanKPI() {
+      const selectBulan = document.getElementById("filter-bulan-kpi");
+      const selectTanggal = document.getElementById("filter-tanggal-kpi");
+      const bulanTerpilihSaatIni = selectBulan ? selectBulan.value : "ALL";
+      const tanggalTerpilihSaatIni = selectTanggal ? selectTanggal.value : "ALL";
+
+      // 1. Isi dropdown bulan secara otomatis
+      const daftarBulanUnik = [...new Set(
+        rawAdminLeads
+          .map(item => String(item.tanggal || "").trim().slice(0, 7))
+          .filter(ym => /^\d{4}-\d{2}$/.test(ym))
+      )].sort().reverse();
+
+      const namaBulanID = {
+        "01": "Januari", "02": "Februari", "03": "Maret", "04": "April",
+        "05": "Mei", "06": "Juni", "07": "Juli", "08": "Agustus",
+        "09": "September", "10": "Oktober", "11": "November", "12": "Desember"
+      };
+
+      if (selectBulan) {
+        let opsiBulanHTML = '<option value="ALL">📅 Semua Bulan</option>';
+        daftarBulanUnik.forEach(ym => {
+          const [tahun, bln] = ym.split("-");
+          const label = `${namaBulanID[bln] || bln} ${tahun}`;
+          const selected = (ym === bulanTerpilihSaatIni) ? "selected" : "";
+          opsiBulanHTML += `<option value="${ym}" ${selected}>${label}</option>`;
+        });
+        selectBulan.innerHTML = opsiBulanHTML;
+      }
+
+      // 2. Filter data berdasarkan bulan terlebih dahulu
+      const dataByBulan = rawAdminLeads.filter(item => {
+        const tgl = String(item.tanggal || "").trim();
+        return bulanTerpilihSaatIni === "ALL" || tgl.startsWith(bulanTerpilihSaatIni);
+      });
+
+      // 3. Isi dropdown tanggal (per hari) sesuai bulan yang aktif
+      const daftarTanggalUnik = [...new Set(
+        dataByBulan
+          .map(item => String(item.tanggal || "").trim())
+          .filter(tgl => /^\d{4}-\d{2}-\d{2}$/.test(tgl))
+      )].sort().reverse();
+
+      if (selectTanggal) {
+        let opsiTglHTML = '<option value="ALL">📆 Semua Tanggal</option>';
+        daftarTanggalUnik.forEach(tgl => {
+          const [tahun, bln, hari] = tgl.split("-");
+          const labelTgl = `${hari} ${namaBulanID[bln] || bln} ${tahun}`;
+          const selected = (tgl === tanggalTerpilihSaatIni) ? "selected" : "";
+          opsiTglHTML += `<option value="${tgl}" ${selected}>${labelTgl}</option>`;
+        });
+        selectTanggal.innerHTML = opsiTglHTML;
+      }
+
+      // 4. Filter akhir berdasarkan tanggal yang dipilih
+      const tanggalAktif = selectTanggal ? selectTanggal.value : "ALL";
+      const dataTerfilter = dataByBulan.filter(item => {
+        const tgl = String(item.tanggal || "").trim();
+        return tanggalAktif === "ALL" || tgl === tanggalAktif;
+      });
+
+      // 5. Render tabel & hitung KPI
+      const tbody = document.getElementById("tbody-kpi-admin");
+      if (!tbody) return;
+      tbody.innerHTML = "";
+
+      let totalBooking = dataTerfilter.length;
+      let jumlahHadir = 0;
+      let totalMenit = 0;
+      let jumlahSelesaiLeadTime = 0;
+
+      dataTerfilter.forEach(item => {
+        const status = item.statusOp || "Booked";
+        if (status !== "Booked" && status !== "") {
+          jumlahHadir++;
+        }
+        if (item.leadTimeMenit && item.leadTimeMenit !== "-" && String(item.leadTimeMenit).includes("Menit")) {
+          const angkaMenit = parseInt(item.leadTimeMenit);
+          if (!isNaN(angkaMenit)) {
+            totalMenit += angkaMenit;
+            jumlahSelesaiLeadTime++;
+          }
+        }
+
+        const tr = document.createElement("tr");
+        tr.style.borderBottom = "1px solid #e2e8f0";
+        tr.innerHTML = `
+          <td style="padding: 10px;"><b>${item.tanggal}</b><br><span style="color:#007a5e;font-weight:700;">${item.nopol}</span></td>
+          <td style="padding: 10px;">${item.nama}<br><span style="color:#64748b;">${item.type}</span></td>
+          <td style="padding: 10px;"><span style="background:#f1f5f9;padding:4px 8px;border-radius:6px;font-weight:700;">${status}</span></td>
+          <td style="padding: 10px;">${item.jamCheckIn || "-"}</td>
+          <td style="padding: 10px;">${item.jamMulaiMekanik || "-"}</td>
+          <td style="padding: 10px;">${item.jamSelesaiMekanik || "-"}</td>
+          <td style="padding: 10px;">${item.jamCheckOut || "-"}</td>
+          <td style="padding: 10px; font-weight:700; color:#b45309;">${item.leadTimeMenit || "-"}</td>
+          <td style="padding: 10px; color:#334155;">${item.saranPerbaikan || "-"}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const persenHadir = totalBooking > 0 ? Math.round((jumlahHadir / totalBooking) * 100) : 0;
+      const rataLeadTime = jumlahSelesaiLeadTime > 0 ? Math.round(totalMenit / jumlahSelesaiLeadTime) : 0;
+
+      document.getElementById("kpi-total-booking").textContent = totalBooking + " Unit";
+      document.getElementById("kpi-show-up").textContent = persenHadir + "% (" + jumlahHadir + " Hadir)";
+      document.getElementById("kpi-avg-leadtime").textContent = rataLeadTime + " Menit";
+    }
+async function muatUlangDataKPI() {
+  const btnRefresh = document.querySelector('button[onclick="muatUlangDataKPI()"]');
+  const teksAsli = btnRefresh ? btnRefresh.innerHTML : "🔄 Refresh Data KPI";
+  if (btnRefresh) {
+    btnRefresh.disabled = true;
+    btnRefresh.textContent = "⏳ Memuat data...";
+  }
+
+  try {
+    const res = await fetch(GOOGLE_SCRIPT_URL + "?action=getMonitoring&t=" + Date.now());
+    const json = await res.json();
+    if (json && json.status === "ok" && Array.isArray(json.data)) {
+      rawAdminLeads = json.data;
+      renderLaporanKPI();
+    } else {
+      alert("Gagal memuat data terbaru dari Google Sheets.");
+    }
+  } catch (e) {
+    alert("Gagal terhubung ke Google Sheets. Periksa koneksi internet Anda.");
+  } finally {
+    if (btnRefresh) {
+      btnRefresh.disabled = false;
+      btnRefresh.innerHTML = teksAsli;
+    }
+  }
+}
 </script>
 </body>
 </html>
