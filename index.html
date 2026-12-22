@@ -2953,7 +2953,6 @@ async function muatFullMonitoringAdmin() {
     if (grid) grid.innerHTML = `<div style="grid-column: 1/-1; padding: 20px; background: #fee2e2; color: #991b1b; border-radius: 10px;">Gagal memuat data monitoring: ${err.message}</div>`;
   }
 }
-}
 function renderKartuMonitoringAdmin(list) {
   const grid = document.getElementById('admin-monitoring-grid');
   if (!grid) return;
