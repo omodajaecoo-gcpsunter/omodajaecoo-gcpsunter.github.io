@@ -2910,32 +2910,38 @@ window.kembaliKeHubAdmin = function() {
   }
 };
 
-// 4. Ambil data & tampilkan hanya yang SUDAH Check-In (belum Check-Out)
+// 4. Ambil data & tampilkan semua unit yang sudah Check-In hari ini (termasuk yang sudah OUT)
 async function muatFullMonitoringAdmin() {
   const grid = document.getElementById('admin-monitoring-grid');
   const now = new Date();
   const clockEl = document.getElementById('admin-mon-clock');
   if (clockEl) clockEl.innerText = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
 
+  // Format tanggal hari ini (YYYY-MM-DD) sesuai waktu lokal Jakarta
+  const yyyy = now.getFullYear();
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const dd = String(now.getDate()).padStart(2, '0');
+  const todayStr = `${yyyy}-${mm}-${dd}`;
+
   try {
     const res = await fetch(SCRIPT_URL_BOOKING + '?action=getAdminLeads&t=' + Date.now());
     const json = await res.json();
     const rows = Array.isArray(json) ? json : (json.data || json.leads || []);
 
-    const aktif = rows.filter(item => {
+    const hariIni = rows.filter(item => {
       const st = String(item.statusOp || item.status || '').trim().toUpperCase();
       const jamIn = String(item.jamCheckIn || '').trim();
-      const jamOut = String(item.jamCheckOut || '').trim();
+      const tglItem = String(item.tanggal || item.tglBooking || '').trim();
 
-      const sudahCheckIn = (jamIn !== '' && jamIn !== '-') || st.includes('CHECK-IN') || st.includes('WAITING') || st.includes('PROSES') || st.includes('MULAI') || st.includes('SELESAI') || st.includes('FINISH');
-      const sudahOut = (jamOut !== '' && jamOut !== '-') || st.includes('CHECK-OUT') || st.includes('OUT') || st.includes('KELUAR');
+      const sudahCheckIn = (jamIn !== '' && jamIn !== '-') || st.includes('CHECK-IN') || st.includes('WAITING') || st.includes('PROSES') || st.includes('MULAI') || st.includes('SELESAI') || st.includes('FINISH') || st.includes('CHECK-OUT') || st.includes('OUT');
+      const isHariIni = tglItem.includes(todayStr) || tglItem.includes(`${dd}/${mm}/${yyyy}`);
 
-      return sudahCheckIn && !sudahOut;
+      return sudahCheckIn && isHariIni;
     });
 
     const countEl = document.getElementById('admin-mon-count');
-    if (countEl) countEl.innerText = aktif.length + ' Unit Aktif';
-    renderKartuMonitoringAdmin(aktif);
+    if (countEl) countEl.innerText = hariIni.length + ' Unit Hari Ini';
+    renderKartuMonitoringAdmin(hariIni);
   } catch (err) {
     if (grid) grid.innerHTML = `<div style="grid-column: 1/-1; padding: 20px; background: #fee2e2; color: #991b1b; border-radius: 10px;">Gagal memuat data monitoring: ${err.message}</div>`;
   }
@@ -2949,8 +2955,8 @@ function renderKartuMonitoringAdmin(list) {
   if (list.length === 0) {
     grid.innerHTML = `
       <div style="grid-column: 1/-1; text-align: center; padding: 40px; background: #fff; border-radius: 12px; border: 1px dashed #cbd5e1; color: #64748b;">
-        <div style="font-weight: 700; color: #0f172a; margin-bottom: 6px;">Belum ada unit kendaraan yang sedang berada di bengkel saat ini.</div>
-        <div style="font-size: 12px;">Unit akan otomatis muncul di sini begitu Security melakukan <b>1. Check-In Kedatangan</b> (dan otomatis hilang setelah <b>4. Check-Out Keluar</b>).</div>
+        <div style="font-weight: 700; color: #0f172a; margin-bottom: 6px;">Belum ada unit kendaraan yang Check-In hari ini.</div>
+        <div style="font-size: 12px;">Unit akan otomatis muncul di sini mulai dari <b>1. Check-In Kedatangan</b> hingga <b>4. Check-Out Keluar</b>.</div>
       </div>`;
     return;
   }
@@ -2965,18 +2971,22 @@ function renderKartuMonitoringAdmin(list) {
   list.forEach(item => {
     const rawStatus = String(item.statusOp || item.status || 'Check-In (Menunggu Mekanik)').trim();
     const stUpper = rawStatus.toUpperCase();
+    const jamOut = String(item.jamCheckOut || '').trim();
 
     let posisi = 'WAITING';
-    if (stUpper.includes('PROSES') || stUpper.includes('MULAI') || stUpper.includes('PROGRESS')) {
-      posisi = 'IN PROGRESS';
+    if ((jamOut !== '' && jamOut !== '-') || stUpper.includes('CHECK-OUT') || stUpper.includes('OUT') || stUpper.includes('KELUAR')) {
+      posisi = 'OUT';
     } else if (stUpper.includes('SELESAI') || stUpper.includes('FINISH')) {
       posisi = 'FINISH';
+    } else if (stUpper.includes('PROSES') || stUpper.includes('MULAI') || stUpper.includes('PROGRESS')) {
+      posisi = 'IN PROGRESS';
     }
 
     const nama = item.nama || '-';
     const nopol = item.nopol || '-';
     const tipe = item.tipe || 'JAECOO';
-    const jamIn = item.jamCheckIn && item.jamCheckIn !== '-' ? ` • Check-In: ${item.jamCheckIn}` : '';
+    const jamIn = item.jamCheckIn && item.jamCheckIn !== '-' ? ` • Masuk: ${item.jamCheckIn}` : '';
+    const infoOut = jamOut && jamOut !== '-' ? ` • Keluar: ${jamOut}` : '';
 
     grid.innerHTML += `
       <div style="background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(15,23,42,0.05);">
@@ -3000,7 +3010,7 @@ function renderKartuMonitoringAdmin(list) {
           <div>
             <div style="background: #f59e0b; color: #0f172a; font-size: 10px; font-weight: 800; padding: 6px;">WAITING</div>
             <div style="background: #fee2e2; height: 70px; display: flex; align-items: center; justify-content: center; border-right: 1px solid #e2e8f0;">${posisi === 'WAITING' ? badgeMobil : ''}</div>
-                      </div>
+          </div>
           <div>
             <div style="background: #fde047; color: #0f172a; font-size: 10px; font-weight: 800; padding: 6px;">IN PROGRESS</div>
             <div style="background: #fef9c3; height: 70px; display: flex; align-items: center; justify-content: center; border-right: 1px solid #e2e8f0;">${posisi === 'IN PROGRESS' ? badgeMobil : ''}</div>
@@ -3011,12 +3021,12 @@ function renderKartuMonitoringAdmin(list) {
           </div>
           <div>
             <div style="background: #cbd5e1; color: #0f172a; font-size: 10px; font-weight: 800; padding: 6px;">OUT</div>
-            <div style="background: #f1f5f9; height: 70px; display: flex; align-items: center; justify-content: center;"></div>
+            <div style="background: #f1f5f9; height: 70px; display: flex; align-items: center; justify-content: center;">${posisi === 'OUT' ? badgeMobil : ''}</div>
           </div>
         </div>
 
         <div style="padding: 9px 18px; background: #fff; border-top: 1px solid #e2e8f0; font-size: 12px; color: #475569;">
-          Status saat ini: <strong style="color: #0f172a;">${rawStatus}</strong><span style="color: #64748b;">${jamIn}</span>
+          Status saat ini: <strong style="color: #0f172a;">${rawStatus}</strong><span style="color: #64748b;">${jamIn}${infoOut}</span>
         </div>
       </div>
     `;
