@@ -1762,7 +1762,7 @@
       <button type="button" onclick="tutupDashboardAdmin()" style="background: #ef4444; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer;">Keluar Portal</button>
     </div>
 
-  <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;">
       <div onclick="bukaModulAdmin('booking')" style="background: #ffffff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 24px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.04);">
         <div style="font-size: 32px; margin-bottom: 10px;">📋</div>
         <h3 style="margin: 0 0 6px 0; color: #0f172a; font-size: 18px;">1. Data Booking Service</h3>
@@ -1780,10 +1780,6 @@
         <h3 style="margin: 0 0 6px 0; color: #0f172a; font-size: 18px;">3. Laporan KPI &amp; Lead Time</h3>
         <p style="margin: 0; color: #64748b; font-size: 13px; line-height: 1.5;">Pantau persentase kehadiran booking (Show-Up Rate), durasi pengerjaan mekanik, dan saran servis.</p>
       </div>
-        <div onclick="bukaModulAdmin('monitoring')" style="background: #ffffff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 24px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.04);">
-      <div style="font-size: 32px; margin-bottom: 10px;">🖥️</div>
-      <h3 style="margin: 0 0 6px 0; color: #0f172a; font-size: 18px;">4. Monitoring</h3>
-      <p style="margin: 0; color: #64748b; font-size: 13px; line-height: 1.5;">Pantau seluruh unit kendaraan yang sudah Check-In secara otomatis dan real-time.</p>
     </div>
   </div>
 
@@ -1946,33 +1942,6 @@
       </table>
     </div>
   </div>
-  <!-- 5. MODUL FULL MONITORING BOARD -->
-<div id="admin-view-monitoring" style="display: none; max-width: 1200px; margin: 10px auto;">
-  <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-    <button type="button" onclick="kembaliKeHubAdmin()" style="background: #334155; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer;">← Kembali ke Menu</button>
-    <div style="display: flex; align-items: center; gap: 10px;">
-      <span id="admin-mon-clock" style="font-weight: 800; font-size: 14px; color: #0f172a; background: #e2e8f0; padding: 8px 14px; border-radius: 8px;"></span>
-      <button type="button" onclick="muatFullMonitoringAdmin()" style="background: #0d9488; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer;">↻ Refresh</button>
-    </div>
-  </div>
-
-  <div style="background: #0f172a; color: #ffffff; padding: 16px 24px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
-    <div style="display: flex; align-items: center; gap: 14px;">
-      <span style="font-weight: 800; font-size: 20px; letter-spacing: 2px;">JAECOO</span>
-      <span style="border-left: 1px solid #475569; padding-left: 14px; font-size: 12px; color: #cbd5e1; line-height: 1.3;">
-        SUNTER WORKSHOP<br><strong style="color: #fff;">LIVE MONITORING BOARD (ADMIN)</strong>
-      </span>
-    </div>
-    <div id="admin-mon-count" style="font-size: 12px; font-weight: 700; background: #1e293b; padding: 6px 12px; border-radius: 6px; color: #38bdf8;">
-      0 Unit Aktif
-    </div>
-  </div>
-
-  <!-- Grid Kartu Mobil Otomatis -->
-  <div id="admin-monitoring-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 18px;">
-    <div style="grid-column: 1/-1; text-align: center; padding: 30px; background: #fff; border-radius: 12px; color: #64748b;">Memuat data kendaraan...</div>
-  </div>
-</div>
 </div>
 
 <script>
@@ -2850,144 +2819,6 @@ document.addEventListener("DOMContentLoaded", () => {
     notifObserver.observe(notifScan, { childList: true, subtree: true, attributes: true, attributeFilter: ["style"] });
   }
 });
- // ============================================================
-// MODUL 4: FULL MONITORING BOARD (ADMIN)
-// ============================================================
-let timerMonitoringAdmin = null;
-
-const _origBukaModulAdmin = window.bukaModulAdmin;
-window.bukaModulAdmin = function(modul) {
-  const elMon = document.getElementById('admin-view-monitoring');
-  if (elMon) elMon.style.display = 'none';
-  if (timerMonitoringAdmin) clearInterval(timerMonitoringAdmin);
-
-  if (modul === 'monitoring') {
-    document.querySelectorAll('[id^="admin-view-"], #admin-hub-menu').forEach(el => {
-      el.style.display = 'none';
-    });
-
-    if (elMon) elMon.style.display = 'block';
-    muatFullMonitoringAdmin();
-    timerMonitoringAdmin = setInterval(muatFullMonitoringAdmin, 15000);
-  } else if (typeof _origBukaModulAdmin === 'function') {
-    _origBukaModulAdmin(modul);
-  }
-};
-
-const _origKembaliKeHubAdmin = window.kembaliKeHubAdmin;
-window.kembaliKeHubAdmin = function() {
-  if (timerMonitoringAdmin) clearInterval(timerMonitoringAdmin);
-  const elMon = document.getElementById('admin-view-monitoring');
-  if (elMon) elMon.style.display = 'none';
-  if (typeof _origKembaliKeHubAdmin === 'function') {
-    _origKembaliKeHubAdmin();
-  }
-};
-
-async function muatFullMonitoringAdmin() {
-  const grid = document.getElementById('admin-monitoring-grid');
-  const now = new Date();
-  document.getElementById('admin-mon-clock').innerText = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
-
-  try {
-    const res = await fetch(SCRIPT_URL_BOOKING + '?action=getMonitoring&t=' + Date.now());
-    const json = await res.json();
-    const rows = json.data || json || [];
-
-    // Filter menggunakan nama properti asli Anda: item.statusOp & item.jamCheckIn
-    const aktif = rows.filter(item => {
-      const st = String(item.statusOp || item.status || '').trim().toUpperCase();
-      const jamIn = String(item.jamCheckIn || '').trim();
-      
-      const sudahCheckIn = (jamIn !== '' && jamIn !== '-') || st.includes('CHECK-IN') || st.includes('WAITING') || st.includes('PROSES') || st.includes('MULAI') || st.includes('SELESAI') || st.includes('FINISH');
-      const sudahOut = st.includes('CHECK-OUT') || st.includes('OUT') || st.includes('KELUAR');
-      
-      return sudahCheckIn && !sudahOut;
-    });
-
-    document.getElementById('admin-mon-count').innerText = aktif.length + ' Unit Aktif';
-    renderKartuMonitoringAdmin(aktif);
-  } catch (err) {
-    grid.innerHTML = `<div style="grid-column: 1/-1; padding: 20px; background: #fee2e2; color: #991b1b; border-radius: 10px;">Gagal memuat data monitoring: ${err.message}</div>`;
-  }
-}
-
-function renderKartuMonitoringAdmin(list) {
-  const grid = document.getElementById('admin-monitoring-grid');
-  grid.innerHTML = '';
-
-  if (list.length === 0) {
-    grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 40px; background: #fff; border-radius: 12px; border: 1px dashed #cbd5e1; color: #64748b;">Tidak ada unit kendaraan yang sedang Check-In di bengkel saat ini.</div>`;
-    return;
-  }
-
-  const badgeMobil = `
-    <div style="text-align: center;">
-      <div style="font-size: 24px; line-height: 1;">🚙</div>
-      <div style="font-size: 9px; font-weight: 800; color: #0f172a; margin-top: 4px;">POSISI SAAT INI</div>
-    </div>
-  `;
-
-  list.forEach(item => {
-    const rawStatus = String(item.statusOp || item.status || 'Check-In (Menunggu Mekanik)').trim();
-    const stUpper = rawStatus.toUpperCase();
-    
-    let posisi = 'WAITING';
-    if (stUpper.includes('PROSES') || stUpper.includes('MULAI') || stUpper.includes('PROGRESS')) {
-      posisi = 'IN PROGRESS';
-    } else if (stUpper.includes('SELESAI') || stUpper.includes('FINISH')) {
-      posisi = 'FINISH';
-    }
-
-    const nama = item.nama || '-';
-    const nopol = item.nopol || '-';
-    const tipe = item.tipe || 'JAECOO';
-    const jamIn = item.jamCheckIn && item.jamCheckIn !== '-' ? ` • Check-In: ${item.jamCheckIn}` : '';
-
-    grid.innerHTML += `
-      <div style="background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(15,23,42,0.05);">
-        <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 18px;">
-          <div>
-            <div style="font-size: 10px; font-weight: 700; color: #64748b;">NAMA CUSTOMER</div>
-            <div style="font-size: 15px; font-weight: 800; color: #0f172a; margin-top: 2px;">${nama}</div>
-          </div>
-          <div style="text-align: right;">
-            <div style="font-size: 10px; font-weight: 700; color: #64748b;">PLAT NOMOR & TIPE</div>
-            <div style="display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 3px;">
-              <span style="font-size: 14px; font-weight: 800; color: #0f172a;">${nopol}</span>
-              <span style="background: #0f172a; color: #fff; font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 4px;">${tipe}</span>
-            </div>
-          </div>
-        </div>
-
-        <div style="background: #0f172a; color: #fff; text-align: center; font-size: 11px; font-weight: 700; padding: 5px; letter-spacing: 1px;">STATUS KENDARAAN</div>
-
-        <div style="display: grid; grid-template-columns: repeat(4, 1fr); text-align: center;">
-          <div>
-            <div style="background: #f59e0b; color: #0f172a; font-size: 10px; font-weight: 800; padding: 6px;">WAITING</div>
-            <div style="background: #fee2e2; height: 70px; display: flex; align-items: center; justify-content: center; border-right: 1px solid #e2e8f0;">${posisi === 'WAITING' ? badgeMobil : ''}</div>
-          </div>
-          <div>
-            <div style="background: #fde047; color: #0f172a; font-size: 10px; font-weight: 800; padding: 6px;">IN PROGRESS</div>
-            <div style="background: #fef9c3; height: 70px; display: flex; align-items: center; justify-content: center; border-right: 1px solid #e2e8f0;">${posisi === 'IN PROGRESS' ? badgeMobil : ''}</div>
-          </div>
-          <div>
-            <div style="background: #bef264; color: #0f172a; font-size: 10px; font-weight: 800; padding: 6px;">FINISH</div>
-            <div style="background: #ecfccb; height: 70px; display: flex; align-items: center; justify-content: center; border-right: 1px solid #e2e8f0;">${posisi === 'FINISH' ? badgeMobil : ''}</div>
-          </div>
-          <div>
-            <div style="background: #cbd5e1; color: #0f172a; font-size: 10px; font-weight: 800; padding: 6px;">OUT</div>
-            <div style="background: #f1f5f9; height: 70px; display: flex; align-items: center; justify-content: center;"></div>
-          </div>
-        </div>
-
-        <div style="padding: 9px 18px; background: #fff; border-top: 1px solid #e2e8f0; font-size: 12px; color: #475569;">
-          Status saat ini: <strong style="color: #0f172a;">${rawStatus}</strong><span style="color: #64748b;">${jamIn}</span>
-        </div>
-      </div>
-    `;
-  });
-}
 </script>
 </body>
 </html>
