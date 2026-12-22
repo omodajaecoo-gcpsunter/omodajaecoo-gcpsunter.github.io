@@ -2862,10 +2862,10 @@ window.bukaModulAdmin = function(modul) {
   if (timerMonitoringAdmin) clearInterval(timerMonitoringAdmin);
 
   if (modul === 'monitoring') {
-    document.querySelectorAll('[id^="admin-view-"], #admin-hub-menu').forEach(el => {
-      el.style.display = 'none';
+       ['admin-hub-menu', 'admin-view-booking', 'admin-view-operasional', 'admin-view-kpi'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = 'none';
     });
-
     if (elMon) elMon.style.display = 'block';
     muatFullMonitoringAdmin();
     timerMonitoringAdmin = setInterval(muatFullMonitoringAdmin, 15000);
