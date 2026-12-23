@@ -3051,6 +3051,96 @@ function renderKartuMonitoringAdmin(list) {
     `;
   });
 }
+  // ============================================================
+// VALIDASI CHECK-IN OPERASIONAL (HANYA BOOKING / WALK-IN HARI INI)
+// ============================================================
+(function() {
+  const _origKirimScan = window.kirimDataScanOperasional;
+  if (typeof _origKirimScan !== 'function') return;
+
+  window.kirimDataScanOperasional = async function(kodeInput) {
+    const kodeBersih = String(kodeInput || '').trim();
+    if (!kodeBersih) return _origKirimScan(kodeInput);
+
+    // Cek apakah tahap yang sedang aktif adalah "1. Security: Check-In Kedatangan"
+    const btnCheckIn = document.getElementById('btn-tahap-checkin_sa');
+    const isCheckInStage = btnCheckIn && (
+      btnCheckIn.style.background.includes('007a5e') || 
+      btnCheckIn.style.backgroundColor.includes('0, 122, 94') ||
+      (typeof tahapScanAktif !== 'undefined' && tahapScanAktif === 'checkin_sa')
+    );
+
+    // Jika bukan tahap Check-In (Mekanik Mulai/Selesai atau Security Check-Out), langsung lanjutkan
+    if (!isCheckInStage) {
+      return _origKirimScan(kodeInput);
+    }
+
+    const notifEl = document.getElementById('hasil-scan-notifikasi');
+    if (notifEl) {
+      notifEl.style.display = 'block';
+      notifEl.style.background = '#f8fafc';
+      notifEl.style.border = '1px solid #cbd5e1';
+      notifEl.style.color = '#334155';
+      notifEl.innerHTML = '⏳ Memeriksa jadwal Booking / Walk-In hari ini...';
+    }
+
+    try {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const dNoZero = String(now.getDate());
+      const strIndo = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+
+      const res = await fetch(SCRIPT_URL_BOOKING + '?action=getAdminLeads&t=' + Date.now());
+      const json = await res.json();
+      const rows = Array.isArray(json) ? json : (json.data || json.leads || []);
+
+      const normCari = kodeBersih.replace(/\s+/g, '').toUpperCase();
+
+      // Cari kecocokan Nopol atau ID Booking pada TANGGAL HARI INI
+      const cocokHariIni = rows.find(item => {
+        const normNopol = String(item.nopol || '').replace(/\s+/g, '').toUpperCase();
+        const normId = String(item.id || item.idBooking || item.bookingId || '').replace(/\s+/g, '').toUpperCase();
+        const cocokKode = (normNopol !== '' && normNopol === normCari) || (normId !== '' && normId === normCari);
+        if (!cocokKode) return false;
+
+        // Cek tanggal hari ini (mendukung Booking maupun Walk-In hari ini)
+        const semuaTgl = `${item.tanggal || ''} ${item.tglBooking || ''} ${item.tanggalBooking || ''} ${item.tgl || ''} ${item.waktu || ''}`;
+        let tglLokal = semuaTgl;
+        const isoMatch = semuaTgl.match(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/);
+        if (isoMatch) {
+          const dObj = new Date(isoMatch[0] + 'Z');
+          if (!isNaN(dObj)) {
+            tglLokal += ' ' + dObj.toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'long', year: 'numeric' });
+          }
+        }
+
+        return tglLokal.includes(`${yyyy}-${mm}-${dd}`) ||
+               tglLokal.includes(`${dd}/${mm}/${yyyy}`) ||
+               tglLokal.includes(`${dNoZero}/${mm}/${yyyy}`) ||
+               tglLokal.includes(strIndo);
+      });
+
+      if (!cocokHariIni) {
+        if (notifEl) {
+          notifEl.style.display = 'block';
+          notifEl.style.background = '#fef2f2';
+          notifEl.style.border = '1px solid #fecaca';
+          notifEl.style.color = '#991b1b';
+          notifEl.innerHTML = `⚠️ <strong>Akses Check-In Ditolak:</strong> Nopol / ID <strong>${kodeBersih.toUpperCase()}</strong> tidak ada dalam antrian Booking / Walk-In untuk tanggal hari ini (${strIndo}).<br><span style="font-size: 12px;">Silakan daftarkan unit di menu <b>1. Data Booking Service (Walk-In)</b> terlebih dahulu jika unit baru datang.</span>`;
+        }
+        return; // Blokir proses Check-In
+      }
+
+      // Lolos validasi hari ini -> lanjutkan proses Check-In asli
+      return _origKirimScan(kodeInput);
+    } catch (err) {
+      // Jika jaringan terganggu saat cek, tetap izinkan proses asli berjalan
+      return _origKirimScan(kodeInput);
+    }
+  };
+})();
 </script>
 </body>
 </html>
