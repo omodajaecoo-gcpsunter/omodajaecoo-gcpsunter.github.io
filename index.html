@@ -3221,8 +3221,7 @@ function renderKartuMonitoringAdmin(list) {
       if (elTgl) elTgl.textContent = `${tgl} ${bln} ${thn}`;
       if (elJam) elJam.textContent = `${hh}:${mm}:${ss} WIB`;
     }
-
-    updateClockOp();
+      updateClockOp();
     setInterval(updateClockOp, 1000);
   }
 
@@ -3231,6 +3230,71 @@ function renderKartuMonitoringAdmin(list) {
   } else {
     pasangJamOperasional();
   }
+})();
+// ============================================================
+// RESPONSIVE GRID MONITORING: 3 KOLOM DI PC & FULL FIT DI HP
+// ============================================================
+(function() {
+  if (document.getElementById('style-responsive-monitoring')) return;
+  const st = document.createElement('style');
+  st.id = 'style-responsive-monitoring';
+  st.textContent = `
+    #admin-view-monitoring {
+      max-width: 1400px !important;
+      padding: 0 8px;
+      box-sizing: border-box;
+    }
+    /* Desktop / PC: 3 kolom sejajar & lebih ringkas */
+    #admin-monitoring-grid {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 14px !important;
+    }
+    /* Tablet: 2 kolom */
+    @media (max-width: 1100px) {
+      #admin-monitoring-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+    }
+    /* HP: 1 kolom pas layar tanpa geser kanan-kiri */
+    @media (max-width: 680px) {
+      #admin-monitoring-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+      }
+      #admin-monitoring-grid > div {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+      }
+      #admin-monitoring-grid > div > div:first-child {
+        padding: 10px 12px !important;
+        gap: 8px !important;
+      }
+      #admin-monitoring-grid > div > div:first-child > div:first-child > div:last-child {
+        font-size: 13px !important;
+      }
+      #admin-monitoring-grid > div > div:first-child > div:last-child span:first-child {
+        font-size: 12px !important;
+      }
+      #admin-monitoring-grid > div > div:first-child > div:last-child span:last-child {
+        font-size: 9px !important;
+        padding: 2px 5px !important;
+      }
+      #admin-monitoring-grid > div > div:nth-child(3) > div > div:first-child {
+        font-size: 8.5px !important;
+        padding: 5px 2px !important;
+      }
+      #admin-monitoring-grid > div > div:nth-child(3) > div > div:last-child {
+        height: 58px !important;
+      }
+      #admin-monitoring-grid > div > div:last-child {
+        padding: 8px 12px !important;
+        font-size: 11px !important;
+      }
+    }
+  `;
+  document.head.appendChild(st);
 })();
 </script>
 </body>
