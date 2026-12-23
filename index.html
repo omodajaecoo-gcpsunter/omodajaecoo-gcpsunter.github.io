@@ -2917,18 +2917,12 @@ async function muatFullMonitoringAdmin() {
   const clockEl = document.getElementById('admin-mon-clock');
   if (clockEl) clockEl.innerText = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
 
-  // Siapkan semua kemungkinan format tanggal hari ini (ISO, Slash, maupun Nama Bulan Indonesia)
-  const bulanIndo = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+  // Gunakan format tanggal lokal yang sama persis dengan muatLogCheckpointHariIni()
+  const strHariIni = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }); // "23 Desember 2026"
   const yyyy = now.getFullYear();
   const mm = String(now.getMonth() + 1).padStart(2, '0');
   const dd = String(now.getDate()).padStart(2, '0');
   const dNoZero = String(now.getDate());
-  const namaBulan = bulanIndo[now.getMonth()];
-
-  const fmtISO = `${yyyy}-${mm}-${dd}`;               // 2026-12-22
-  const fmtSlash = `${dd}/${mm}/${yyyy}`;             // 22/12/2026
-  const fmtIndo = `${dNoZero} ${namaBulan} ${yyyy}`;  // 22 Desember 2026
-  const fmtIndoPad = `${dd} ${namaBulan} ${yyyy}`;    // 22 Desember 2026
 
   try {
     const res = await fetch(SCRIPT_URL_BOOKING + '?action=getAdminLeads&t=' + Date.now());
@@ -2938,10 +2932,25 @@ async function muatFullMonitoringAdmin() {
     const hariIni = rows.filter(item => {
       const st = String(item.statusOp || item.status || '').trim().toUpperCase();
       const jamIn = String(item.jamCheckIn || '').trim();
-      const tglItem = String(item.tanggal || item.tglBooking || item.waktu || '').trim();
+      
+      // Gabungkan seluruh isi teks tanggal pada objek item agar tidak meleset nama propertinya
+      const semuaTgl = `${item.tanggal || ''} ${item.tglBooking || ''} ${item.tanggalBooking || ''} ${item.tgl || ''} ${item.waktu || ''} ${item.createdAt || ''}`;
+      
+      // Jika mengandung Date ISO dari Google Sheets (misal 2026-12-23T...), konversi ke waktu Jakarta
+      let tglLokalItem = semuaTgl;
+      const isoMatch = semuaTgl.match(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/);
+      if (isoMatch) {
+        const dObj = new Date(isoMatch[0] + 'Z');
+        if (!isNaN(dObj)) {
+          tglLokalItem += ' ' + dObj.toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'long', year: 'numeric' });
+        }
+      }
 
       const sudahCheckIn = (jamIn !== '' && jamIn !== '-') || st.includes('CHECK-IN') || st.includes('WAITING') || st.includes('PROSES') || st.includes('MULAI') || st.includes('SELESAI') || st.includes('FINISH') || st.includes('CHECK-OUT') || st.includes('OUT');
-      const isHariIni = tglItem.includes(fmtISO) || tglItem.includes(fmtSlash) || tglItem.includes(fmtIndo) || tglItem.includes(fmtIndoPad);
+      const isHariIni = tglLokalItem.includes(strHariIni) || 
+                        tglLokalItem.includes(`${yyyy}-${mm}-${dd}`) || 
+                        tglLokalItem.includes(`${dd}/${mm}/${yyyy}`) ||
+                        tglLokalItem.includes(`${dNoZero}/${mm}/${yyyy}`);
 
       return sudahCheckIn && isHariIni;
     });
