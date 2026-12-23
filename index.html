@@ -2910,23 +2910,38 @@ window.kembaliKeHubAdmin = function() {
   }
 };
 
-// 4. Ambil data langsung dari getMonitoring (sudah otomatis data hari ini)
+// 4. Ambil data langsung dari getMonitoring & saring HANYA yang Check-In HARI INI
 async function muatFullMonitoringAdmin() {
   const grid = document.getElementById('admin-monitoring-grid');
   const now = new Date();
   const clockEl = document.getElementById('admin-mon-clock');
   if (clockEl) clockEl.innerText = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
 
+  // Format tanggal hari ini (2026-12-23, 23/12/2026, dan 23 Desember 2026)
+  const yyyy = now.getFullYear();
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const dd = String(now.getDate()).padStart(2, '0');
+  const strIndo = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+
   try {
     const res = await fetch(SCRIPT_URL_BOOKING + '?action=getMonitoring&t=' + Date.now());
     const json = await res.json();
     const rows = Array.isArray(json) ? json : (json.data || []);
 
-    // Saring hanya unit yang sudah Check-In
     const hariIni = rows.filter(item => {
       const st = String(item.status || item.statusOp || '').trim().toUpperCase();
       const jamIn = String(item.jamCheckIn || '').trim();
-      return (jamIn !== '' && jamIn !== '-') || (st !== '' && st !== '-' && !st.includes('BOOKING'));
+      const tgl = String(item.tanggal || item.tglBooking || item.tanggalBooking || item.tgl || '').trim();
+
+      // 1. Wajib sudah Check-In (jamCheckIn terisi dan bukan "Booked")
+      const sudahCheckIn = jamIn !== '' && jamIn !== '-' && !st.includes('BOOKED');
+      
+      // 2. Wajib tanggal hari ini
+      const isHariIni = tgl.includes(`${yyyy}-${mm}-${dd}`) || 
+                        tgl.includes(`${dd}/${mm}/${yyyy}`) || 
+                        tgl.includes(strIndo);
+
+      return sudahCheckIn && isHariIni;
     });
 
     const countEl = document.getElementById('admin-mon-count');
@@ -2936,7 +2951,6 @@ async function muatFullMonitoringAdmin() {
     if (grid) grid.innerHTML = `<div style="grid-column: 1/-1; padding: 20px; background: #fee2e2; color: #991b1b; border-radius: 10px;">Gagal memuat data monitoring: ${err.message}</div>`;
   }
 }
-
 function renderKartuMonitoringAdmin(list) {
   const grid = document.getElementById('admin-monitoring-grid');
   if (!grid) return;
