@@ -2913,6 +2913,15 @@ window.kembaliKeHubAdmin = function() {
 // 4. Ambil data langsung dari getMonitoring & saring HANYA yang Check-In HARI INI
 async function muatFullMonitoringAdmin() {
   const grid = document.getElementById('admin-monitoring-grid');
+  const btnRefresh = document.querySelector('#admin-view-monitoring button[onclick*="muatFullMonitoringAdmin"]');
+  
+  // Beri tanda visual saat tombol Refresh diklik
+  if (btnRefresh) {
+    btnRefresh.disabled = true;
+    btnRefresh.innerText = '⏳ Memuat...';
+    btnRefresh.style.opacity = '0.7';
+  }
+
   const now = new Date();
   const clockEl = document.getElementById('admin-mon-clock');
   if (clockEl) clockEl.innerText = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
@@ -2933,10 +2942,7 @@ async function muatFullMonitoringAdmin() {
       const jamIn = String(item.jamCheckIn || '').trim();
       const tgl = String(item.tanggal || item.tglBooking || item.tanggalBooking || item.tgl || '').trim();
 
-      // 1. Wajib sudah Check-In (jamCheckIn terisi dan bukan "Booked")
       const sudahCheckIn = jamIn !== '' && jamIn !== '-' && !st.includes('BOOKED');
-      
-      // 2. Wajib tanggal hari ini
       const isHariIni = tgl.includes(`${yyyy}-${mm}-${dd}`) || 
                         tgl.includes(`${dd}/${mm}/${yyyy}`) || 
                         tgl.includes(strIndo);
@@ -2949,6 +2955,13 @@ async function muatFullMonitoringAdmin() {
     renderKartuMonitoringAdmin(hariIni);
   } catch (err) {
     if (grid) grid.innerHTML = `<div style="grid-column: 1/-1; padding: 20px; background: #fee2e2; color: #991b1b; border-radius: 10px;">Gagal memuat data monitoring: ${err.message}</div>`;
+  } finally {
+    // Kembalikan tampilan tombol Refresh setelah selesai
+    if (btnRefresh) {
+      btnRefresh.disabled = false;
+      btnRefresh.innerText = '↻ Refresh';
+      btnRefresh.style.opacity = '1';
+    }
   }
 }
 function renderKartuMonitoringAdmin(list) {
