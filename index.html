@@ -3141,6 +3141,97 @@ function renderKartuMonitoringAdmin(list) {
     }
   };
 })();
+  // ============================================================
+// WIDGET JAM & TANGGAL LIVE DI HEADER OPERASIONAL REAL-TIME
+// ============================================================
+(function() {
+  function pasangJamOperasional() {
+    const viewOp = document.getElementById('admin-view-operasional');
+    if (!viewOp || document.getElementById('widget-jam-operasional')) return;
+
+    // Cari bar header paling atas di dalam admin-view-operasional
+    const topBar = viewOp.firstElementChild;
+    if (!topBar) return;
+
+    topBar.style.flexWrap = 'wrap';
+    topBar.style.gap = '10px';
+
+    // Buat widget persis seperti desain gambar kedua
+    const widget = document.createElement('div');
+    widget.id = 'widget-jam-operasional';
+    widget.style.cssText = `
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 8px 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    `;
+
+    widget.innerHTML = `
+      <div style="width: 36px; height: 36px; background: #0b1120; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polyline points="12 7 12 12 15 14"></polyline>
+        </svg>
+      </div>
+      <div style="line-height: 1.3;">
+        <div style="font-size: 13px; font-weight: 700; color: #0f172a;">
+          <span id="op-live-hari" style="color: #4f46e5;">Rabu</span>, <span id="op-live-tanggal">23 Desember 2026</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px; margin-top: 2px;">
+          <span style="width: 8px; height: 8px; background: #10b981; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 2px #d1fae5;"></span>
+          <span id="op-live-jam" style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; font-weight: 700; color: #1e293b; letter-spacing: 0.5px;">00:00:00 WIB</span>
+        </div>
+      </div>
+    `;
+
+    // Sisipkan tepat di tengah (setelah tombol "← Kembali ke Menu Utama")
+    if (topBar.children.length >= 2) {
+      topBar.insertBefore(widget, topBar.children[1]);
+    } else {
+      topBar.appendChild(widget);
+    }
+
+    // Fungsi update waktu real-time setiap 1 detik
+    const namaHari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    const namaBulan = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+    function updateClockOp() {
+      const now = new Date();
+      // Konversi akurat ke zona waktu WIB (Asia/Jakarta)
+      const wib = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Jakarta' }));
+
+      const hari = namaHari[wib.getDay()];
+      const tgl = wib.getDate();
+      const bln = namaBulan[wib.getMonth()];
+      const thn = wib.getFullYear();
+
+      const hh = String(wib.getHours()).padStart(2, '0');
+      const mm = String(wib.getMinutes()).padStart(2, '0');
+      const ss = String(wib.getSeconds()).padStart(2, '0');
+
+      const elHari = document.getElementById('op-live-hari');
+      const elTgl = document.getElementById('op-live-tanggal');
+      const elJam = document.getElementById('op-live-jam');
+
+      if (elHari) elHari.textContent = hari;
+      if (elTgl) elTgl.textContent = `${tgl} ${bln} ${thn}`;
+      if (elJam) elJam.textContent = `${hh}:${mm}:${ss} WIB`;
+    }
+
+    updateClockOp();
+    setInterval(updateClockOp, 1000);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', pasangJamOperasional);
+  } else {
+    pasangJamOperasional();
+  }
+})();
 </script>
 </body>
 </html>
