@@ -3365,19 +3365,23 @@ function renderKartuMonitoringAdmin(list) {
   `;
   document.head.appendChild(st);
 })();
-  // AUTO-PILIH TANGGAL HARI INI SAAT BUKA LAPORAN KPI
+// AUTO-PILIH TANGGAL HARI INI SAAT BUKA LAPORAN KPI & DATA BOOKING
 (function() {
   const _buka = window.bukaModulAdmin;
   window.bukaModulAdmin = function(modul) {
     if (typeof _buka === 'function') _buka(modul);
-    if (modul !== 'kpi') return;
     const tgl = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' }); // "2026-12-24"
     const indo = new Date().toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'long', year: 'numeric' });
     [400, 1500].forEach(ms => setTimeout(() => {
-      document.querySelectorAll('#admin-view-kpi select').forEach(s => {
-        const o = [...s.options].find(x => x.value === tgl || x.text.includes(indo));
-        if (o && s.value !== o.value) { s.value = o.value; s.dispatchEvent(new Event('change')); }
-      });
+      if (modul === 'kpi') {
+        document.querySelectorAll('#admin-view-kpi select').forEach(s => {
+          const o = [...s.options].find(x => x.value === tgl || x.text.includes(indo));
+          if (o && s.value !== o.value) { s.value = o.value; s.dispatchEvent(new Event('change')); }
+        });
+      } else if (modul === 'booking') {
+        const inp = document.querySelector('#admin-view-booking input[type="date"]');
+        if (inp && inp.value !== tgl) { inp.value = tgl; inp.dispatchEvent(new Event('change')); }
+      }
     }, ms));
   };
 })();
