@@ -3062,19 +3062,19 @@ function renderKartuMonitoringAdmin(list) {
     const kodeBersih = String(kodeInput || '').trim();
     if (!kodeBersih) return _origKirimScan(kodeInput);
 
-    // Deteksi tahap mana yang sedang aktif dipilih user
-    const cekAktif = (idBtn, namaTahap) => {
-      const btn = document.getElementById(idBtn);
-      const byColor = btn && (btn.style.background.includes('007a5e') || btn.style.backgroundColor.includes('0, 122, 94'));
-      const byVar = (typeof tahapScanAktif !== 'undefined' && tahapScanAktif === namaTahap);
-      return byColor || byVar;
-    };
-
+     // Deteksi tahap aktif langsung dari tombol berwarna hijau (#007a5e / rgb(0, 122, 94))
     let tahap = 'checkin_sa';
-    if (cekAktif('btn-tahap-mulai_mekanik', 'mulai_mekanik') || cekAktif('btn-tahap-mulai', 'mulai')) tahap = 'mulai';
-    else if (cekAktif('btn-tahap-selesai_mekanik', 'selesai_mekanik') || cekAktif('btn-tahap-selesai', 'selesai')) tahap = 'selesai';
-    else if (cekAktif('btn-tahap-checkout_sa', 'checkout_sa') || cekAktif('btn-tahap-checkout', 'checkout')) tahap = 'checkout';
-
+    const semuaBtnTahap = document.querySelectorAll('#admin-view-operasional button');
+    semuaBtnTahap.forEach(btn => {
+      const bg = (btn.style.background || '') + ' ' + (btn.style.backgroundColor || '');
+      const txt = (btn.textContent || '').trim();
+      if (bg.includes('007a5e') || bg.includes('0, 122, 94') || bg.includes('13, 148, 136')) {
+        if (txt.startsWith('1.')) tahap = 'checkin_sa';
+        else if (txt.startsWith('2.')) tahap = 'mulai';
+        else if (txt.startsWith('3.')) tahap = 'selesai';
+        else if (txt.startsWith('4.')) tahap = 'checkout';
+      }
+    });
     const notifEl = document.getElementById('hasil-scan-notifikasi');
     if (notifEl) {
       notifEl.style.display = 'block';
