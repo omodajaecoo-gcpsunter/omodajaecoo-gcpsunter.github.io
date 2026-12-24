@@ -3097,29 +3097,27 @@ function renderKartuMonitoringAdmin(list) {
       const rows = Array.isArray(json) ? json : (json.data || json.leads || []);
 
       const normCari = kodeBersih.replace(/\s+/g, '').toUpperCase();
-
-           // Cari kecocokan Nopol atau ID Booking pada TANGGAL HARI INI (WIB)
+      // Cari kecocokan Nopol atau ID Booking pada TANGGAL HARI INI (WIB)
       const cocokHariIni = rows.find(item => {
-        const normNopol = String(item.nopol || '').replace(/\s+/g, '').toUpperCase();
-        const normId = String(item.id || item.idBooking || item.bookingId || '').replace(/\s+/g, '').toUpperCase();
+        const normNopol = String(item.nopol || item.noPolisi || item.No_Polisi || '').replace(/\s+/g, '').toUpperCase();
+        const normId = String(item.id || item.idBooking || item.bookingId || item.Booking_ID || '').replace(/\s+/g, '').toUpperCase();
         const cocokKode = (normNopol !== '' && normNopol === normCari) || (normId !== '' && normId === normCari);
         if (!cocokKode) return false;
 
-        // Konversi tanggal ISO UTC dari Google Sheets ke tanggal lokal WIB (YYYY-MM-DD)
-        const rawTgl = String(item.tanggal || item.tglBooking || item.tanggalBooking || item.tgl || item.waktu || '').trim();
-        let tglWIB = rawTgl;
-        if (rawTgl.includes('T')) {
-          const dObj = new Date(rawTgl);
+        // Gabungkan seluruh isi data baris tersebut agar apa pun nama kolom tanggalnya tetap terbaca
+        let semuaData = JSON.stringify(item);
+        const isoMatches = semuaData.match(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z/g) || [];
+        isoMatches.forEach(isoStr => {
+          const dObj = new Date(isoStr);
           if (!isNaN(dObj)) {
-            const wibStr = dObj.toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' });
-            tglWIB += ' ' + wibStr;
+            semuaData += ' ' + dObj.toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' });
           }
-        }
+        });
 
-        return tglWIB.includes(`${yyyy}-${mm}-${dd}`) ||
-               tglWIB.includes(`${dd}/${mm}/${yyyy}`) ||
-               tglWIB.includes(`${dNoZero}/${mm}/${yyyy}`) ||
-               tglWIB.includes(strIndo);
+        return semuaData.includes(`${yyyy}-${mm}-${dd}`) ||
+               semuaData.includes(`${dd}/${mm}/${yyyy}`) ||
+               semuaData.includes(`${dNoZero}/${mm}/${yyyy}`) ||
+               semuaData.includes(strIndo);
       });
       if (!cocokHariIni) {
         if (notifEl) {
