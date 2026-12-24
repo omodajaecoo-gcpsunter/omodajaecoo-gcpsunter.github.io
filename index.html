@@ -3051,8 +3051,8 @@ function renderKartuMonitoringAdmin(list) {
     `;
   });
 }
-  // ============================================================
-// VALIDASI CHECK-IN OPERASIONAL (HANYA BOOKING / WALK-IN HARI INI)
+// ============================================================
+// VALIDASI URUTAN KETAT OPERASIONAL (HARI INI & URUTAN 1 -> 2 -> 3 -> 4)
 // ============================================================
 (function() {
   const _origKirimScan = window.kirimDataScanOperasional;
@@ -3062,18 +3062,18 @@ function renderKartuMonitoringAdmin(list) {
     const kodeBersih = String(kodeInput || '').trim();
     if (!kodeBersih) return _origKirimScan(kodeInput);
 
-    // Cek apakah tahap yang sedang aktif adalah "1. Security: Check-In Kedatangan"
-    const btnCheckIn = document.getElementById('btn-tahap-checkin_sa');
-    const isCheckInStage = btnCheckIn && (
-      btnCheckIn.style.background.includes('007a5e') || 
-      btnCheckIn.style.backgroundColor.includes('0, 122, 94') ||
-      (typeof tahapScanAktif !== 'undefined' && tahapScanAktif === 'checkin_sa')
-    );
+    // Deteksi tahap mana yang sedang aktif dipilih user
+    const cekAktif = (idBtn, namaTahap) => {
+      const btn = document.getElementById(idBtn);
+      const byColor = btn && (btn.style.background.includes('007a5e') || btn.style.backgroundColor.includes('0, 122, 94'));
+      const byVar = (typeof tahapScanAktif !== 'undefined' && tahapScanAktif === namaTahap);
+      return byColor || byVar;
+    };
 
-    // Jika bukan tahap Check-In (Mekanik Mulai/Selesai atau Security Check-Out), langsung lanjutkan
-    if (!isCheckInStage) {
-      return _origKirimScan(kodeInput);
-    }
+    let tahap = 'checkin_sa';
+    if (cekAktif('btn-tahap-mulai_mekanik', 'mulai_mekanik') || cekAktif('btn-tahap-mulai', 'mulai')) tahap = 'mulai';
+    else if (cekAktif('btn-tahap-selesai_mekanik', 'selesai_mekanik') || cekAktif('btn-tahap-selesai', 'selesai')) tahap = 'selesai';
+    else if (cekAktif('btn-tahap-checkout_sa', 'checkout_sa') || cekAktif('btn-tahap-checkout', 'checkout')) tahap = 'checkout';
 
     const notifEl = document.getElementById('hasil-scan-notifikasi');
     if (notifEl) {
@@ -3081,7 +3081,7 @@ function renderKartuMonitoringAdmin(list) {
       notifEl.style.background = '#f8fafc';
       notifEl.style.border = '1px solid #cbd5e1';
       notifEl.style.color = '#334155';
-      notifEl.innerHTML = '⏳ Memeriksa jadwal Booking / Walk-In hari ini...';
+      notifEl.innerHTML = '⏳ Memvalidasi jadwal hari ini & urutan tahap checkpoint...';
     }
 
     try {
@@ -3092,19 +3092,19 @@ function renderKartuMonitoringAdmin(list) {
       const dNoZero = String(now.getDate());
       const strIndo = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
 
-    const res = await fetch(SCRIPT_URL_BOOKING + '?action=getMonitoring&t=' + Date.now());
+      const res = await fetch(SCRIPT_URL_BOOKING + '?action=getMonitoring&t=' + Date.now());
       const json = await res.json();
-      const rows = Array.isArray(json) ? json : (json.data || json.leads || []);
+      const rows = Array.isArray(json) ? json : (json.data || []);
 
       const normCari = kodeBersih.replace(/\s+/g, '').toUpperCase();
-      // Cari kecocokan Nopol atau ID Booking pada TANGGAL HARI INI (WIB)
+
+      // 1. Wajib ada di daftar Booking / Walk-In TANGGAL HARI INI
       const cocokHariIni = rows.find(item => {
         const normNopol = String(item.nopol || item.noPolisi || item.No_Polisi || '').replace(/\s+/g, '').toUpperCase();
         const normId = String(item.id || item.idBooking || item.bookingId || item.Booking_ID || '').replace(/\s+/g, '').toUpperCase();
         const cocokKode = (normNopol !== '' && normNopol === normCari) || (normId !== '' && normId === normCari);
         if (!cocokKode) return false;
 
-        // Gabungkan seluruh isi data baris tersebut agar apa pun nama kolom tanggalnya tetap terbaca
         let semuaData = JSON.stringify(item);
         const isoMatches = semuaData.match(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z/g) || [];
         isoMatches.forEach(isoStr => {
@@ -3119,21 +3119,93 @@ function renderKartuMonitoringAdmin(list) {
                semuaData.includes(`${dNoZero}/${mm}/${yyyy}`) ||
                semuaData.includes(strIndo);
       });
-      if (!cocokHariIni) {
+
+      const tolakProses = (judul, pesan) => {
         if (notifEl) {
           notifEl.style.display = 'block';
           notifEl.style.background = '#fef2f2';
           notifEl.style.border = '1px solid #fecaca';
           notifEl.style.color = '#991b1b';
-          notifEl.innerHTML = `⚠️ <strong>Akses Check-In Ditolak:</strong> Nopol / ID <strong>${kodeBersih.toUpperCase()}</strong> tidak ada dalam antrian Booking / Walk-In untuk tanggal hari ini (${strIndo}).<br><span style="font-size: 12px;">Silakan daftarkan unit di menu <b>1. Data Booking Service (Walk-In)</b> terlebih dahulu jika unit baru datang.</span>`;
+          notifEl.innerHTML = `⚠️ <strong>${judul}:</strong> ${pesan}`;
         }
-        return; // Blokir proses Check-In
+      };
+
+      if (!cocokHariIni) {
+        return tolakProses(
+          'Unit Tidak Terdaftar Hari Ini',
+          `Nopol / ID <strong>${kodeBersih.toUpperCase()}</strong> tidak ada dalam antrian Booking / Walk-In tanggal hari ini (${strIndo}). Silakan daftarkan di menu <b>1. Data Booking Service (Walk-In)</b> terlebih dahulu.`
+        );
       }
 
-      // Lolos validasi hari ini -> lanjutkan proses Check-In asli
+      // Cek status tahapan yang sudah dilalui unit hari ini
+      const adaJam = (val) => {
+        const s = String(val || '').trim();
+        return s !== '' && s !== '-' && s !== 'null' && s !== 'undefined';
+      };
+
+      const sudahCheckIn = adaJam(cocokHariIni.jamCheckIn);
+      const sudahMulai   = adaJam(cocokHariIni.jamMulaiMekanik);
+      const sudahSelesai = adaJam(cocokHariIni.jamSelesaiMekanik);
+      const sudahOut     = adaJam(cocokHariIni.jamCheckOut);
+
+      // 2. Validasi ketat urutan 1 -> 2 -> 3 -> 4
+      if (tahap === 'checkin_sa') {
+        if (sudahCheckIn) {
+          return tolakProses(
+            'Sudah Check-In',
+            `Unit <strong>${cocokHariIni.nopol || kodeBersih.toUpperCase()}</strong> (${cocokHariIni.nama || '-'}) sudah melakukan <b>1. Check-In</b> pada pukul <b>${cocokHariIni.jamCheckIn}</b>. Silakan lanjut ke tahap <b>2. Mekanik: Mulai Kerja</b>.`
+          );
+        }
+      } else if (tahap === 'mulai') {
+        if (!sudahCheckIn) {
+          return tolakProses(
+            'Urutan Salah (Belum Check-In)',
+            `Unit <strong>${cocokHariIni.nopol || kodeBersih.toUpperCase()}</strong> belum melakukan <b>1. Security: Check-In Kedatangan</b> hari ini. Wajib Check-In terlebih dahulu sebelum mekanik mulai kerja.`
+          );
+        }
+        if (sudahMulai) {
+          return tolakProses(
+            'Sudah Mulai Kerja',
+            `Unit <strong>${cocokHariIni.nopol || kodeBersih.toUpperCase()}</strong> sudah dicatat <b>2. Mulai Kerja</b> pada pukul <b>${cocokHariIni.jamMulaiMekanik}</b>. Lanjut ke tahap <b>3. Mekanik: Selesai Kerja</b>.`
+          );
+        }
+      } else if (tahap === 'selesai') {
+        if (!sudahCheckIn) {
+          return tolakProses(
+            'Urutan Salah (Belum Check-In)',
+            `Unit <strong>${cocokHariIni.nopol || kodeBersih.toUpperCase()}</strong> belum melakukan <b>1. Security: Check-In Kedatangan</b> hari ini.`
+          );
+        }
+        if (!sudahMulai) {
+          return tolakProses(
+            'Urutan Salah (Belum Mulai Kerja)',
+            `Unit <strong>${cocokHariIni.nopol || kodeBersih.toUpperCase()}</strong> belum dicatat <b>2. Mekanik: Mulai Kerja</b>. Mekanik wajib klik tahap 2 terlebih dahulu.`
+          );
+        }
+        if (sudahSelesai) {
+          return tolakProses(
+            'Sudah Selesai Kerja',
+            `Unit <strong>${cocokHariIni.nopol || kodeBersih.toUpperCase()}</strong> sudah dicatat <b>3. Selesai Kerja</b> pada pukul <b>${cocokHariIni.jamSelesaiMekanik}</b>. Lanjut ke tahap <b>4. Security: Check-Out Keluar</b>.`
+          );
+        }
+      } else if (tahap === 'checkout') {
+        if (!sudahCheckIn || !sudahMulai || !sudahSelesai) {
+          return tolakProses(
+            'Urutan Salah (Pekerjaan Belum Selesai)',
+            `Unit <strong>${cocokHariIni.nopol || kodeBersih.toUpperCase()}</strong> belum menyelesaikan urutan tahap <b>1 (Check-In) → 2 (Mulai) → 3 (Selesai)</b>. Tidak bisa langsung Check-Out.`
+          );
+        }
+        if (sudahOut) {
+          return tolakProses(
+            'Sudah Check-Out',
+            `Unit <strong>${cocokHariIni.nopol || kodeBersih.toUpperCase()}</strong> sudah tercatat <b>4. Check-Out Keluar</b> pada pukul <b>${cocokHariIni.jamCheckOut}</b>.`
+          );
+        }
+      }
+
+      // Semua syarat urutan terpenuhi -> jalankan proses asli
       return _origKirimScan(kodeInput);
     } catch (err) {
-      // Jika jaringan terganggu saat cek, tetap izinkan proses asli berjalan
       return _origKirimScan(kodeInput);
     }
   };
