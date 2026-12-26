@@ -3279,28 +3279,34 @@ function renderKartuMonitoringAdmin(list) {
   }
 })();
 // =========================================================
-// DUPLIKAT WIDGET JAM KE HEADER PORTAL ADMIN (VERSI RINGKAS)
+// DUPLIKAT WIDGET JAM KE HEADER PORTAL ADMIN (VERSI FINAL)
 // =========================================================
 setTimeout(() => {
   const jamAsli = document.getElementById('widget-jam-operasional');
   const btnKeluar = Array.from(document.querySelectorAll('button, a')).find(el => el.textContent.includes('Keluar Portal'));
-  
-  if (jamAsli && btnKeluar && !document.getElementById('widget-jam-portal')) {
-    const jamPortal = jamAsli.cloneNode(true);
-    jamPortal.id = 'widget-jam-portal';
-    jamPortal.style.cssText += '; background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.15); margin-right: 12px;';
+  if (!jamAsli || !btnKeluar || document.getElementById('widget-jam-portal')) return;
 
-    const grupKanan = document.createElement('div');
-    grupKanan.style.cssText = 'display: flex; align-items: center; flex-wrap: wrap; gap: 10px;';
-    btnKeluar.parentNode.insertBefore(grupKanan, btnKeluar);
-    grupKanan.append(jamPortal, btnKeluar);
+  // CSS paksa warna agar teks tanggal (putih) & jam (hijau terang) pasti terbaca
+  const styleJam = document.createElement('style');
+  styleJam.textContent = `
+    #widget-jam-portal { background: rgba(255,255,255,0.08) !important; border-color: rgba(255,255,255,0.15) !important; margin-right: 12px !important; }
+    #widget-jam-portal > div:nth-child(2) > div:first-child { color: #ffffff !important; }
+    #widget-jam-portal > div:nth-child(2) > div:last-child,
+    #widget-jam-portal > div:nth-child(2) > div:last-child span { color: #34d399 !important; }
+  `;
+  document.head.appendChild(styleJam);
 
-    setInterval(() => { 
-      jamPortal.innerHTML = jamAsli.innerHTML.replace(/id="[^"]*"/g, ''); 
-      const box = jamPortal.querySelector('div:nth-child(2)');
-      if (box) { box.children[0].style.color = '#ffffff'; box.children[1].style.color = '#34d399'; }
-    }, 1000);
-  }
+  const jamPortal = jamAsli.cloneNode(true);
+  jamPortal.id = 'widget-jam-portal';
+
+  const grupKanan = document.createElement('div');
+  grupKanan.style.cssText = 'display: flex; align-items: center; flex-wrap: wrap; gap: 10px;';
+  btnKeluar.parentNode.insertBefore(grupKanan, btnKeluar);
+  grupKanan.append(jamPortal, btnKeluar);
+
+  setInterval(() => {
+    jamPortal.innerHTML = jamAsli.innerHTML.replace(/id="[^"]*"/g, '');
+  }, 1000);
 }, 500);
 // ============================================================
 // RESPONSIVE GRID MONITORING: 3 KOLOM DI PC & FULL FIT DI HP
