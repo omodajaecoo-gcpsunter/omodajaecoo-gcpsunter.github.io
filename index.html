@@ -3412,6 +3412,62 @@ setTimeout(() => {
     }, ms));
   };
 })();
+  // =========================================================
+// PANEL DATA WALK-IN SERVICE (VERSI RINGKAS)
+// =========================================================
+(function() {
+  let dataWI = [];
+  const getUrl = () => typeof SCRIPT_URL !== 'undefined' ? SCRIPT_URL : (typeof scriptURL !== 'undefined' ? scriptURL : '');
+
+  function pasangPanelWI() {
+    const view = document.getElementById('admin-view-booking'), area = document.getElementById('area-print-admin');
+    if (!view || !area || document.getElementById('panel-walkin-admin')) return;
+
+    area.insertAdjacentHTML('afterend', `
+      <div id="panel-walkin-admin" style="max-width:1200px;margin:24px auto 0;background:#fff;border-radius:12px;border:1px solid #e2e8f0;overflow:hidden;box-shadow:0 4px 12px rgba(15,23,42,.04)">
+        <div style="background:#9a3412;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <div><h3 style="margin:0;font-size:16px">🚶 Data Walk-In Service — JAECOO Sunter</h3><span style="font-size:12px;color:#fed7aa">Klik Proses Operasional untuk masuk ke antrean bengkel &amp; monitoring</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><span id="wi-badge" style="font-size:12px;font-weight:700;color:#9a3412;background:#ffedd5;padding:6px 14px;border-radius:20px">Total: 0 Walk-In</span><button type="button" onclick="muatWalkInAdmin()" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer">↻ Refresh</button></div>
+        </div>
+        <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px;text-align:left"><thead><tr style="background:#fff7ed;color:#7c2d12;border-bottom:1px solid #fed7aa"><th style="padding:10px">No</th><th style="padding:10px">Tgl Servis</th><th style="padding:10px">Nama Customer</th><th style="padding:10px">No. HP</th><th style="padding:10px">No. Polisi</th><th style="padding:10px">Tipe Mobil</th><th style="padding:10px">Kategori &amp; Keluhan</th><th style="padding:10px;text-align:center">Aksi / Status</th></tr></thead><tbody id="tbody-wi"></tbody></table></div>
+      </div>`);
+
+    window.renderWalkInAdmin = () => {
+      const tb = document.getElementById('tbody-wi'), badge = document.getElementById('wi-badge');
+      const q = (document.getElementById('admin-search-input')?.value || '').toLowerCase().trim();
+      const tgl = (document.getElementById('admin-filter-date')?.value || '').trim();
+      const list = dataWI.filter(x => (!tgl || x.tanggal === tgl) && (!q || [x.nama, x.nopol, x.type, x.kategori, x.hp].join(' ').toLowerCase().includes(q)));
+      if (badge) badge.textContent = `Total: ${list.length} Walk-In`;
+      tb.innerHTML = list.length ? list.map((x, i) => `
+        <tr style="border-bottom:1px solid #f1f5f9">
+          <td style="padding:10px">${i + 1}</td><td style="padding:10px;font-weight:600">${x.tanggal}</td><td style="padding:10px;font-weight:700">${x.nama}</td><td style="padding:10px">${x.hp}</td>
+          <td style="padding:10px"><span style="background:#0f172a;color:#fff;padding:3px 8px;border-radius:4px;font-weight:700;font-size:12px">${x.nopol}</span></td><td style="padding:10px">${x.type}</td>
+          <td style="padding:10px"><b>${x.kategori}</b><br><span style="font-size:11px;color:#64748b">${x.keluhan}</span></td>
+          <td style="padding:10px;text-align:center">${x.statusOp === 'Belum Diproses' ? `<button type="button" onclick="prosesWIOp('${x.id}')" style="background:#16a34a;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer">▶ Proses Operasional</button>` : `<span style="background:#dcfce7;color:#166534;font-size:11px;font-weight:700;padding:5px 10px;border-radius:20px">✓ ${x.statusOp}</span>`}</td>
+        </tr>`).join('') : `<tr><td colspan="8" style="padding:18px;text-align:center;color:#64748b">Tidak ada data Walk-In pada filter ini.</td></tr>`;
+    };
+
+    window.muatWalkInAdmin = async () => {
+      const tb = document.getElementById('tbody-wi');
+      if (tb) tb.innerHTML = `<tr><td colspan="8" style="padding:18px;text-align:center;color:#64748b">Memuat data Walk-In...</td></tr>`;
+      try { const r = await fetch(`${getUrl()}?action=getWalkIn&_=${Date.now()}`); dataWI = (await r.json()).data || []; renderWalkInAdmin(); }
+      catch (e) { if (tb) tb.innerHTML = `<tr><td colspan="8" style="padding:16px;text-align:center;color:#dc2626">Gagal memuat: ${e.message}</td></tr>`; }
+    };
+
+    window.prosesWIOp = async (id) => {
+      const item = dataWI.find(x => x.id === id);
+      if (!item || !confirm(`Masukkan unit ${item.nopol} (${item.nama}) ke antrean Operasional & Monitoring?`)) return;
+      try { const r = await fetch(getUrl(), { method: 'POST', body: JSON.stringify({ action: 'proses_walkin_operasional', ...item }) }); alert((await r.json()).message); muatWalkInAdmin(); }
+      catch (e) { alert('Gagal: ' + e.message); }
+    };
+
+    document.getElementById('admin-search-input')?.addEventListener('keyup', renderWalkInAdmin);
+    document.getElementById('admin-filter-date')?.addEventListener('change', renderWalkInAdmin);
+    new MutationObserver(() => { if (getComputedStyle(view).display !== 'none') muatWalkInAdmin(); }).observe(view, { attributes: true, attributeFilter: ['style'] });
+  }
+
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', pasangPanelWI) : pasangPanelWI();
+})();
 </script>
 </body>
 </html>
