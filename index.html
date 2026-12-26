@@ -1219,7 +1219,7 @@
 
     bookingForm.addEventListener("submit", function(e) {
     if (window.getComputedStyle(bookingTabSection).display === "none") return;
-    if (bookingForm.id === "form-walkin" || (bookingForm.getAttribute("onsubmit") || "").includes("WALK-IN")) return;
+   const f = e.target || bookingForm; if (f && (f.id === "form-walkin" || (f.getAttribute("onsubmit") || "").includes("WALK-IN"))) return;
     e.preventDefault();
     e.stopImmediatePropagation();
 
