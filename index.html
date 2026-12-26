@@ -3515,6 +3515,7 @@ document.addEventListener('input', (e) => {
   }
   if (p !== null && el.value !== lama) el.setSelectionRange(p + (el.value.length - lama.length), p + (el.value.length - lama.length));
 });
+  window.addEventListener('load', () => { if (typeof SCRIPT_URL_BOOKING !== 'undefined') fetch(`${SCRIPT_URL_BOOKING}?action=ping`).catch(() => {}); });
 </script>
 </body>
 </html>
