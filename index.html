@@ -3515,6 +3515,22 @@ document.addEventListener('input', (e) => {
   }
   if (p !== null && el.value !== lama) el.setSelectionRange(p + (el.value.length - lama.length), p + (el.value.length - lama.length));
 });
+  // =========================================================
+// RAPIKAN TAMPILAN NAMA & NOPOL LAMA DI TABEL DASHBOARD
+// =========================================================
+new MutationObserver(() => {
+  document.querySelectorAll('#area-print-admin tbody tr').forEach(tr => {
+    const td = tr.querySelectorAll('td');
+    if (td.length < 7) return;
+    // Kolom ke-5 (index 4) = Nama Customer -> Huruf Besar
+    if (td[4]) td[4].textContent = td[4].textContent.toUpperCase();
+    // Kolom ke-7 (index 6) = Nomor Polisi -> Tambah Spasi Standar (B 2405 BNO)
+    if (td[6]) {
+      const m = td[6].textContent.toUpperCase().replace(/[^A-Z0-9]/g, '').match(/^([A-Z]{1,2})(\d{1,4})([A-Z]{0,3})/);
+      if (m) td[6].textContent = [m[1], m[2], m[3]].filter(Boolean).join(' ');
+    }
+  });
+}).observe(document.body, { childList: true, subtree: true });
 </script>
 </body>
 </html>
