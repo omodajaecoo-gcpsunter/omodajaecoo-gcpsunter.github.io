@@ -3300,6 +3300,29 @@ function renderKartuMonitoringAdmin(list) {
     pasangJamOperasional();
   }
 })();
+  // =========================================================
+// DUPLIKAT WIDGET JAM KE HEADER PORTAL ADMIN (VERSI RINGKAS)
+// =========================================================
+setTimeout(() => {
+  const jamAsli = document.getElementById('widget-jam-operasional');
+  const btnKeluar = Array.from(document.querySelectorAll('button, a')).find(el => el.textContent.includes('Keluar Portal'));
+  
+  if (jamAsli && btnKeluar && !document.getElementById('widget-jam-portal')) {
+    const jamPortal = jamAsli.cloneNode(true);
+    jamPortal.id = 'widget-jam-portal';
+    jamPortal.style.cssText += '; background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.15); margin-right: 12px;';
+    jamPortal.querySelector('div:nth-child(2) > div:first-child').style.color = '#ffffff'; // Ubah warna tanggal jadi putih
+
+    // Bungkus tombol keluar & jam dalam 1 grup flex agar layout header asli tidak bergeser
+    const grupKanan = document.createElement('div');
+    grupKanan.style.cssText = 'display: flex; align-items: center; flex-wrap: wrap; gap: 10px;';
+    btnKeluar.parentNode.insertBefore(grupKanan, btnKeluar);
+    grupKanan.append(jamPortal, btnKeluar);
+
+    // Sinkronkan isi jam setiap detik dari widget asli
+    setInterval(() => { jamPortal.innerHTML = jamAsli.innerHTML; jamPortal.querySelector('div:nth-child(2) > div:first-child').style.color = '#ffffff'; }, 1000);
+  }
+}, 500);
 // ============================================================
 // RESPONSIVE GRID MONITORING: 3 KOLOM DI PC & FULL FIT DI HP
 // ============================================================
