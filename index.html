@@ -2984,6 +2984,7 @@ function renderKartuMonitoringAdmin(list) {
     } else if ((jamMulai !== '' && jamMulai !== '-') || stUpper.includes('PROSES') || stUpper.includes('MULAI')) {
       posisi = 'IN PROGRESS';
     }
+    const badgeWI = (String(item.id || '').startsWith('WI-') || String(item.no || '').trim() === 'WALK-IN') ? '<span style="font-size:11px;font-weight:900;color:#c2410c;background:#ffedd5;padding:3px 10px;border-radius:6px;border:1px solid #fdba74;letter-spacing:.5px">🚶 WALK-IN</span>' : '';
            const nama = item.nama || '-';
     const nopol = item.nopol || '-';
     const tipe = item.type || item.tipe || 'JAECOO';
@@ -3025,8 +3026,9 @@ function renderKartuMonitoringAdmin(list) {
             <div style="background: #f1f5f9; height: 70px; display: flex; align-items: center; justify-content: center;">${posisi === 'OUT' ? badgeMobil : ''}</div>
           </div>
         </div>
-        <div style="padding: 9px 18px; background: #fff; border-top: 1px solid #e2e8f0; font-size: 12px; color: #475569;">
-          Status saat ini: <strong style="color: #0f172a;">${rawStatus}</strong><span style="color: #64748b;">${jamIn}${infoOut}</span>
+                <div style="padding: 9px 18px; background: #fff; border-top: 1px solid #e2e8f0; font-size: 12px; color: #475569; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <span>Status saat ini: <strong style="color: #0f172a;">${rawStatus}</strong><span style="color: #64748b;">${jamIn}${infoOut}</span></span>
+          ${badgeWI}
         </div>
       </div>
     `;
