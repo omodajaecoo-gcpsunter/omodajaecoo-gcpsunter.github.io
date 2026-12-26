@@ -3408,7 +3408,8 @@ setTimeout(() => {
     const view = document.getElementById('admin-view-booking'), area = document.getElementById('area-print-admin');
     if (!view || !area || document.getElementById('panel-walkin-admin')) return;
 
-    area.insertAdjacentHTML('afterend', `
+      area.insertAdjacentHTML('afterend', `
+      <style>@media(max-width:768px){#panel-walkin-admin table,#panel-walkin-admin tbody,#panel-walkin-admin td,#panel-walkin-admin tr{display:block;width:100%;box-sizing:border-box}#panel-walkin-admin thead{display:none}#panel-walkin-admin tbody tr{margin:10px;width:calc(100% - 20px);border:1px solid #fed7aa!important;border-radius:10px;padding:10px 12px;background:#fffaf5}#panel-walkin-admin tbody td{display:flex;justify-content:space-between;align-items:center;padding:5px 0!important;border-bottom:1px dashed #ffedd5;text-align:right!important;gap:8px}#panel-walkin-admin tbody td:last-child{border-bottom:none;padding-top:10px!important;justify-content:center}#panel-walkin-admin tbody td::before{content:attr(data-label);font-weight:700;color:#7c2d12;font-size:11px;text-align:left}}</style>
       <div id="panel-walkin-admin" style="max-width:1200px;margin:24px auto 0;background:#fff;border-radius:12px;border:1px solid #e2e8f0;overflow:hidden;box-shadow:0 4px 12px rgba(15,23,42,.04)">
         <div style="background:#9a3412;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
           <div><h3 style="margin:0;font-size:16px">🚶 Data Walk-In Service — JAECOO Sunter</h3><span style="font-size:12px;color:#fed7aa">Klik Proses Operasional untuk masuk ke antrean bengkel &amp; monitoring</span></div>
@@ -3419,19 +3420,16 @@ setTimeout(() => {
 
     window.renderWalkInAdmin = () => {
       const tb = document.getElementById('tbody-wi'), badge = document.getElementById('wi-badge');
-      const q = (document.getElementById('admin-search-input')?.value || '').toLowerCase().trim();
-      const tgl = (document.getElementById('admin-filter-date')?.value || '').trim();
+      const q = (document.getElementById('admin-search-input')?.value || '').toLowerCase().trim(), tgl = (document.getElementById('admin-filter-date')?.value || '').trim();
       const list = dataWI.filter(x => (!tgl || x.tanggal === tgl) && (!q || [x.nama, x.nopol, x.type, x.kategori, x.hp].join(' ').toLowerCase().includes(q)));
       if (badge) badge.textContent = `Total: ${list.length} Walk-In`;
-      tb.innerHTML = list.length ? list.map((x, i) => `
-        <tr style="border-bottom:1px solid #f1f5f9">
-          <td style="padding:10px">${i + 1}</td><td style="padding:10px;font-weight:600">${x.tanggal}</td><td style="padding:10px;font-weight:700">${x.nama}</td><td style="padding:10px">${x.hp}</td>
-          <td style="padding:10px"><span style="background:#0f172a;color:#fff;padding:3px 8px;border-radius:4px;font-weight:700;font-size:12px">${x.nopol}</span></td><td style="padding:10px">${x.type}</td>
-          <td style="padding:10px"><b>${x.kategori}</b><br><span style="font-size:11px;color:#64748b">${x.keluhan}</span></td>
-          <td style="padding:10px;text-align:center">${x.statusOp === 'Belum Diproses' ? `<button type="button" onclick="prosesWIOp('${x.id}')" style="background:#16a34a;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer">▶ Proses Operasional</button>` : `<span style="background:#dcfce7;color:#166534;font-size:11px;font-weight:700;padding:5px 10px;border-radius:20px">✓ ${x.statusOp}</span>`}</td>
-        </tr>`).join('') : `<tr><td colspan="8" style="padding:18px;text-align:center;color:#64748b">Tidak ada data Walk-In pada filter ini.</td></tr>`;
+      tb.innerHTML = list.length ? list.map((x, i) => `<tr style="border-bottom:1px solid #f1f5f9">
+        <td data-label="No" style="padding:10px">${i + 1}</td><td data-label="Tgl Servis" style="padding:10px;font-weight:600">${x.tanggal}</td><td data-label="Customer" style="padding:10px;font-weight:700">${x.nama}</td><td data-label="No. HP" style="padding:10px">${x.hp}</td>
+        <td data-label="No. Polisi" style="padding:10px"><span style="background:#0f172a;color:#fff;padding:3px 8px;border-radius:4px;font-weight:700;font-size:12px;white-space:nowrap">${x.nopol}</span></td><td data-label="Tipe Mobil" style="padding:10px">${x.type}</td>
+        <td data-label="Servis & Keluhan" style="padding:10px"><div><b>${x.kategori}</b><br><span style="font-size:11px;color:#64748b">${x.keluhan}</span></div></td>
+        <td data-label="" style="padding:10px;text-align:center">${x.statusOp === 'Belum Diproses' ? `<button type="button" onclick="prosesWIOp('${x.id}')" style="width:100%;background:#16a34a;color:#fff;border:none;padding:8px 12px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer">▶ Proses Operasional</button>` : `<span style="background:#dcfce7;color:#166534;font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px">✓ ${x.statusOp}</span>`}</td>
+      </tr>`).join('') : `<tr><td colspan="8" style="padding:18px;text-align:center;color:#64748b">Tidak ada data Walk-In pada filter ini.</td></tr>`;
     };
-
     window.muatWalkInAdmin = async () => {
       const tb = document.getElementById('tbody-wi');
       if (tb) tb.innerHTML = `<tr><td colspan="8" style="padding:18px;text-align:center;color:#64748b">Memuat data Walk-In...</td></tr>`;
