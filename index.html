@@ -3417,8 +3417,7 @@ setTimeout(() => {
 // =========================================================
 (function() {
   let dataWI = [];
-  const getUrl = () => typeof SCRIPT_URL !== 'undefined' ? SCRIPT_URL : (typeof scriptURL !== 'undefined' ? scriptURL : '');
-
+ const getUrl = () => SCRIPT_URL_BOOKING;
   function pasangPanelWI() {
     const view = document.getElementById('admin-view-booking'), area = document.getElementById('area-print-admin');
     if (!view || !area || document.getElementById('panel-walkin-admin')) return;
