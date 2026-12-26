@@ -2991,7 +2991,7 @@ function renderKartuMonitoringAdmin(list) {
     const jamOut = String(item.jamCheckOut || '').trim();
     const jamSelesai = String(item.jamSelesaiMekanik || '').trim();
     const jamMulai = String(item.jamMulaiMekanik || '').trim();
-
+    const jamIn = String(item.jamCheckin || item.jamCheckIn || '').trim();
     let posisi = 'WAITING';
     if ((jamOut !== '' && jamOut !== '-') || stUpper.includes('CHECK-OUT') || stUpper.includes('OUT')) {
       posisi = 'OUT';
