@@ -2728,47 +2728,31 @@ async function muatLogCheckpointHariIni() {
       const stUp = status.toUpperCase();
       const nopolAman = String(item.nopol || "").replace(/'/g, "\\'");
 
-      let badgeBg = "#e0f2fe";
-      let badgeColor = "#0369a1";
-      let tombolKembaliHTML = "";
-      let infoWaktuHTML = "";
+    const isWalkIn = String(item.id || "").startsWith("WI-") || String(item.no || "").trim() === "WALK-IN";
+    const badgeWI = isWalkIn ? '<span style="font-size:15px;font-weight:900;color:#c2410c;background:#ffedd5;padding:4px 12px;border-radius:6px;border:1px solid #fdba74;letter-spacing:.5px">🚶 WALK-IN</span>' : '';
+    let badgeBg = "#e0f2fe", badgeColor = "#0369a1", tombolKembaliHTML = "", infoWaktuHTML = "";
 
-      if (stUp.includes("CHECK-OUT") || stUp.includes("OUT") || stUp.includes("KELUAR")) {
-        badgeBg = "#dcfce7";
-        badgeColor = "#15803d";
-        if (item.leadTimeMenit && item.leadTimeMenit !== "-") {
-          infoWaktuHTML = ` • Total: ${item.leadTimeMenit}`;
-        }
-      } else if (stUp.includes("SELESAI") || stUp.includes("FINISH")) {
-        badgeBg = "#d1fae5";
-        badgeColor = "#047857";
-        const durasi = hitungDurasiBerjalanWIB(item.jamCheckIn);
-        if (durasi) infoWaktuHTML = ` • Berjalan: ${durasi}`;
+    if (stUp.includes("CHECK-OUT") || stUp.includes("OUT") || stUp.includes("KELUAR")) {
+      badgeBg = "#dcfce7"; badgeColor = "#15803d";
+      if (item.leadTimeMenit && item.leadTimeMenit !== "-") infoWaktuHTML = ` • Total: ${item.leadTimeMenit}`;
+    } else if (stUp.includes("SELESAI") || stUp.includes("FINISH")) {
+      badgeBg = "#d1fae5"; badgeColor = "#047857";
+      const durasi = hitungDurasiBerjalanWIB(item.jamCheckIn);
+      if (durasi) infoWaktuHTML = ` • Berjalan: ${durasi}`;
+      tombolKembaliHTML = `<div style="margin-top:10px;padding-top:8px;border-top:1px dashed #cbd5e1;display:flex;justify-content:${isWalkIn ? 'space-between' : 'flex-end'};align-items:center;flex-wrap:wrap;gap:8px">${badgeWI}<button type="button" onclick="kembaliKePekerjaan('${nopolAman}')" style="background:#fffbeb;color:#b45309;border:1px solid #f59e0b;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer">🔄 Kembali ke Pekerjaan (Lanjutkan Waktu)</button></div>`;
+    } else {
+      const isProses = stUp.includes("PROSES") || stUp.includes("MULAI");
+      if (isProses) { badgeBg = "#fef3c7"; badgeColor = "#b45309"; }
+      const durasi = hitungDurasiBerjalanWIB(item.jamCheckIn);
+      if (durasi) infoWaktuHTML = ` • ${isProses ? 'Berjalan' : 'Menunggu'}: ${durasi}`;
+    }
 
-        tombolKembaliHTML = `
-          <div style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed #cbd5e1; display: flex; justify-content: flex-end;">
-            <button type="button" onclick="kembalikanKePekerjaan('${nopolAman}')" style="background: #fffbeb; color: #b45309; border: 1px solid #f59e0b; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;">
-              ↩️ Kembali ke Pekerjaan (Lanjutkan Waktu)
-            </button>
-          </div>
-        `;
-      } else if (stUp.includes("PROSES") || stUp.includes("MULAI")) {
-        badgeBg = "#fef3c7";
-        badgeColor = "#b45309";
-        const durasi = hitungDurasiBerjalanWIB(item.jamCheckIn);
-        if (durasi) infoWaktuHTML = ` • Berjalan: ${durasi}`;
-      } else {
-        const durasi = hitungDurasiBerjalanWIB(item.jamCheckIn);
-        if (durasi) infoWaktuHTML = ` • Menunggu: ${durasi}`;
-      }
+    if (!tombolKembaliHTML && isWalkIn) tombolKembaliHTML = `<div style="margin-top:10px;padding-top:8px;border-top:1px dashed #fed7aa;display:flex;justify-content:flex-start">${badgeWI}</div>`;
+    const infoSaran = (item.saranPerbaikan && item.saranPerbaikan !== "-") ? `<div style="margin-top:8px;font-size:12px;color:#475569;background:#fff;padding:6px 10px;border-radius:6px;border:1px solid #e2e8f0">🔧 Saran Mekanik: <b>${item.saranPerbaikan}</b></div>` : "";
 
-      const infoSaran = (item.saranPerbaikan && item.saranPerbaikan !== "-")
-        ? `<div style="margin-top: 8px; font-size: 12px; color: #475569; background: #ffffff; padding: 6px 10px; border-radius: 6px; border: 1px solid #e2e8f0;">📝 Saran Mekanik: <b>${item.saranPerbaikan}</b></div>`
-        : "";
-
-      html += `
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
+    html += `
+      <div style="background:${isWalkIn ? '#fff7ed' : '#f8fafc'};border:1.5px solid ${isWalkIn ? '#fb923c' : '#e2e8f0'};border-radius:10px;padding:12px 14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
             <div>
               <span style="font-weight: 800; font-size: 14px; color: #0f172a;">${item.nopol || "-"}</span>
               <span style="color: #64748b; font-size: 12px;"> • ${item.type || "-"} • Cust: <b>${item.nama || "-"}</b></span>
@@ -3467,30 +3451,6 @@ setTimeout(() => {
 
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', pasangPanelWI) : pasangPanelWI();
 })();
-  // =========================================================
-// PENANDA WARNA & LABEL WALK-IN DI LOG OPERASIONAL (RINGKAS)
-// =========================================================
-setInterval(async () => {
-  const cekInEls = Array.from(document.querySelectorAll('span, div')).filter(el => el.children.length === 0 && el.textContent.includes('1. Check-In:'));
-  if (!cekInEls.length) return;
-  try {
-    const r = await fetch(`${SCRIPT_URL_BOOKING}?action=getWalkIn&_=${Date.now()}`);
-    const nopolWI = ((await r.json()).data || []).map(x => String(x.nopol || '').replace(/\s+/g, '').toUpperCase()).filter(Boolean);
-    if (!nopolWI.length) return;
-    cekInEls.forEach(el => {
-      const k = el.closest('div[style*="background"], div[style*="border"]') || el.parentElement.parentElement;
-      if (!k || k.dataset.wiOk || !nopolWI.some(np => k.textContent.replace(/\s+/g, '').toUpperCase().includes(np))) return;
-      k.dataset.wiOk = '1';
-      k.style.cssText += ';background:#fff7ed !important;border:1.5px solid #fb923c !important;';
-      const btn = Array.from(k.querySelectorAll('button')).find(b => b.textContent.includes('Kembali ke Pekerjaan'));
-      const bar = document.createElement('div');
-      bar.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px dashed #fed7aa;gap:8px;width:100%';
-      bar.innerHTML = `<span style="font-size:15px;font-weight:900;color:#c2410c;background:#ffedd5;padding:4px 12px;border-radius:6px;border:1px solid #fdba74">🚶 WALK-IN</span>`;
-      if (btn) { const p = btn.parentElement; bar.appendChild(btn); if (p !== k && !p.children.length) p.remove(); }
-      k.appendChild(bar);
-    });
-  } catch (e) {}
-}, 2500);
 </script>
 </body>
 </html>
