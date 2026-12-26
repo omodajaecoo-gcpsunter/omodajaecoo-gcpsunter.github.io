@@ -3498,6 +3498,23 @@ setTimeout(() => {
   };
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', initKpiWI) : initKpiWI();
 })();
+  // =========================================================
+// AUTO-FORMAT HURUF BESAR & SPASI NOPOL (VERSI RINGKAS)
+// =========================================================
+document.addEventListener('input', (e) => {
+  const el = e.target;
+  if (el?.tagName !== 'INPUT') return;
+  const h = `${el.id} ${el.name} ${el.placeholder || ''}`.toLowerCase();
+  if (/search|cari|pass|email/.test(h)) return;
+  const p = el.selectionStart, lama = el.value;
+  if (/nopol|polisi|plat/.test(h)) {
+    const m = lama.toUpperCase().replace(/[^A-Z0-9]/g, '').match(/^([A-Z]{1,2})(\d{1,4})([A-Z]{0,3})/);
+    el.value = m ? [m[1], m[2], m[3]].filter(Boolean).join(' ') : lama.toUpperCase();
+  } else if (/nama|customer|pemilik/.test(h)) {
+    el.value = lama.toUpperCase();
+  }
+  if (p !== null && el.value !== lama) el.setSelectionRange(p + (el.value.length - lama.length), p + (el.value.length - lama.length));
+});
 </script>
 </body>
 </html>
