@@ -56,7 +56,9 @@
      #form-booking, .content-box form { max-width: 100%; width: 100%; }
     #form-booking .form-grid { grid-template-columns: 1fr 1fr !important; width: 100%; }
     #form-booking input, #form-booking select { width: 100% !important; max-width: 100% !important; }
-    #form-booking .form-group:only-child { grid-column: span 2; }
+      .slide { background-color: #03152e; }
+    #form-booking .form-grid:nth-of-type(3) .form-group:first-child,
+    #form-booking .form-grid:nth-of-type(4) .form-group:first-child { grid-column: span 2; }
   </style>
 <body>
     <header class="top-nav">
