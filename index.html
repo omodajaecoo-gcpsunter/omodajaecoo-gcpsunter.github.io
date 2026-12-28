@@ -74,13 +74,15 @@
       <button type="button" id="top-aftersales" class="pill" onclick="syncNav('aftersales')">AFTER SALES</button>
     </div>
   </header>
-  <section class="hero">
-    <button type="button" class="arr l" onclick="mvS(-1)">❮</button><button type="button" class="arr r" onclick="mvS(1)">❯</button>
-    <div class="slide active"><div class="duel"><img src="O4.png"><div><p>Gunakan terus Aplikasi</p><h1>OMJ</h1><p>semakin mudah dan praktis</p></div><img src="J7.png"></div></div>
-    <div class="slide"><img src="J5.png" class="car"><p>PURE ELECTRIC SUV</p><h1>JAECOO J5 EV</h1></div>
-    <div class="slide"><img src="J7.png" class="car"><p>AWD & SUPER HYBRID SYSTEM</p><h1>JAECOO J7</h1></div>
-    <div class="slide"><img src="J8.png" class="car"><p>FLAGSHIP LUXURY SUV</p><h1>JAECOO J8</h1></div>
-    <div class="dots" id="hDots"></div>
+    <section class="hero" style="height:430px;background:#03152e;">
+    <button type="button" class="arr l" onclick="mvS(-1)">❮</button>
+    <button type="button" class="arr r" onclick="mvS(1)">❯</button>
+
+    <div class="slide active" style="background:url('slide1.jpg') center/cover no-repeat;"></div>
+    <div class="slide" style="background:url('newbanner.jpg') center/cover no-repeat;"></div>
+    <div class="slide" style="background:url('omjnew.jpg') center/cover no-repeat;"></div>
+
+    <div class="dots" id="hDots" style="display:none;"></div>
   </section>
   <script>
     const sl=document.querySelectorAll('.slide'),dt=document.getElementById('hDots');let ix=0;
