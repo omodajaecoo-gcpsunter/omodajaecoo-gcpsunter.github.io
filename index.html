@@ -74,17 +74,17 @@
       <button type="button" id="top-aftersales" class="pill" onclick="syncNav('aftersales')">AFTER SALES</button>
     </div>
   </header>
-    <section class="hero" style="height:430px;background:#03152e;">
+      <section class="hero" style="height:470px;background:#03152e;">
     <button type="button" class="arr l" onclick="mvS(-1)">❮</button>
     <button type="button" class="arr r" onclick="mvS(1)">❯</button>
 
-    <div class="slide active" style="background:url('slide1.jpg') center/cover no-repeat;"></div>
+    <div class="slide active" style="background:url('slide1.jpg') center top/100% auto no-repeat;"></div>
     <div class="slide" style="background:url('newbanner.jpg') center/cover no-repeat;"></div>
     <div class="slide" style="background:url('omjnew.jpg') center/cover no-repeat;"></div>
 
     <div class="dots" id="hDots" style="display:none;"></div>
   </section>
-  <script>
+     <script>
     const sl=document.querySelectorAll('.slide'),dt=document.getElementById('hDots');let ix=0;
     sl.forEach((_,i)=>dt.innerHTML+=`<div class="dot ${i===0?'active':''}" onclick="goS(${i})"></div>`);
     function goS(n){sl[ix].classList.remove('active');dt.children[ix].classList.remove('active');ix=(n+sl.length)%sl.length;sl[ix].classList.add('active');dt.children[ix].classList.add('active')}
