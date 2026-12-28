@@ -89,12 +89,18 @@
     sl.forEach((_,i)=>dt.innerHTML+=`<div class="dot ${i===0?'active':''}" onclick="goS(${i})"></div>`);
     function goS(n){sl[ix].classList.remove('active');dt.children[ix].classList.remove('active');ix=(n+sl.length)%sl.length;sl[ix].classList.add('active');dt.children[ix].classList.add('active')}
     function mvS(d){goS(ix+d)}setInterval(()=>mvS(1),4000);
-    function syncNav(k){document.getElementById('top-sales').classList.toggle('active',k==='sales');document.getElementById('top-aftersales').classList.toggle('active',k==='aftersales');if(typeof switchCategory==='function')switchCategory(k)}
+       function syncNav(k){
+      document.getElementById('top-sales').classList.toggle('active',k==='sales');
+      document.getElementById('top-aftersales').classList.toggle('active',k==='aftersales');
+      document.getElementById('btn-sales').classList.toggle('hidden',k!=='sales');
+      document.getElementById('btn-aftersales').classList.toggle('hidden',k!=='aftersales');
+      if(typeof switchCategory==='function')switchCategory(k);
+    }
   </script>
   <div class="container">
-    <div class="main-nav">
-      <button type="button" id="btn-sales" class="main-btn active" onclick="syncNav('sales')">SALES</button>
-      <button type="button" id="btn-aftersales" class="main-btn" onclick="syncNav('aftersales')">AFTER SALES</button>
+    <div style="display:flex;justify-content:center;margin:-48px auto 22px">
+      <button type="button" id="btn-sales" class="main-btn active" style="min-width:280px;background:linear-gradient(180deg,#0e2f56,#061a33);color:#fff;box-shadow:0 8px 20px rgba(6,26,51,.35);border:2px solid #fff" onclick="syncNav('sales')">SALES</button>
+      <button type="button" id="btn-aftersales" class="main-btn hidden" style="min-width:280px;background:linear-gradient(180deg,#0e2f56,#061a33);color:#fff;box-shadow:0 8px 20px rgba(6,26,51,.35);border:2px solid #fff" onclick="syncNav('aftersales')">AFTER SALES</button>
     </div>
     <div id="tabs-sales" class="sub-nav">
       <button type="button" class="sub-tab-btn active" onclick="openForm('testdrive', this)">1. Test Drive</button>
