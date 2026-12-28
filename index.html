@@ -12,96 +12,88 @@
           var cdnUnpkg = "unpkg." + "com";
     document.write('<scr' + 'ipt src="https://' + cdnUnpkg + '/html5-qrcode@2.3.8/html5-qrcode.min.js"><\/scr' + 'ipt>');
   </script>
+    <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    :root {
-      --primary: #11181c;
-      --accent: #007a5e;
-      --accent-hover: #005f49;
-      --bg-light: #f4f6f8;
-      --card-bg: #ffffff;
-      --border: #d8dee4;
-      --text-main: #1c242b;
-      --text-muted: #5c6b77;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    body { background-color: var(--bg-light); color: var(--text-main); padding: 20px; line-height: 1.5; }
-    .container { max-width: 900px; margin: 0 auto; }
-    .header { background: var(--primary); color: #fff; padding: 28px 32px; border-radius: 12px 12px 0 0; text-align: center; }
-    .header h1 { letter-spacing: 3px; font-size: 26px; font-weight: 700; margin-bottom: 6px; }
-    .header p { color: #b0bec5; font-size: 14px; }
-    .car-showcase { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; background: #fff; padding: 20px 28px; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
-    .car-card { background: #f8fafb; border: 1px solid var(--border); border-radius: 8px; padding: 12px; text-align: center; }
-    .car-card img { width: 100%; height: 120px; object-fit: contain; margin-bottom: 8px; }
-    .car-card h3 { font-size: 15px; font-weight: 700; color: var(--primary); }
-    .car-card span { font-size: 12px; color: var(--text-muted); }
-    a.car-card { text-decoration: none; color: inherit; display: block; transition: transform 0.2s, box-shadow 0.2s; }
-    a.car-card:hover { transform: translateY(-3px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); border-color: var(--accent); }
-    .main-nav { display: grid; grid-template-columns: 1fr 1fr; background: #e9eef2; padding: 16px 28px; gap: 16px; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
-    .main-btn { padding: 16px; font-size: 16px; font-weight: 700; letter-spacing: 1px; border: 2px solid var(--primary); background: #fff; color: var(--primary); border-radius: 8px; cursor: pointer; transition: all 0.2s ease; }
-    .main-btn:hover { background: #f0f4f7; }
-    .main-btn.active { background: var(--primary); color: #fff; }
-    .sub-nav { display: flex; flex-wrap: wrap; gap: 10px; background: #fff; padding: 18px 28px; border-bottom: 1px solid var(--border); border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
-    .sub-tab-btn { padding: 10px 18px; font-size: 14px; font-weight: 600; border: 1px solid var(--border); background: #f8fafc; color: var(--text-main); border-radius: 6px; cursor: pointer; transition: all 0.2s; }
-    .sub-tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .content-box { background: var(--card-bg); padding: 28px; border-radius: 0 0 12px 12px; border: 1px solid var(--border); border-top: none; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
-    .form-section-title { font-size: 15px; font-weight: 700; color: var(--primary); margin-top: 20px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
-    .form-section-title:first-child { margin-top: 0; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .form-group { display: flex; flex-direction: column; }
-    .form-group.full { grid-column: span 2; }
-    label { font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-main); }
-    input, select, textarea { padding: 11px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; color: var(--text-main); background: #fff; }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
-    .submit-btn { margin-top: 24px; width: 100%; padding: 14px; background: var(--accent); color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; transition: background 0.2s; }
-    .submit-btn:hover { background: var(--accent-hover); }
-    .submit-btn:disabled { background: #8fa39d; cursor: not-allowed; }
-    .search-box { width: 100%; margin-bottom: 16px; }
-    .part-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .part-card { border: 1px solid var(--border); border-radius: 8px; padding: 16px; background: #fafbfc; }
-    .part-card h4 { font-size: 15px; margin-bottom: 4px; }
-    .part-code { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
-    .part-price { font-size: 14px; font-weight: 700; color: var(--accent); margin-bottom: 12px; }
-    .part-btn { display: inline-block; padding: 8px 14px; background: var(--primary); color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; border-radius: 6px; }
-    .hidden { display: none; }
-    @media (max-width: 680px) {
-      .car-showcase, .main-nav, .form-grid, .part-grid { grid-template-columns: 1fr; }
-      .form-group.full { grid-column: span 1; }
-    }
+    :root{--primary:#061833;--accent:#0077ff;--bg-light:#e0f2fe;--card-bg:#fff;--border:#bae6fd;--text-main:#0f172a;--text-muted:#475569}
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Montserrat',sans-serif}
+    body{background:#021124;color:var(--text-main);line-height:1.5;overflow-x:hidden}
+    .hidden{display:none!important}
+    .top-nav{position:sticky;top:0;z-index:999;display:flex;justify-content:space-between;align-items:center;padding:12px 36px;background:rgba(2,17,36,.95);border-bottom:1px solid rgba(56,189,248,.3)}
+    .brand{font-family:'Orbitron',sans-serif;font-size:19px;font-weight:800;color:#fff;letter-spacing:3px;text-decoration:none}
+    .brand span{color:#38bdf8;font-weight:400}
+    .nav-r{display:flex;align-items:center;gap:14px}
+    .icon-btn,.m-btn{background:none;border:none;color:#fff;font-size:13px;font-weight:700;cursor:pointer;padding:6px 8px}
+    .m-drop{position:relative}
+    .m-list{display:none;position:absolute;top:100%;right:0;min-width:180px;background:#041e42;border:1px solid #38bdf8;border-radius:8px;padding:5px}
+    .m-drop:hover .m-list{display:block}
+    .m-list a{display:block;padding:8px 12px;color:#fff;text-decoration:none;font-size:12px;font-weight:600;border-radius:5px}
+    .m-list a:hover{background:#0284c7}
+    .pill{padding:7px 18px;border-radius:20px;font-size:12px;font-weight:800;cursor:pointer;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff}
+    .pill.active,.pill:hover{background:linear-gradient(90deg,#0077ff,#00d2ff);border-color:#38bdf8;box-shadow:0 0 12px rgba(0,210,255,.6)}
+    .hero{position:relative;width:100%;height:390px;background:radial-gradient(circle at 50% 65%,#38bdf8 0%,#0284c7 35%,#03254c 75%,#021124 100%);overflow:hidden}
+    .slide{position:absolute;inset:0;opacity:0;transition:opacity .7s;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:16px 50px 50px}
+    .slide.active{opacity:1;z-index:1}
+    .slide img.car{max-height:200px;filter:drop-shadow(0 12px 20px rgba(0,0,0,.7))}
+    .slide h1{font-family:'Orbitron',sans-serif;font-size:42px;font-style:italic;letter-spacing:3px;text-shadow:0 4px 18px rgba(0,210,255,.8)}
+    .slide p{font-size:15px;font-style:italic;font-weight:600;color:#e0f2fe}
+    .duel{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1140px}
+    .duel img{width:31%;max-height:220px;object-fit:contain;filter:drop-shadow(0 12px 20px rgba(0,0,0,.75))}
+    .duel h1{font-size:60px;line-height:1}
+    .arr{position:absolute;top:50%;transform:translateY(-50%);z-index:10;width:36px;height:36px;border-radius:50%;background:rgba(2,17,36,.6);border:1px solid #fff;color:#fff;cursor:pointer}
+    .arr.l{left:14px}.arr.r{right:14px}
+    .dots{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);z-index:10;display:flex;gap:7px}
+    .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;transition:.3s}
+    .dot.active{width:22px;border-radius:5px;background:#00d2ff}
+    .container{width:100%;max-width:100%;margin:0;background:linear-gradient(180deg,#bae6fd 0%,#e0f2fe 20%,#f0f9ff 100%);border-top:2px solid #fff;padding:20px 50px 40px;position:relative;z-index:20}
+    .main-nav{display:grid;grid-template-columns:1fr 1fr;max-width:560px;margin:-48px auto 22px;background:#fff;border-radius:14px;padding:5px;box-shadow:0 8px 25px rgba(2,44,89,.3);border:2px solid #e0f2fe}
+    .main-btn{padding:13px;font-size:14px;font-weight:800;border:none;background:transparent;color:#0f172a;border-radius:10px;cursor:pointer}
+    .main-btn.active{background:linear-gradient(180deg,#0d2b52,#061833);color:#fff}
+    .sub-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #cbd5e1}
+    .sub-tab-btn{padding:9px 15px;font-size:13px;font-weight:700;border:1px solid #cbd5e1;background:#fff;color:var(--text-main);border-radius:8px;cursor:pointer}
+    .sub-tab-btn.active{background:#0d9488;color:#fff;border-color:#0d9488}
+    .content-box{background:rgba(255,255,255,.9);padding:22px;border-radius:14px;border:1px solid #bae6fd}
+    .form-section-title{font-size:15px;font-weight:800;color:#061833;margin:18px 0 10px;padding-bottom:6px;border-bottom:1px solid #e2e8f0}
+    .form-section-title:first-child{margin-top:0}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .form-group{display:flex;flex-direction:column}.form-group.full{grid-column:span 2}
+    label{font-size:12px;font-weight:700;margin-bottom:5px}
+    input,select,textarea{padding:10px 13px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff}
+    .submit-btn{margin-top:18px;width:100%;padding:13px;background:linear-gradient(90deg,#073b6b,#0284c7);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer}
+    .part-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.part-card{border:1px solid #cbd5e1;border-radius:10px;padding:15px;background:#fff}
+    .part-btn{display:inline-block;padding:8px 14px;background:#061833;color:#fff;text-decoration:none;font-size:13px;font-weight:600;border-radius:6px}
+    @media(max-width:768px){.top-nav,.container{padding-left:14px;padding-right:14px}.hero{height:280px}.duel img{width:28%}.duel h1{font-size:34px}.main-nav,.form-grid,.part-grid{grid-template-columns:1fr}.form-group.full{grid-column:span 1}}
   </style>
 </head>
 <body>
+  <header class="top-nav">
+    <a href="#" class="brand" onclick="syncNav('sales');return false">OMODA <span>|</span> JAECOO</a>
+    <div class="nav-r">
+      <button type="button" class="icon-btn" onclick="syncNav('sales');window.scrollTo({top:0,behavior:'smooth'})">🏠</button>
+      <div class="m-drop"><button type="button" class="m-btn">MODEL ▾</button><div class="m-list"><a href="https://jaecoo.id" target="_blank">JAECOO J5 EV</a><a href="https://jaecoo.id" target="_blank">JAECOO J7</a><a href="https://jaecoo.id" target="_blank">JAECOO J8</a><a href="https://omoda.co.id" target="_blank">OMODA O4 EV</a></div></div>
+      <button type="button" id="top-sales" class="pill active" onclick="syncNav('sales')">SALES</button>
+      <button type="button" id="top-aftersales" class="pill" onclick="syncNav('aftersales')">AFTER SALES</button>
+    </div>
+  </header>
+  <section class="hero">
+    <button type="button" class="arr l" onclick="mvS(-1)">❮</button><button type="button" class="arr r" onclick="mvS(1)">❯</button>
+    <div class="slide active"><div class="duel"><img src="O4.png"><div><p>Gunakan terus Aplikasi</p><h1>OMJ</h1><p>semakin mudah dan praktis</p></div><img src="J7.png"></div></div>
+    <div class="slide"><img src="J5.png" class="car"><p>PURE ELECTRIC SUV</p><h1>JAECOO J5 EV</h1></div>
+    <div class="slide"><img src="J7.png" class="car"><p>AWD & SUPER HYBRID SYSTEM</p><h1>JAECOO J7</h1></div>
+    <div class="slide"><img src="J8.png" class="car"><p>FLAGSHIP LUXURY SUV</p><h1>JAECOO J8</h1></div>
+    <div class="dots" id="hDots"></div>
+  </section>
+  <script>
+    const sl=document.querySelectorAll('.slide'),dt=document.getElementById('hDots');let ix=0;
+    sl.forEach((_,i)=>dt.innerHTML+=`<div class="dot ${i===0?'active':''}" onclick="goS(${i})"></div>`);
+    function goS(n){sl[ix].classList.remove('active');dt.children[ix].classList.remove('active');ix=(n+sl.length)%sl.length;sl[ix].classList.add('active');dt.children[ix].classList.add('active')}
+    function mvS(d){goS(ix+d)}setInterval(()=>mvS(1),4000);
+    function syncNav(k){document.getElementById('top-sales').classList.toggle('active',k==='sales');document.getElementById('top-aftersales').classList.toggle('active',k==='aftersales');if(typeof switchCategory==='function')switchCategory(k)}
+  </script>
   <div class="container">
-            <div class="header" style="padding: 0; overflow: hidden; background-color: #020813;">
-    <img src="omjnew.jpg" alt="OMJ OMODA JAECOO EXPERIENCE" style="width: 100%; height: auto; display: block;">
-  </div>
-        <div class="car-showcase">
-      <a href="#" onclick="window.open('https://jaecoo.id'+'/model/jaecoo-j7','_blank');return false;" class="car-card">
-        <img src="J7.png" alt="JAECOO J7">
-        <h3>JAECOO J7</h3>
-        <span>AWD &amp; Super Hybrid System</span>
-      </a>
-      <a href="#" onclick="window.open('https://jaecoo.id'+'/model/jaecoo-j5-ev','_blank');return false;" class="car-card">
-        <img src="J5.png" alt="JAECOO J5 EV">
-        <h3>JAECOO J5 EV</h3>
-        <span>Pure Electric SUV</span>
-      </a>
-      <a href="#" onclick="window.open('https://jaecoo.id'+'/model/jaecoo-j8-shs-p-ardis','_blank');return false;" class="car-card">
-        <img src="J8.png" alt="JAECOO J8">
-        <h3>JAECOO J8</h3>
-        <span>Flagship Luxury SUV</span>
-      </a>
-      <a href="#" onclick="window.open('https://omoda.co.id'+'/id/models/omoda-o4','_blank');return false;" class="car-card">
-      <img src="O4.png" alt="OMODA O4 EV">
-      <h3>OMODA O4 EV</h3>
-      <span>Cyber Mecha Design &amp; SIAS</span>
-    </a>
-    </div>
-    
     <div class="main-nav">
-          <button type="button" id="btn-sales" class="main-btn active" onclick="switchCategory('sales')">SALES</button>
-    <button type="button" id="btn-aftersales" class="main-btn" onclick="switchCategory('aftersales')">AFTER SALES</button>
+      <button type="button" id="btn-sales" class="main-btn active" onclick="syncNav('sales')">SALES</button>
+      <button type="button" id="btn-aftersales" class="main-btn" onclick="syncNav('aftersales')">AFTER SALES</button>
     </div>
-
     <div id="tabs-sales" class="sub-nav">
       <button type="button" class="sub-tab-btn active" onclick="openForm('testdrive', this)">1. Test Drive</button>
       <button type="button" class="sub-tab-btn" onclick="openForm('pembelian', this)">2. Pemesanan Unit</button>
