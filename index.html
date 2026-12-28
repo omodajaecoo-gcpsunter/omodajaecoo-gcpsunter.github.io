@@ -83,7 +83,7 @@
       document.getElementById('btn-aftersales').classList.toggle('hidden',k!=='aftersales');
       if(typeof switchCategory==='function')switchCategory(k);
     }
-        function pilihMenu(k,i){
+            function pilihMenu(k,i){
       document.querySelectorAll('.m-list').forEach(x=>x.style.display='');
       syncNav(k);
       const b=document.querySelectorAll('#tabs-'+k+' .sub-tab-btn');
@@ -91,8 +91,8 @@
         if(k==='aftersales' && i===0){
           document.querySelectorAll('#tabs-aftersales .sub-tab-btn').forEach(x=>x.classList.remove('active'));
           b[0].classList.add('active');
-          document.querySelectorAll('[id^="form-"]').forEach(f=>f.classList.add('hidden'));
-          const lb=document.getElementById('omjInlineLeadBoard');
+          const fb=document.getElementById('form-booking'), lb=document.getElementById('omjInlineLeadBoard');
+          if(fb) fb.classList.remove('hidden');
           if(lb) lb.style.display='block';
         } else {
           b[i].click();
