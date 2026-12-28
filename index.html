@@ -82,12 +82,16 @@
     function mvS(d){goS(ix+d)}setInterval(()=>mvS(1),4000);
     function tglDrop(btn){const m=btn.nextElementSibling,open=m.style.display==='block';document.querySelectorAll('.m-list').forEach(x=>x.style.display='');if(!open)m.style.display='block'}
     document.addEventListener('click',e=>{if(!e.target.closest('.m-drop'))document.querySelectorAll('.m-list').forEach(x=>x.style.display='')});
-    function bukaMenu(kat,i){
+        function bukaMenu(kat,i){
       document.querySelectorAll('.m-list').forEach(x=>x.style.display='');
       document.getElementById('top-sales').classList.toggle('active',kat==='sales');
       document.getElementById('top-aftersales').classList.toggle('active',kat==='aftersales');
       if(typeof switchCategory==='function')switchCategory(kat);
       const b=document.querySelectorAll('#tabs-'+kat+' .sub-tab-btn');if(b[i])b[i].click();
+      if(kat==='aftersales' && i===0){
+        const fb=document.getElementById('form-booking'), lb=document.getElementById('omjInlineLeadBoard');
+        if(fb && lb){ fb.style.display='none'; lb.style.display='block'; }
+      }
       document.querySelector('.container').scrollIntoView({behavior:'smooth'});
     }
   </script>
