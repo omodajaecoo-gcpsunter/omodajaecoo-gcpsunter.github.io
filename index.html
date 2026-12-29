@@ -55,12 +55,18 @@
         @media(max-width:768px){.top-nav{padding:10px 12px;gap:6px}.brand{font-size:11px;letter-spacing:1.5px}.brand span{margin:0 2px}.nav-r{gap:6px}.icon-btn{font-size:14px;padding:4px}.m-btn{font-size:10px;padding:4px}.pill{padding:5px 10px;font-size:10px}.hero{height:145px}.slide{background-size:100% 100%!important}.arr{width:28px;height:28px;font-size:12px}.container{padding:16px 14px 32px}.main-nav,.form-grid,.part-grid{grid-template-columns:1fr}.form-group.full{grid-column:span 1}}
  .booking-fullpage-active{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;background:#f8fafc!important;z-index:99999!important;overflow-y:auto!important;padding:24px!important;margin:0!important;border-radius:0!important}
 .btn-back-home-fp{display:inline-flex;align-items:center;gap:8px;background:#0f172a;color:#fff;border:none;padding:10px 18px;border-radius:10px;font-weight:600;font-size:13px;cursor:pointer;margin-bottom:16px}
+#omj-landing-home{position:relative;width:100%;min-height:calc(100vh - 64px);background:url('omj-hero.png') center/cover no-repeat;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:11vh}
+.omj-home-btn-group{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;z-index:10}
+.omj-home-divider{width:2px;height:36px;background:rgba(56,189,248,.7);box-shadow:0 0 10px #38bdf8}
+.omj-neon-btn{min-width:210px;padding:14px 32px;border-radius:999px;background:rgba(3,21,46,.75);backdrop-filter:blur(8px);border:2px solid #38bdf8;color:#fff;font-size:16px;font-weight:700;letter-spacing:1.5px;cursor:pointer;box-shadow:0 0 18px rgba(56,189,248,.65),inset 0 0 12px rgba(56,189,248,.35);transition:all .25s ease}
+.omj-neon-btn:hover{background:#0284c7;transform:translateY(-2px) scale(1.03);box-shadow:0 0 28px rgba(56,189,248,.95)}
+@media(max-width:600px){.omj-home-divider{display:none}.omj-neon-btn{min-width:160px;padding:12px 22px;font-size:14px}}
   </style>
 <body>
     <header class="top-nav">
-    <a href="#" class="brand" onclick="pilihMenu('sales',0);return false">OMODA <span>|</span> JAECOO</a>
+      <a href="#" class="brand" onclick="kembaliKeLandingHome();return false">OMODA <span>|</span> JAECOO</a>
     <div class="nav-r">
-      <button type="button" class="icon-btn" onclick="pilihMenu('sales',0);window.scrollTo({top:0,behavior:'smooth'})">🏠</button>
+          <button type="button" class="icon-btn" onclick="kembaliKeLandingHome()">🏠</button>
       <div class="m-drop"><button type="button" class="m-btn" onclick="tglDrop(this)">MODEL ▾</button><div class="m-list"><a href="https://jaecoo.id" target="_blank">JAECOO J5 EV</a><a href="https://jaecoo.id" target="_blank">JAECOO J7</a><a href="https://jaecoo.id" target="_blank">JAECOO J8</a><a href="https://omoda.co.id" target="_blank">OMODA O4 EV</a></div></div>
       <div class="m-drop"><button type="button" id="top-sales" class="pill active" onclick="tglDrop(this)">SALES ▾</button><div class="m-list"><a href="#" onclick="pilihMenu('sales',0);return false">1. Test Drive</a><a href="#" onclick="pilihMenu('sales',1);return false">2. Pemesanan Unit</a><a href="#" onclick="pilihMenu('sales',2);return false">3. Tanya BPKB / TNKB</a></div></div>
       <div class="m-drop"><button type="button" id="top-aftersales" class="pill" onclick="tglDrop(this)">AFTER SALES ▾</button><div class="m-list"><a href="#" onclick="pilihMenu('aftersales',0);return false">1. Booking Service</a><a href="#" onclick="pilihMenu('aftersales',1);return false">2. Service Monitoring</a><a href="#" onclick="pilihMenu('aftersales',2);return false">3. Lihat Accessories</a><a href="#" onclick="pilihMenu('aftersales',3);return false">4. Complaint</a><a href="#" onclick="pilihMenu('aftersales',4);return false">5. Review After Service</a></div></div>
@@ -72,6 +78,13 @@
     <div class="slide" style="background-image:url('newbanner.jpg')"></div>
     <div class="slide" style="background-image:url('omjnew.jpg')"></div>
   </section>
+  <section id="omj-landing-home">
+  <div class="omj-home-btn-group">
+    <button type="button" class="omj-neon-btn" onclick="bukaDariHome('sales')">SALES</button>
+    <div class="omj-home-divider"></div>
+    <button type="button" class="omj-neon-btn" onclick="bukaDariHome('aftersales')">AFTER SALES</button>
+  </div>
+</section>
   <script>
     const sl=document.querySelectorAll('.slide');let ix=0;
     function goS(n){sl[ix].classList.remove('active');ix=(n+sl.length)%sl.length;sl[ix].classList.add('active')}
@@ -86,6 +99,8 @@
       if(typeof switchCategory==='function')switchCategory(k);
     }
             function pilihMenu(k,i){
+              const hs=document.getElementById('omj-landing-home'),mb=document.querySelector('.container');
+if(hs)hs.style.display='none';if(mb)mb.style.display='block';
       document.querySelectorAll('.m-list').forEach(x=>x.style.display='');
       syncNav(k);
       const b=document.querySelectorAll('#tabs-'+k+' .sub-tab-btn');
@@ -133,8 +148,18 @@
     fb.insertBefore(btnBack, fb.firstChild);
   }
 }
+    function bukaDariHome(kategori) {
+  if (typeof pilihMenu === 'function') pilihMenu(kategori, 0);
+}
+function kembaliKeLandingHome() {
+  const homeSec = document.getElementById('omj-landing-home');
+  const mainBox = document.querySelector('.container');
+  if (homeSec) homeSec.style.display = 'flex';
+  if (mainBox) mainBox.style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
   </script>
-  <div class="container">
+  <div class="container" style="display:none;">
     <div style="display:flex;justify-content:center;margin:-48px auto 22px">
       <button type="button" id="btn-sales" class="main-btn active" style="min-width:280px;background:linear-gradient(180deg,#0e2f56,#061a33);color:#fff;box-shadow:0 8px 20px rgba(6,26,51,.35);border:2px solid #fff" onclick="syncNav('sales')">SALES</button>
       <button type="button" id="btn-aftersales" class="main-btn hidden" style="min-width:280px;background:linear-gradient(180deg,#0e2f56,#061a33);color:#fff;box-shadow:0 8px 20px rgba(6,26,51,.35);border:2px solid #fff" onclick="syncNav('aftersales')">AFTER SALES</button>
