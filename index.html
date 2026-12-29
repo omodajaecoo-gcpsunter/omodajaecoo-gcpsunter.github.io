@@ -107,11 +107,7 @@
       syncNav(k);
       const b=document.querySelectorAll('#tabs-'+k+' .sub-tab-btn');
       if(b[i]){
-           if(k==='aftersales' && i===0){
-      if(typeof openForm==='function') openForm('booking');
-    } else {
-          b[i].click();
-        }
+               b[i].click();
       }
       document.querySelector('.container').scrollIntoView({behavior:'smooth'});
     }
