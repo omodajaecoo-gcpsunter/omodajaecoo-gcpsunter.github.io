@@ -36,7 +36,7 @@
     .slide.active{opacity:1;z-index:1}
     .arr{position:absolute;top:50%;transform:translateY(-50%);z-index:10;width:36px;height:36px;border-radius:50%;background:rgba(2,17,36,.6);border:1px solid rgba(255,255,255,.6);color:#fff;cursor:pointer}
     .arr.l{left:14px}.arr.r{right:14px}
-    .container{width:94%;max-width:1280px;margin:-24px auto 40px;background:radial-gradient(circle at 50% 0%,rgba(56,189,248,.85) 0%,rgba(186,230,253,.92) 30%,rgba(224,242,254,.96) 100%);backdrop-filter:blur(14px);border:1.5px solid rgba(255,255,255,.85);border-radius:20px;padding:22px 42px 36px;box-shadow:0 20px 50px rgba(0,119,255,.35),0 0 30px rgba(2,17,36,.9);position:relative;z-index:20}
+   .container{width:94%;max-width:1120px;margin:-36px auto 40px;background:linear-gradient(180deg, rgba(255,255,255,0.94) 0%, rgba(240,249,255,0.97) 100%);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:2px solid rgba(255,255,255,0.95);border-radius:22px;padding:24px;box-shadow:0 24px 60px rgba(2,17,36,0.45), 0 0 25px rgba(56,189,248,0.25);position:relative;z-index:20}
     .main-nav{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:680px;margin:0 auto 22px}
     .main-btn{padding:13px;font-size:13px;font-weight:800;letter-spacing:1px;border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.55);color:#0f172a;border-radius:10px;cursor:pointer}
     .main-btn.active{background:linear-gradient(180deg,#0e2f56,#061a33);color:#fff;border-color:#061a33;box-shadow:0 6px 16px rgba(6,26,51,.3)}
@@ -53,6 +53,8 @@
     .part-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.part-card{border:1px solid #cbd5e1;border-radius:10px;padding:15px;background:#fff}
     .part-btn{display:inline-block;padding:8px 14px;background:#061833;color:#fff;text-decoration:none;font-size:13px;font-weight:600;border-radius:6px}
         @media(max-width:768px){.top-nav{padding:10px 12px;gap:6px}.brand{font-size:11px;letter-spacing:1.5px}.brand span{margin:0 2px}.nav-r{gap:6px}.icon-btn{font-size:14px;padding:4px}.m-btn{font-size:10px;padding:4px}.pill{padding:5px 10px;font-size:10px}.hero{height:145px}.slide{background-size:100% 100%!important}.arr{width:28px;height:28px;font-size:12px}.container{padding:16px 14px 32px}.main-nav,.form-grid,.part-grid{grid-template-columns:1fr}.form-group.full{grid-column:span 1}}
+ .booking-fullpage-active{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;background:#f8fafc!important;z-index:99999!important;overflow-y:auto!important;padding:24px!important;margin:0!important;border-radius:0!important}
+.btn-back-home-fp{display:inline-flex;align-items:center;gap:8px;background:#0f172a;color:#fff;border:none;padding:10px 18px;border-radius:10px;font-weight:600;font-size:13px;cursor:pointer;margin-bottom:16px}
   </style>
 <body>
     <header class="top-nav">
@@ -100,6 +102,37 @@
       }
       document.querySelector('.container').scrollIntoView({behavior:'smooth'});
     }
+    function aktifkanFullPageBooking() {
+  const fb = document.getElementById('form-booking');
+  const lb = document.getElementById('omjInlineLeadBoard');
+  const fieldsWrap = document.getElementById('booking-fields-wrapper');
+  if (!fb) return;
+
+  fb.classList.remove('hidden');
+  fb.style.display = 'block';
+  fb.classList.add('booking-fullpage-active');
+  if (lb) lb.style.display = 'block';
+
+  if (fieldsWrap) {
+    fieldsWrap.classList.add('hidden');
+    fieldsWrap.style.display = 'none';
+  }
+
+  if (!document.getElementById('btn-kembali-home-fp')) {
+    const btnBack = document.createElement('button');
+    btnBack.id = 'btn-kembali-home-fp';
+    btnBack.type = 'button';
+    btnBack.className = 'btn-back-home-fp';
+    btnBack.innerHTML = '← Kembali ke Home';
+    btnBack.onclick = function() {
+      fb.classList.remove('booking-fullpage-active');
+      fb.classList.add('hidden');
+      fb.style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    fb.insertBefore(btnBack, fb.firstChild);
+  }
+}
   </script>
   <div class="container">
     <div style="display:flex;justify-content:center;margin:-48px auto 22px">
@@ -113,7 +146,7 @@
     </div>
 
           <div id="tabs-aftersales" class="sub-nav hidden">
-      <button type="button" class="sub-tab-btn active" onclick="openForm('booking', this)">1. Booking Service</button>
+   <button type="button" class="sub-tab-btn active" onclick="openForm('booking', this); aktifkanFullPageBooking();">1. Booking Service</button>
      <button type="button" class="sub-tab-btn" onclick="openForm('walkin', this)">2. Service Monitoring</button>
       <button type="button" class="sub-tab-btn" onclick="openForm('sparepart', this)">3. Lihat Accessories</button>
       <button type="button" class="sub-tab-btn" onclick="openForm('complaint', this)">4. Complaint</button>
@@ -245,6 +278,7 @@
       </form>
 
       <form id="form-booking" class="hidden" onsubmit="sendToWhatsApp(event, 'BOOKING SERVICE')">
+        <div id="booking-fields-wrapper" class="hidden">
         <div class="form-section-title">Informasi Pelanggan</div>
         <div class="form-grid">
           <div class="form-group">
@@ -302,6 +336,7 @@
         
         </div>
         <button type="submit" class="submit-btn">Konfirmasi Booking Service</button>
+          </div>
       </form>
       <div id="panel-monitoring-servis" class="hidden" style="max-width: 820px; margin: 0 auto 20px auto;">
   <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; margin-bottom: 18px;">
@@ -1301,17 +1336,13 @@
       btnMulai.textContent = "Silakan Pilih Tanggal Lain - Bengkel Libur (" + ketLibur + ")";
       btnMulai.style.background = "#94a3b8";
       btnMulai.onclick = null;
-      const formBooking = document.getElementById("form-booking");
-      if (formBooking) { formBooking.classList.add("hidden"); formBooking.style.display = "none"; }
-         } else if (isHariHAtauLewat) {
+       } else if (isHariHAtauLewat) {
         btnMulai.disabled = false;
         btnMulai.textContent = "Booking Hari H Ditutup — Klik untuk ke Walk-In Service 👉";
         btnMulai.style.background = "#d97706";
         btnMulai.style.cursor = "pointer";
-        const formBooking = document.getElementById("form-booking");
-      if (formBooking) { formBooking.classList.add("hidden"); formBooking.style.display = "none"; }
-        btnMulai.onclick = function(e) {
-          e.preventDefault();
+           btnMulai.onclick = function(e) {
+     e.preventDefault();
           e.stopImmediatePropagation();
 
           const formWalkin = document.getElementById("form-walkin");
@@ -1350,8 +1381,6 @@
           formWalkin.classList.add("hidden");
           formWalkin.style.display = "none";
         }
-            const formBooking = document.getElementById("form-booking");
-    if (formBooking) { formBooking.classList.add("hidden"); formBooking.style.display = "none"; }
         btnMulai.disabled = true;
         btnMulai.textContent = "Kuota Booking Tanggal Ini Sudah Penuh (10/10)";
         btnMulai.style.background = "#94a3b8";
@@ -1362,8 +1391,7 @@
           formWalkin.classList.add("hidden");
           formWalkin.style.display = "none";
         }
-            const formBooking = document.getElementById("form-booking");
-    if (formBooking) { formBooking.classList.add("hidden"); formBooking.style.display = "none"; }
+        
         btnMulai.disabled = false;
         btnMulai.textContent = "👉 Click For Booking";
         btnMulai.style.background = "#0f5132";
@@ -1374,6 +1402,8 @@
           modeIsiForm = true;
           aturTampilanTabBooking();
           bookingTabSection.scrollIntoView({ behavior: "smooth", block: "start" });
+               const fieldsWrap = document.getElementById("booking-fields-wrapper");
+     if (fieldsWrap) { fieldsWrap.classList.remove("hidden"); fieldsWrap.style.display = "block"; }
         };
       }
     }
