@@ -1301,11 +1301,15 @@
       btnMulai.textContent = "Silakan Pilih Tanggal Lain - Bengkel Libur (" + ketLibur + ")";
       btnMulai.style.background = "#94a3b8";
       btnMulai.onclick = null;
+      const formBooking = document.getElementById("form-booking");
+      if (formBooking) { formBooking.classList.add("hidden"); formBooking.style.display = "none"; }
          } else if (isHariHAtauLewat) {
         btnMulai.disabled = false;
         btnMulai.textContent = "Booking Hari H Ditutup — Klik untuk ke Walk-In Service 👉";
         btnMulai.style.background = "#d97706";
         btnMulai.style.cursor = "pointer";
+        const formBooking = document.getElementById("form-booking");
+      if (formBooking) { formBooking.classList.add("hidden"); formBooking.style.display = "none"; }
         btnMulai.onclick = function(e) {
           e.preventDefault();
           e.stopImmediatePropagation();
@@ -1346,6 +1350,8 @@
           formWalkin.classList.add("hidden");
           formWalkin.style.display = "none";
         }
+            const formBooking = document.getElementById("form-booking");
+    if (formBooking) { formBooking.classList.add("hidden"); formBooking.style.display = "none"; }
         btnMulai.disabled = true;
         btnMulai.textContent = "Kuota Booking Tanggal Ini Sudah Penuh (10/10)";
         btnMulai.style.background = "#94a3b8";
@@ -1356,6 +1362,8 @@
           formWalkin.classList.add("hidden");
           formWalkin.style.display = "none";
         }
+            const formBooking = document.getElementById("form-booking");
+    if (formBooking) { formBooking.classList.add("hidden"); formBooking.style.display = "none"; }
         btnMulai.disabled = false;
         btnMulai.textContent = "👉 Click For Booking";
         btnMulai.style.background = "#0f5132";
