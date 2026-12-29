@@ -77,12 +77,9 @@
       <div class="m-drop"><button type="button" id="top-aftersales" class="pill" onclick="tglDrop(this)">AFTER SALES ▾</button><div class="m-list"><a href="#" onclick="pilihMenu('aftersales',0);return false">1. Booking Service</a><a href="#" onclick="pilihMenu('aftersales',1);return false">2. Service Monitoring</a><a href="#" onclick="pilihMenu('aftersales',2);return false">3. Lihat Accessories</a><a href="#" onclick="pilihMenu('aftersales',3);return false">4. Complaint</a><a href="#" onclick="pilihMenu('aftersales',4);return false">5. Review After Service</a></div></div>
     </div>
   </header>
-  <section class="hero">
-    <button type="button" class="arr l" onclick="mvS(-1)">❮</button><button type="button" class="arr r" onclick="mvS(1)">❯</button>
-    <div class="slide active" style="background-image:url('slide1.jpg')"></div>
-    <div class="slide" style="background-image:url('newbanner.jpg')"></div>
-    <div class="slide" style="background-image:url('omjnew.jpg')"></div>
-  </section>
+ <section class="hero">
+  <div class="slide active" style="background-image:url('OMJ-Final.png')"></div>
+</section>
   <section id="omj-landing-home">
   <div class="omj-home-btn-group">
     <button type="button" class="omj-neon-btn" onclick="bukaDariHome('sales')">SALES</button>
@@ -104,8 +101,8 @@
       if(typeof switchCategory==='function')switchCategory(k);
     }
             function pilihMenu(k,i){
-              const hs=document.getElementById('omj-landing-home'),mb=document.querySelector('.container');
-if(hs)hs.style.display='none';if(mb)mb.style.display='block';
+           const hs=document.getElementById('omj-landing-home'),mb=document.querySelector('.container'),hr=document.querySelector('.hero');
+  if(hs)hs.style.display='none';if(mb)mb.style.display='block';if(hr)hr.style.display='block';
       document.querySelectorAll('.m-list').forEach(x=>x.style.display='');
       syncNav(k);
       const b=document.querySelectorAll('#tabs-'+k+' .sub-tab-btn');
@@ -159,8 +156,10 @@ if(hs)hs.style.display='none';if(mb)mb.style.display='block';
 function kembaliKeLandingHome() {
   const homeSec = document.getElementById('omj-landing-home');
   const mainBox = document.querySelector('.container');
+  const heroSec = document.querySelector('.hero');
   if (homeSec) homeSec.style.display = 'flex';
   if (mainBox) mainBox.style.display = 'none';
+  if (heroSec) heroSec.style.display = 'none';
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
   </script>
