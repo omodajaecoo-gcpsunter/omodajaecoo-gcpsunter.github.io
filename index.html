@@ -31,12 +31,12 @@
     .m-list a:hover{background:#0284c7}
     .pill{padding:7px 22px;border-radius:20px;font-size:12px;font-weight:800;cursor:pointer;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.05);color:#fff;white-space:nowrap}
     .pill.active,.pill:hover{background:linear-gradient(90deg,#0284c7,#00c6ff);border-color:#7dd3fc;box-shadow:0 0 14px rgba(0,198,255,.65)}
-    .hero{display:none!important}
+    .hero{position:relative;width:100%;height:420px;background:#03152e;overflow:hidden;display:none}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity .7s;background-size:100% 100%;background-position:center;background-repeat:no-repeat}
 .slide.active{opacity:1;z-index:1}
 .arr{position:absolute;top:50%;transform:translateY(-50%);z-index:10;width:36px;height:36px;border-radius:50%;background:rgba(2,17,36,.6);border:1px solid rgba(255,255,255,.6);color:#fff;cursor:pointer}
 .arr.l{left:14px}.arr.r{right:14px}
-.container{width:94%;max-width:1120px;margin:24px auto 40px;background:linear-gradient(180deg, rgba(255,255,255,0.94) 0%, rgba(240,249,255,0.97) 100%);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:2px solid rgba(255,255,255,0.95);border-radius:22px;padding:24px;box-shadow:0 24px 60px rgba(2,17,36,0.45), 0 0 25px rgba(56,189,248,0.25);position:relative;z-index:20}
+.container{width:94%;max-width:1120px;margin:-36px auto 40px;background:linear-gradient(180deg, rgba(255,255,255,0.94) 0%, rgba(240,249,255,0.97) 100%);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:2px solid rgba(255,255,255,0.95);border-radius:22px;padding:24px;box-shadow:0 24px 60px rgba(2,17,36,0.45), 0 0 25px rgba(56,189,248,0.25);position:relative;z-index:20}
     .main-nav{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:680px;margin:0 auto 22px}
     .main-btn{padding:13px;font-size:13px;font-weight:800;letter-spacing:1px;border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.55);color:#0f172a;border-radius:10px;cursor:pointer}
     .main-btn.active{background:linear-gradient(180deg,#0e2f56,#061a33);color:#fff;border-color:#061a33;box-shadow:0 6px 16px rgba(6,26,51,.3)}
@@ -55,12 +55,17 @@
         @media(max-width:768px){.top-nav{padding:10px 12px;gap:6px}.brand{font-size:11px;letter-spacing:1.5px}.brand span{margin:0 2px}.nav-r{gap:6px}.icon-btn{font-size:14px;padding:4px}.m-btn{font-size:10px;padding:4px}.pill{padding:5px 10px;font-size:10px}.hero{height:145px}.slide{background-size:100% 100%!important}.arr{width:28px;height:28px;font-size:12px}.container{padding:16px 14px 32px}.main-nav,.form-grid,.part-grid{grid-template-columns:1fr}.form-group.full{grid-column:span 1}}
  .booking-fullpage-active{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;background:#f8fafc!important;z-index:99999!important;overflow-y:auto!important;padding:24px!important;margin:0!important;border-radius:0!important}
 .btn-back-home-fp{display:inline-flex;align-items:center;gap:8px;background:#0f172a;color:#fff;border:none;padding:10px 18px;border-radius:10px;font-weight:600;font-size:13px;cursor:pointer;margin-bottom:16px}
-#omj-landing-home{position:relative;width:100%;min-height:calc(100vh - 64px);background:url('omj-hero.png') center/cover no-repeat;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:11vh}
-.omj-home-btn-group{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;z-index:10}
+#omj-landing-home{position:relative;width:100%;min-height:calc(100vh - 56px);background:#03152e url('omj-hero.png') center top/cover no-repeat;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:10vh}
+.omj-home-btn-group{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;z-index:10;padding:0 16px}
 .omj-home-divider{width:2px;height:36px;background:rgba(56,189,248,.7);box-shadow:0 0 10px #38bdf8}
-.omj-neon-btn{min-width:210px;padding:14px 32px;border-radius:999px;background:rgba(3,21,46,.75);backdrop-filter:blur(8px);border:2px solid #38bdf8;color:#fff;font-size:16px;font-weight:700;letter-spacing:1.5px;cursor:pointer;box-shadow:0 0 18px rgba(56,189,248,.65),inset 0 0 12px rgba(56,189,248,.35);transition:all .25s ease}
+.omj-neon-btn{min-width:210px;padding:14px 32px;border-radius:999px;background:rgba(3,21,46,.82);backdrop-filter:blur(8px);border:2px solid #38bdf8;color:#fff;font-size:16px;font-weight:700;letter-spacing:1.5px;cursor:pointer;box-shadow:0 0 18px rgba(56,189,248,.65),inset 0 0 12px rgba(56,189,248,.35);transition:all .25s ease}
 .omj-neon-btn:hover{background:#0284c7;transform:translateY(-2px) scale(1.03);box-shadow:0 0 28px rgba(56,189,248,.95)}
-@media(max-width:600px){.omj-home-divider{display:none}.omj-neon-btn{min-width:160px;padding:12px 22px;font-size:14px}}
+@media(max-width:768px){
+  #omj-landing-home{background-size:100% auto;background-position:center 15%;min-height:calc(100vh - 52px);padding-bottom:14vh}
+  .omj-home-divider{display:none}
+  .omj-home-btn-group{gap:14px;width:100%}
+  .omj-neon-btn{min-width:140px;flex:1;max-width:175px;padding:12px 16px;font-size:13px;letter-spacing:1px}
+}
   </style>
 <body>
     <header class="top-nav">
