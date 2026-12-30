@@ -1134,10 +1134,9 @@ function kembaliKeLandingHome() {
     <button type="button" onclick="downloadGambarTiket()" style="background: #007a5e; color: #ffffff; border: none; border-radius: 8px; padding: 13px 20px; width: 100%; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 10px;">
       📥 Simpan Tiket ke Galeri HP
     </button>
-<button type="button" onclick="document.getElementById('omjBookingPopupModal').style.display='none'; document.querySelectorAll('[id*=\'Modal\'], [id*=\'modal\'], [id*=\'Step\'], [id*=\'step\'], [id*=\'Confirm\'], [id*=\'confirm\'], [id*=\'Success\'], [id*=\'success\']').forEach(m=>{ if(!m.contains(document.getElementById('tbodyInlineLead'))) m.style.display='none'; }); ['aftersales','tabs-aftersales','booking','section-aftersales'].forEach(id=>{ const el=document.getElementById(id); if(el){ el.classList.remove('hidden'); el.style.display='block'; } }); let p=document.getElementById('tbodyInlineLead'); while(p && p!==document.body){ if(p.style && p.style.display==='none') p.style.removeProperty('display'); p.classList.remove('hidden'); p=p.parentElement; } document.querySelectorAll('#tabs-aftersales form, #form-booking, #form-walkin').forEach(f=>f.style.display='none'); const btnBack=document.getElementById('btnBackToLead'); if(btnBack) btnBack.style.display='none'; const tgl=(document.getElementById('popTanggal')||{}).textContent.trim(); const inp=document.getElementById('inlineLeadDate'); if(inp && tgl) inp.value=tgl; if(typeof muatInlineLeadBoard==='function') muatInlineLeadBoard(tgl||undefined);" style="background:#0f172a; color:#ffffff; border:none; border-radius:8px; padding:13px 20px; width:100%; font-size:15px; font-weight:600; cursor:pointer;">
+<button type="button" onclick="sessionStorage.setItem('bukaBookingSetelahReload', (document.getElementById('popTanggal')||{}).textContent.trim()); location.reload();" style="background:#0f172a; color:#ffffff; border:none; border-radius:8px; padding:13px 20px; width:100%; font-size:15px; font-weight:600; cursor:pointer;">
   Tutup & Kembali ke Daftar Antrean
 </button>
-
   </div>
 </div>
 <script>
@@ -3589,6 +3588,22 @@ document.addEventListener('input', (e) => {
   if (p !== null && el.value !== lama) el.setSelectionRange(p + (el.value.length - lama.length), p + (el.value.length - lama.length));
 });
   window.addEventListener('load', () => { if (typeof SCRIPT_URL_BOOKING !== 'undefined') fetch(`${SCRIPT_URL_BOOKING}?action=ping`).catch(() => {}); });
+</script>
+  <script>
+window.addEventListener('DOMContentLoaded', function() {
+  const tglReload = sessionStorage.getItem('bukaBookingSetelahReload');
+  if (tglReload !== null) {
+    sessionStorage.removeItem('bukaBookingSetelahReload');
+    setTimeout(function() {
+      if (typeof pilihMenu === 'function') pilihMenu('aftersales', 0);
+      setTimeout(function() {
+        const inp = document.getElementById('inlineLeadDate');
+        if (inp && tglReload) { inp.value = tglReload; inp.dispatchEvent(new Event('change')); }
+        if (typeof muatInlineLeadBoard === 'function') muatInlineLeadBoard(tglReload || undefined);
+      }, 400);
+    }, 200);
+  }
+});
 </script>
 </body>
 </html>
