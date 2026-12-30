@@ -2197,9 +2197,27 @@ document.addEventListener("click", e => { const b = e.target && e.target.closest
       return;
     }
 
-    // 2. TOMBOL HIJAU (H+1 -> FORM DATA DIRI -> PILIH SLOT ANTREAN)
-     if (teksTombol.includes("Click For Booking")) return;
- 
+     // 2. TOMBOL HIJAU (H+1 -> FORM DATA DIRI -> PILIH SLOT ANTREAN)
+  if (teksTombol.includes("Click For Booking")) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const t = (document.getElementById("inlineLeadDate") || {}).value || "";
+    const inpTgl = document.querySelector('#tabs-aftersales input[type="date"]:not(#inlineLeadDate)');
+    if (inpTgl && t) { inpTgl.value = t; inpTgl.setAttribute("data-locked-date", t); }
+    const lb = document.getElementById("leadBoard");
+    if (lb) lb.style.setProperty("display", "none", "important");
+    const btnBack = document.getElementById("btnBackToLead");
+    if (btnBack) btnBack.style.setProperty("display", "block", "important");
+    const wadah = document.querySelector("#tabs-aftersales .card, #tabs-aftersales");
+    const formBk = document.querySelector("#tabs-aftersales form:not(#form-walkin)") || document.getElementById("form-booking");
+    if (formBk) {
+      formBk.classList.remove("hidden");
+      formBk.style.setProperty("display", "block", "important");
+      if (wadah) wadah.appendChild(formBk);
+      formBk.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    return;
+  }
   }, true);
     // === FITUR SERVICE MONITORING (REAL-TIME GOOGLE SHEETS) ===
   const MONITORING_SHEET_ID = "1bI8vGMLDeyZszygljTassMbrCB4mfSoGUXYZCIy9dpw";
