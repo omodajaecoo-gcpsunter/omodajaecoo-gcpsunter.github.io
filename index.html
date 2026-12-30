@@ -1086,7 +1086,7 @@ function kembaliKeLandingHome() {
 
     <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
       <button type="button" id="btnUbahAntrean" class="omj-btn-warning" onclick="prosesUbahNomor()">Ubah Nomor Antrean (Sisa 1x)</button>
-      <button type="button" class="omj-btn-secondary" onclick="selesaiKembaliAwal()">Selesai / Kembali ke Menu Awal</button>
+     <button type="button" class="omj-btn-primary" onclick="const m=this.closest('[id]'); if(m) m.style.display='none'; document.getElementById('omjBookingPopupModal').style.display='flex';">Selesai & Lihat E-Ticket</button>
     </div>
   </div>
 </div>
