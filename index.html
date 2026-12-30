@@ -696,13 +696,13 @@ function kembaliKeLandingHome() {
           <button type="button" onclick="var el=document.getElementById('footer-sales-list'); var isOpen=el.style.display==='flex'; el.style.display=isOpen?'none':'flex'; document.getElementById('footer-aftersales-list').style.display='none'; this.querySelector('span').textContent=isOpen?'▸':'▾'; document.getElementById('arrow-aftersales').textContent='▸'; switchCategory('sales');" style="background: none; border: none; color: #ffffff; font-size: 14px; font-weight: 600; padding: 0; cursor: pointer; display: flex; align-items: center; gap: 6px;">
             <span id="arrow-sales" style="color: #38bdf8;">▸</span> Sales (Penjualan)
           </button>
-          <ul id="footer-sales-list" style="display: none; list-style: none; padding: 8px 0 4px 16px; margin: 0; font-size: 13.5px; flex-direction: column; gap: 6px; border-left: 1px solid #334155; margin-left: 5px; margin-top: 6px;">
-            <li><a href="#tabs-sales" onclick="switchCategory('sales'); openForm('testdrive', document.querySelectorAll('#tabs-sales button')[0])" style="color: #cbd5e1; text-decoration: none;">1. Test Drive</a></li>
-            <li><a href="#tabs-sales" onclick="switchCategory('sales'); openForm('pembelian', document.querySelectorAll('#tabs-sales button')[1])" style="color: #cbd5e1; text-decoration: none;">2. Pemesanan Unit</a></li>
-            <li><a href="#tabs-sales" onclick="switchCategory('sales'); openForm('bpkb', document.querySelectorAll('#tabs-sales button')[2])" style="color: #cbd5e1; text-decoration: none;">3. Tanya BPKB / TNKB</a></li>
-          </ul>
+          <ul id="footer-sales-list" style="display: none; list-style: none; padding: 8px 0 4px 16px; margin: 0; font-size: 13.5px; flex-direction: column; gap: 8px; border-left: 1px solid #334155; margin-left: 5px; margin-top: 6px; position: relative; z-index: 20;">
+  <li><a href="#" onclick="pilihMenu('sales',0); return false;" style="color: #cbd5e1; text-decoration: none; display: block; padding: 4px 0;">1. Test Drive</a></li>
+  <li><a href="#" onclick="pilihMenu('sales',1); return false;" style="color: #cbd5e1; text-decoration: none; display: block; padding: 4px 0;">2. Pemesanan Unit</a></li>
+  <li><a href="#" onclick="pilihMenu('sales',2); return false;" style="color: #cbd5e1; text-decoration: none; display: block; padding: 4px 0;">3. Tanya BPKB / TNKB</a></li>
+  </ul>
         </div>
-
+        
         <!-- Divisi 2: After Sales -->
         <div>
           <button type="button" onclick="var el=document.getElementById('footer-aftersales-list'); var isOpen=el.style.display==='flex'; el.style.display=isOpen?'none':'flex'; document.getElementById('footer-sales-list').style.display='none'; this.querySelector('span').textContent=isOpen?'▸':'▾'; document.getElementById('arrow-sales').textContent='▸'; switchCategory('aftersales');" style="background: none; border: none; color: #ffffff; font-size: 14px; font-weight: 600; padding: 0; cursor: pointer; display: flex; align-items: center; gap: 6px;">
@@ -738,7 +738,7 @@ function kembaliKeLandingHome() {
                     Web: <a href="/" style="color: #38bdf8; text-decoration: none;">omodajaecoo-gcpsunter.github.io</a>
         </p>
         <p style="margin: 0; font-size: 14px; color: #94a3b8;">
-          Setiap Hari: 08.30 – 19.00 WIB
+        Senin – Jumat: 08.30 – 16.30 WIB<br>Sabtu: 08.30 – 14.30 WIB
         </p>
       </div>
 
