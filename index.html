@@ -2226,14 +2226,14 @@ function kembaliKeLandingHome() {
    if (wadahUtama) {
      papanJadwal.style.display = "none";
 
-     Array.from(wadahUtama.children).forEach(el => {
-       if (el !== papanJadwal && el.id !== "form-walkin" && el.id !== "panel-monitoring-servis") {
-         el.style.display = el.tagName === "BUTTON" ? "block" : "";
-         const tglInp = el.querySelector('input[name="Tanggal_Servis"], input[type="date"]');
-         if (tglInp && dipilihTgl) tglInp.value = dipilihTgl;
-       }
-     });
-
+    Array.from(wadahUtama.children).forEach(el => {
+      if (el !== papanJadwal && el.id !== "form-walkin" && el.id !== "panel-monitoring-servis") {
+        el.classList.remove("hidden");
+        el.style.setProperty("display", el.tagName === "BUTTON" ? "block" : "", "important");
+        const tglInp = el.querySelector('input[name="Tanggal_Servis"], input[type="date"]');
+        if (tglInp && dipilihTgl) { tglInp.value = dipilihTgl; tglInp.setAttribute("data-locked-date", dipilihTgl); }
+      }
+    });
      wadahUtama.scrollIntoView({ behavior: "smooth", block: "start" });
    }
  }
