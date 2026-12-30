@@ -1403,13 +1403,15 @@ document.addEventListener("click", e => { const b = e.target && e.target.closest
         btnMulai.textContent = "👉 Click For Booking";
         btnMulai.style.background = "#0f5132";
         btnMulai.style.cursor = "pointer";
-                   btnMulai.onclick = function(e) {
+                       btnMulai.onclick = function(e) {
         if (e) { e.preventDefault(); e.stopPropagation(); }
         const t = document.getElementById("inlineLeadDate").value || todayStr;
         if (inputTanggal) { inputTanggal.value = t; inputTanggal.setAttribute("data-locked-date", t); }
         modeIsiForm = true;
+        if (typeof aturTampilanTabBooking === "function") aturTampilanTabBooking();
         if (leadBoard) leadBoard.style.setProperty("display", "none", "important");
         if (typeof btnBackToLead !== "undefined") btnBackToLead.style.setProperty("display", "block", "important");
+        if (typeof elemenAsli !== "undefined") elemenAsli.forEach(el => { el.classList.remove("hidden"); el.style.setProperty("display", "block", "important"); });
         const f = document.querySelector("#tabs-aftersales form:not(#form-walkin)") || document.getElementById("form-booking") || (typeof bookingForm !== "undefined" ? bookingForm : null);
         if (f) { f.classList.remove("hidden"); f.style.setProperty("display", "block", "important"); bookingTabSection.appendChild(f); f.scrollIntoView({ behavior: "smooth", block: "start" }); }
       };
