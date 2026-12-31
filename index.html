@@ -1117,7 +1117,7 @@ function kembaliKeLandingHome() {
     <button type="button" onclick="downloadGambarTiket()" style="background: #007a5e; color: #ffffff; border: none; border-radius: 8px; padding: 13px 20px; width: 100%; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 10px;">
       📥 Simpan Tiket ke Galeri HP
     </button>
-<button type="button" onclick="sessionStorage.setItem('bukaBookingSetelahReload', JSON.stringify({tgl:(document.getElementById('popTanggal')||{}).textContent.trim(), no:(document.getElementById('popNomor')||{}).textContent.replace('#','').trim(), nopol:(document.getElementById('popNopol')||{}).textContent.trim(), tipe:(document.getElementById('popTipe')||{}).textContent.trim(), kat:(document.getElementById('popKategori')||{}).textContent.trim()})); location.reload();" style="background:#0f172a; color:#ffffff; border:none; border-radius:8px; padding:13px 20px; width:100%; font-size:15px; font-weight:600; cursor:pointer;">
+<button type="button" onclick="const g=id=>(document.getElementById(id)?.textContent||'').trim(); sessionStorage.setItem('bukaBookingSetelahReload', JSON.stringify({tgl:g('popTanggal'), no:g('popNomor').replace('#',''), nopol:g('popNopol'), tipe:g('popTipe'), kat:g('popKategori')})); location.reload();" style="background:#0f172a; color:#ffffff; border:none; border-radius:8px; padding:13px 20px; width:100%; font-size:15px; font-weight:600; cursor:pointer;">
   Tutup & Kembali ke Daftar Antrean
 </button>
   </div>
