@@ -1134,7 +1134,7 @@ function kembaliKeLandingHome() {
     <button type="button" onclick="downloadGambarTiket()" style="background: #007a5e; color: #ffffff; border: none; border-radius: 8px; padding: 13px 20px; width: 100%; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 10px;">
       📥 Simpan Tiket ke Galeri HP
     </button>
-<button type="button" onclick="sessionStorage.setItem('bukaBookingSetelahReload', (document.getElementById('popTanggal')||{}).textContent.trim()); location.reload();" style="background:#0f172a; color:#ffffff; border:none; border-radius:8px; padding:13px 20px; width:100%; font-size:15px; font-weight:600; cursor:pointer;">
+<button type="button" onclick="sessionStorage.setItem('bukaBookingSetelahReload', JSON.stringify({tgl:(document.getElementById('popTanggal')||{}).textContent.trim(), no:(document.getElementById('popNomor')||{}).textContent.replace('#','').trim(), nopol:(document.getElementById('popNopol')||{}).textContent.trim(), tipe:(document.getElementById('popTipe')||{}).textContent.trim(), kat:(document.getElementById('popKategori')||{}).textContent.trim()})); location.reload();" style="background:#0f172a; color:#ffffff; border:none; border-radius:8px; padding:13px 20px; width:100%; font-size:15px; font-weight:600; cursor:pointer;">
   Tutup & Kembali ke Daftar Antrean
 </button>
   </div>
@@ -3589,23 +3589,29 @@ document.addEventListener('input', (e) => {
 });
   window.addEventListener('load', () => { if (typeof SCRIPT_URL_BOOKING !== 'undefined') fetch(`${SCRIPT_URL_BOOKING}?action=ping`).catch(() => {}); });
 </script>
- <script>
-window.addEventListener('DOMContentLoaded', function() {
-  const tglReload = sessionStorage.getItem('bukaBookingSetelahReload');
-  if (tglReload !== null) {
-    sessionStorage.removeItem('bukaBookingSetelahReload');
-    if (typeof pilihMenu === 'function') pilihMenu('aftersales', 0);
-    [400, 1000].forEach(function(delay) {
-      setTimeout(function() {
-        const inp = document.getElementById('inlineLeadDate');
-        if (inp && tglReload) {
-          inp.value = tglReload;
-          inp.dispatchEvent(new Event('change'));
-        }
-        if (typeof muatInlineLeadBoard === 'function') muatInlineLeadBoard(tglReload || undefined);
-      }, delay);
-    });
-  }
+<script>
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.addEventListener('DOMContentLoaded', () => {
+  window.scrollTo(0, 0);
+  const raw = sessionStorage.getItem('bukaBookingSetelahReload');
+  if (!raw) return;
+  sessionStorage.removeItem('bukaBookingSetelahReload');
+  let d = {}; try { d = JSON.parse(raw); } catch(e) { d = { tgl: raw }; }
+  if (typeof pilihMenu === 'function') pilihMenu('aftersales', 0);
+  const sync = () => {
+    const inp = document.getElementById('inlineLeadDate');
+    if (inp && d.tgl && inp.value !== d.tgl) { inp.value = d.tgl; inp.dispatchEvent(new Event('change')); }
+    if (typeof muatInlineLeadBoard === 'function') muatInlineLeadBoard(d.tgl || undefined);
+    setTimeout(() => {
+      const tr = document.querySelectorAll('#tbodyInlineLead tr')[parseInt(d.no, 10) - 1];
+      if (!tr || !tr.textContent.includes('Tersedia')) return;
+      const td = tr.querySelectorAll('td'), m = (d.nopol || '').length > 4 ? d.nopol.slice(0, 3) + '***' + d.nopol.slice(-2) : (d.nopol || '');
+      if (td[1]) td[1].innerHTML = `<span style="font-weight:600;color:#1e293b;">${m} (Terisi)</span>`;
+      if (td[2]) td[2].textContent = d.tipe || '-';
+      if (td[3]) td[3].textContent = d.kat || '-';
+    }, 600);
+  };
+  [400, 1400, 2600].forEach(ms => setTimeout(sync, ms));
 });
 </script>
 </body>
