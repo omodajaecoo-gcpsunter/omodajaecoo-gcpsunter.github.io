@@ -94,7 +94,7 @@
        function mvS(d){goS(ix+d)}if(sl.length>1)setInterval(()=>mvS(1),4000);
     function tglDrop(btn){const m=btn.nextElementSibling,o=m.style.display==='block';document.querySelectorAll('.m-list').forEach(x=>x.style.display='');if(!o)m.style.display='block'}
     document.addEventListener('click',e=>{if(!e.target.closest('.m-drop'))document.querySelectorAll('.m-list').forEach(x=>x.style.display='')});
-    function syncNav(k){['top-sales','top-aftersales'].forEach(id=>document.getElementById(id)?.classList.toggle('active',id==='top-'+k));document.getElementById('btn-sales')?.classList.toggle('hidden',k==='sales');document.getElementById('btn-aftersales')?.classList.toggle('hidden',k!=='aftersales');if(typeof switchCategory==='function')switchCategory(k);}
+ function syncNav(k){['top-sales','top-aftersales'].forEach(id=>document.getElementById(id)?.classList.toggle('active',id==='top-'+k));document.getElementById('btn-sales')?.classList.toggle('hidden',k!=='sales');document.getElementById('btn-aftersales')?.classList.toggle('hidden',k!=='aftersales');if(typeof switchCategory==='function')switchCategory(k);}
     function pilihMenu(k,i){
       const hs=document.getElementById('omj-landing-home'),mb=document.querySelector('.container'),hr=document.querySelector('.hero');
      if(hs)hs.style.display='none';if(mb)mb.style.display='block';if(hr){hr.style.display='block';hr.style.height='';hr.style.minHeight='';}
