@@ -3589,19 +3589,22 @@ document.addEventListener('input', (e) => {
 });
   window.addEventListener('load', () => { if (typeof SCRIPT_URL_BOOKING !== 'undefined') fetch(`${SCRIPT_URL_BOOKING}?action=ping`).catch(() => {}); });
 </script>
-  <script>
+ <script>
 window.addEventListener('DOMContentLoaded', function() {
   const tglReload = sessionStorage.getItem('bukaBookingSetelahReload');
   if (tglReload !== null) {
     sessionStorage.removeItem('bukaBookingSetelahReload');
-    setTimeout(function() {
-      if (typeof pilihMenu === 'function') pilihMenu('aftersales', 0);
+    if (typeof pilihMenu === 'function') pilihMenu('aftersales', 0);
+    [400, 1000].forEach(function(delay) {
       setTimeout(function() {
         const inp = document.getElementById('inlineLeadDate');
-        if (inp && tglReload) { inp.value = tglReload; inp.dispatchEvent(new Event('change')); }
+        if (inp && tglReload) {
+          inp.value = tglReload;
+          inp.dispatchEvent(new Event('change'));
+        }
         if (typeof muatInlineLeadBoard === 'function') muatInlineLeadBoard(tglReload || undefined);
-      }, 400);
-    }, 200);
+      }, delay);
+    });
   }
 });
 </script>
