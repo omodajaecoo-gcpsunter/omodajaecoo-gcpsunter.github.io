@@ -1117,7 +1117,7 @@ function kembaliKeLandingHome() {
     <button type="button" onclick="downloadGambarTiket()" style="background: #007a5e; color: #ffffff; border: none; border-radius: 8px; padding: 13px 20px; width: 100%; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 10px;">
       📥 Simpan Tiket ke Galeri HP
     </button>
-<button type="button" onclick="const g=id=>(document.getElementById(id)?.textContent||'').trim(); sessionStorage.setItem('bukaBookingSetelahReload', JSON.stringify({tgl:g('popTanggal'), no:g('popNomor').replace('#',''), nopol:g('popNopol'), tipe:g('popTipe'), kat:g('popKategori')})); location.reload();" style="background:#0f172a; color:#ffffff; border:none; border-radius:8px; padding:13px 20px; width:100%; font-size:15px; font-weight:600; cursor:pointer;">
+<button type="button" onclick="tutupTiketKeAntrean()" style="background:#0f172a; color:#ffffff; border:none; border-radius:8px; padding:13px 20px; width:100%; font-size:15px; font-weight:600; cursor:pointer;">
   Tutup & Kembali ke Daftar Antrean
 </button>
   </div>
@@ -3575,29 +3575,31 @@ document.addEventListener('input', (e) => {
 <script>
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 window.addEventListener('beforeunload', () => window.scrollTo(0, 0));
-window.addEventListener('load', () => { if (!sessionStorage.getItem('bukaBookingSetelahReload')) setTimeout(() => window.scrollTo(0, 0), 50); });
-window.addEventListener('DOMContentLoaded', () => {
-  window.scrollTo(0, 0);
-  const raw = sessionStorage.getItem('bukaBookingSetelahReload');
-  if (!raw) return;
-  sessionStorage.removeItem('bukaBookingSetelahReload');
-  let d = {}; try { d = JSON.parse(raw); } catch(e) { d = { tgl: raw }; }
+window.addEventListener('DOMContentLoaded', () => window.scrollTo(0, 0));
+function tutupTiketKeAntrean() {
+  const g = id => (document.getElementById(id)?.textContent || '').trim();
+  const d = { tgl: g('popTanggal'), no: g('popNomor').replace('#', ''), nopol: g('popNopol'), tipe: g('popTipe'), kat: g('popKategori') };
+  const modal = document.getElementById('omjBookingPopupModal'); if (modal) modal.style.display = 'none';
   if (typeof pilihMenu === 'function') pilihMenu('aftersales', 0);
-  const sync = () => {
-    const inp = document.getElementById('inlineLeadDate');
-    if (inp && d.tgl && inp.value !== d.tgl) { inp.value = d.tgl; inp.dispatchEvent(new Event('change')); }
-    if (typeof muatInlineLeadBoard === 'function') muatInlineLeadBoard(d.tgl || undefined);
-    setTimeout(() => {
-      const tr = document.querySelectorAll('#tbodyInlineLead tr')[parseInt(d.no, 10) - 1];
-      if (!tr || !tr.textContent.includes('Tersedia')) return;
-      const td = tr.querySelectorAll('td'), m = (d.nopol || '').length > 4 ? d.nopol.slice(0, 3) + '***' + d.nopol.slice(-2) : (d.nopol || '');
+  const sisip = () => {
+    const inp = document.getElementById('inlineLeadDate'); if (inp && d.tgl && inp.value !== d.tgl) inp.value = d.tgl;
+    const tr = document.querySelectorAll('#tbodyInlineLead tr')[parseInt(d.no, 10) - 1];
+    if (tr && d.nopol) {
+      const td = tr.querySelectorAll('td'), m = d.nopol.length > 4 ? d.nopol.slice(0, 3) + '***' + d.nopol.slice(-2) : d.nopol;
       if (td[1]) td[1].innerHTML = `<span style="font-weight:600;color:#1e293b;">${m} (Terisi)</span>`;
-      if (td[2]) td[2].textContent = d.tipe || '-';
-      if (td[3]) td[3].textContent = d.kat || '-';
-    }, 600);
+      if (td[2]) td[2].textContent = d.tipe || '-'; if (td[3]) td[3].textContent = d.kat || '-';
+    }
+    const terisi = Array.from(document.querySelectorAll('#tbodyInlineLead tr')).filter(r => r.textContent.includes('(Terisi)')).length;
+    document.querySelectorAll('#omjInlineLeadBoard div, #omjInlineLeadBoard span').forEach(el => {
+      if (/^\d+\s*Slot$/i.test(el.textContent.trim())) {
+        const sisa = el.parentElement?.textContent.toUpperCase().includes('SISA');
+        el.innerHTML = `<strong style="font-size:22px;">${sisa ? Math.max(0, 10 - terisi) : terisi}</strong> Slot`;
+      }
+    });
   };
-  [400, 1400, 2600].forEach(ms => setTimeout(sync, ms));
-});
+  sisip(); if (typeof muatInlineLeadBoard === 'function') muatInlineLeadBoard(d.tgl || undefined);
+  [500, 1500, 2800].forEach(ms => setTimeout(sisip, ms));
+}
 </script>
 </body>
 </html>
