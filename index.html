@@ -97,7 +97,7 @@
     function syncNav(k){['top-sales','top-aftersales'].forEach(id=>document.getElementById(id)?.classList.toggle('active',id==='top-'+k));document.getElementById('btn-sales')?.classList.toggle('hidden',k==='sales');document.getElementById('btn-aftersales')?.classList.toggle('hidden',k!=='aftersales');if(typeof switchCategory==='function')switchCategory(k);}
     function pilihMenu(k,i){
       const hs=document.getElementById('omj-landing-home'),mb=document.querySelector('.container'),hr=document.querySelector('.hero');
-      if(hs)hs.style.display='block';if(mb)mb.style.display='block';if(hr)Object.assign(hr.style,{display:'block',height:'420px',minHeight:'420px'});
+      if(hs)hs.style.display=window.innerWidth<=768?'none':'block';if(mb)mb.style.display='block';if(hr){hr.style.display=window.innerWidth<=768?'none':'block';if(window.innerWidth>768)Object.assign(hr.style,{height:'420px',minHeight:'420px'});}
       document.querySelectorAll('.m-list').forEach(x=>x.style.display='');syncNav(k);
       const b=document.querySelectorAll('#tabs-'+k+' .sub-tab-btn');
       if(b[i]){if(k==='aftersales'&&i===0){b.forEach(x=>x.classList.remove('active'));b[0].classList.add('active');document.getElementById('form-booking')?.classList.remove('hidden');const lb=document.getElementById('omjInlineLeadBoard');if(lb)lb.style.display='block';}else b[i].click();}
